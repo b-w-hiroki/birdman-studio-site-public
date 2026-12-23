@@ -1,0 +1,2015 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#10202f" />
+<meta name="description" content="birdman studio — 作って、進めて、届けるまで。おさんぽビンゴバトルなどのゲームと、仕事の漏れを減らすツール・仕組みを作る一人スタジオ。プロジェクトマネージャー／ゲームデザイナー（ディレクター・プロデューサー）の相談も受け付けています。" />
+<link rel="canonical" href="https://birdman-studio.com/" />
+<meta property="og:url" content="https://birdman-studio.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:site_name" content="birdman studio" />
+<meta property="og:title" content="birdman studio｜作って、進めて、届けるまで。" />
+<meta property="og:description" content="おさんぽビンゴバトルなどのゲームと、仕事の漏れを減らすツール・仕組みを作る一人スタジオ。企画から公開・運用まで、止まっているところから一緒に進めます。" />
+<meta property="og:image" content="https://birdman-studio.com/assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="birdman studio。海と山の町に立つ、作る人Birdman" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="birdman studio｜作って、進めて、届けるまで。" />
+<meta name="twitter:description" content="おさんぽビンゴバトルなどのゲームと、仕事の漏れを減らすツール・仕組みを作る一人スタジオ。" />
+<meta name="twitter:image" content="https://birdman-studio.com/assets/og-image.jpg" />
+<meta name="twitter:image:alt" content="birdman studio。海と山の町に立つ、作る人Birdman" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<title>birdman studio｜作って、進めて、届けるまで。</title>
+<script>document.documentElement.className += " js";</script>
+<style>
+/* 型紙: 文字は本文16・見出し28/44を軸に補助12〜15、角丸12pxの1種、余白は4の倍数中心。
+   色は紙・面・墨紺・補助・罫・青の6系統＋橙の差し色。青地は濃青+白文字、
+   暗地の青文字は明青。あおまる/Birdmanは焼き込み二重縁で地から分離。
+   構成: トップは俯瞰、詳細は大きく。ヒーロー(肩書き+作る/進める/届ける対応)
+   →現在地(細い帯)→ゲーム代表作2作→ツール(実画面1件中サイズ+行リスト)
+   →相談6領域(全表示)→制作物一覧→連絡先。詳細は #game/<id> 等の専用ページ。
+   ページ内試遊は置かない。 */
+:root{
+  --paper:#f4f6f5; --panel:#ffffff; --ink:#16283d; --muted:#3d545f;
+  --line:#bccdc6; --accent:#2298f7; --accent-deep:#0b5c9e; --accent-ink:#0b5c9e;
+  --accent-on-dark:#6db9fa; --accent-soft:#e3f2fd; --pop:#e56f0e;--pop-deep:#c2540a; --pop-soft:#ffe3c4;
+  --stage:#10202f; --stage-ink:#f4f6f5; --stage-muted:#c3d3db; --on-accent:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#10181d;--panel:#182228;--ink:#e8eef0;--muted:#a7bcc4;--line:#3a4d57;
+  --accent-ink:#6db9fa;--accent-soft:#17303f;--stage:#0b1216;--stage-muted:#9db4be;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-size:16px;line-height:1.75;line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+p,li{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.nb{white-space:nowrap}.seg{display:inline-block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+@media(max-width:640px){.wrap{padding:0 16px}}
+a{color:inherit}img{display:block}button{font:inherit;cursor:pointer}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:100;background:#fff;color:#16283d;font-weight:800;
+  padding:10px 16px;border:2px solid #16283d;border-radius:12px;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+header :focus-visible,.hero :focus-visible,.closing :focus-visible,footer :focus-visible{outline-color:var(--accent-on-dark)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--stage);color:var(--stage-ink)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;min-height:44px;gap:8px;font-size:20px;font-weight:800;white-space:nowrap;text-decoration:none}
+.brand img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid var(--stage-ink);background:#fff}
+.brand .dot{color:var(--accent-on-dark)}
+header nav{display:flex;gap:2px}
+header nav a{text-decoration:none;font-weight:700;white-space:nowrap;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:12px}
+header nav a:hover{background:var(--stage-ink);color:var(--stage)}
+@media(max-width:640px){
+  /* スマホ: ブランド行は流し、ナビ44pxだけstickyに残す */
+  header{display:contents}
+  .header-in{display:contents}
+  .brand{display:flex;background:var(--stage);color:var(--stage-ink);padding:7px 16px}
+  .brand img{width:34px;height:34px}
+  header nav{position:sticky;top:0;z-index:50;height:44px;background:var(--stage);color:var(--stage-ink)}
+  header nav a{flex:1;justify-content:center;padding:0 2px;min-height:44px;font-size:15px;border-radius:0}
+}
+
+/* hero */
+.hero{background:var(--stage);color:var(--stage-ink);border-bottom:4px solid var(--accent)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-top:24px;padding-bottom:20px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,13fr) minmax(0,11fr);gap:40px;padding-top:56px;padding-bottom:48px}}
+h1{font-size:clamp(36px,9vw,56px);line-height:1.25;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+h1 .marker{box-shadow:inset 0 -.3em 0 var(--pop)}
+.role-title{margin:0 0 10px;font-size:14px;font-weight:800;line-height:1.65;color:var(--stage-ink)}
+@media(min-width:641px){.role-title{font-size:16px}}
+.role-map{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px}
+.role-map li{border-top:3px solid var(--accent);background:rgba(255,255,255,.06);border-radius:0 0 12px 12px;padding:7px 8px 8px}
+.role-map b{display:block;font-size:18px;line-height:1.35}
+.role-map b .marker{box-shadow:inset 0 -.28em 0 var(--pop)}
+.role-map li>span{display:block;font-size:12px;font-weight:700;line-height:1.5;color:var(--stage-muted);letter-spacing:-.02em;white-space:nowrap}
+@media(min-width:641px){.role-map li>span{font-size:13px}}
+@media(max-width:640px){.role-map{grid-template-columns:1.12fr 1.38fr 1fr}.role-map li{padding-left:6px;padding-right:6px}}
+.lead{margin:0 0 20px;max-width:36em}
+.lead b{color:var(--accent-on-dark)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 24px;
+  border-radius:12px;font-weight:800;text-decoration:none;border:2px solid var(--stage-ink);white-space:nowrap;
+  transition:transform .15s ease,background .15s ease,color .15s ease}
+.cta.primary{background:#fff;border-color:#fff;color:#16283d;box-shadow:5px 5px 0 var(--pop)}
+.cta.ghost:hover{background:var(--stage-ink);color:var(--stage)}
+.cta:hover{transform:translateY(-2px)}.cta:active{transform:scale(.97)}
+@media(max-width:640px){.hero-cta .cta{flex:1;padding:10px 8px}}
+.hero-cast{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-top:18px;min-width:0}
+.hero-cast figure{margin:0;position:relative}
+/* 主役は作る人Birdman、相棒あおまるは足元に小さく添える */
+.birdman-hero{width:min(178px,50vw);flex:0 1 auto;min-width:0}
+.birdman-hero img{width:100%;height:auto;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.35))}
+.aomaru-badge{position:relative;z-index:1;flex:0 1 auto;min-width:0;width:min(78px,22vw);margin:0 -10px 0 0;padding:0;border:0;background:transparent;animation:bob 2.6s ease-in-out infinite}
+@media(min-width:900px){.birdman-hero{width:314px}.aomaru-badge{width:124px;margin-right:-14px}}
+.aomaru-badge img{width:100%;height:auto;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.35))}
+.aomaru-badge .bubble{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) scale(.85);
+  background:#fff;color:#16283d;font-size:14px;font-weight:800;line-height:1.4;padding:6px 12px;border-radius:12px;
+  border:2px solid #16283d;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.aomaru-badge.talking .bubble{opacity:1;transform:translateX(-50%) scale(1)}
+.aomaru-badge.hop{animation:hop .45s ease}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-20px) rotate(-5deg)}100%{transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-copy>*{animation:rise .5s ease both}.hero-copy>*:nth-child(2){animation-delay:.06s}.hero-copy>*:nth-child(3){animation-delay:.12s}.hero-copy>*:nth-child(4){animation-delay:.18s}.hero-copy>*:nth-child(5){animation-delay:.24s}
+.hero-cast{animation:rise .55s ease both;animation-delay:.15s}
+/* スマホ: ヒーローを1画面で閉じず、次の「現在地」が下端に見える高さに収める */
+@media(max-width:640px){
+  .hero-grid{gap:4px;padding-top:16px;padding-bottom:14px}
+  h1{font-size:34px;line-height:1.22;margin-bottom:8px}
+  .role-title{margin-bottom:6px}
+  .role-map{margin-bottom:10px}
+  .lead{margin-bottom:12px;line-height:1.65}
+  .hero-cta .cta{min-height:48px}
+  .hero-cast{padding-top:6px;gap:10px}
+  .birdman-hero{width:min(134px,38vw)}
+  .aomaru-badge{width:min(66px,18vw);margin:0 8px 0 0}
+}
+
+/* sections */
+section{padding-top:48px;scroll-margin-top:60px}
+@media(min-width:900px){section{scroll-margin-top:76px}}
+.sec-head{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:20px}
+h2{font-size:28px;line-height:1.35;margin:2px 0 4px;font-weight:800}
+.sec-head p{margin:0;color:var(--muted);font-size:15px}
+@keyframes reveal-in{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
+.js .reveal.in{animation:reveal-in .4s ease both}
+.js .reveal.in.instant{animation:none}
+.status{font-size:13px;font-weight:800;line-height:1.5;color:var(--muted);white-space:nowrap}
+.status.ready{color:var(--accent-ink)}
+.status.idea{text-decoration:underline dashed;text-underline-offset:3px}
+.meta-spec{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+
+/* 現在地: 細い帯。4セルは1行要約、最近の動きは2行まで */
+#now{padding-top:32px}
+@media(max-width:640px){#now{padding-top:20px}}
+#games{padding-top:44px}
+.now-band{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.now-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.now-head h2{font-size:22px;margin:0}
+.now-head .now-date{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.now-summary{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.now-summary{grid-template-columns:repeat(4,minmax(0,1fr))}.now-summary .v{font-size:18px}}
+.now-summary li{border-bottom:1px solid var(--line)}
+.now-summary li:nth-child(odd){border-right:1px solid var(--line)}
+@media(min-width:900px){.now-summary li{border-right:1px solid var(--line)}.now-summary li:last-child{border-right:0}}
+.now-summary a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:6px 10px;text-decoration:none}
+.now-summary a:hover{background:var(--accent-soft)}
+.now-summary .k{font-size:13px;font-weight:800;color:var(--accent-ink);line-height:1.5}
+.now-summary .v{font-size:16px;letter-spacing:-.02em;font-weight:800;line-height:1.45}
+.moves{margin:0;padding:4px 0 0;list-style:none}
+.moves li{display:flex;gap:10px;align-items:center;min-height:44px;padding:5px 10px;font-size:15px;line-height:1.6}
+.moves li+li{border-top:1px solid var(--line)}
+.moves .when{margin-left:auto;flex:none;font-size:13px;color:var(--muted);white-space:nowrap}
+
+/* games: トップは代表作2作。60秒ゲーム10作は専用ページを一覧から開く */
+[hidden]{display:none!important}
+.genre{font-size:13px;font-weight:800;color:var(--accent-ink)}
+.hook{font-weight:700;margin:0}
+.games-note{margin:16px 0 0;font-size:15px;color:var(--muted)}
+.games-note a{color:var(--accent-ink);font-weight:800;text-underline-offset:3px;display:inline-block;padding:12px 2px;margin:-12px -2px}
+@media(min-width:1024px){.game-body h3{font-size:16px}}
+.game-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;text-decoration:none;scroll-margin-top:64px;
+  transition:border-color .15s ease,transform .15s ease}
+@media(min-width:900px){.game-card{scroll-margin-top:88px}}
+.game-card:hover{border-color:var(--accent-ink);transform:translateY(-2px)}
+.game-card:active{transform:scale(.99)}
+/* 紹介画像は切り抜かず、画面全体が入る引きの画で見せる */
+.game-img{position:relative;display:flex;align-items:center;justify-content:center;height:212px;padding:10px;
+  background:var(--stage);border-bottom:4px solid var(--accent)}
+@media(min-width:720px){.game-img{height:288px;padding:14px}}
+.game-img img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;
+  border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.game-body{position:relative;padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+@media(max-width:640px){.game-body{padding:12px 10px 14px}}
+.game-body h3{font-size:16px;line-height:1.5;margin:0}
+@media(min-width:720px){.game-body h3{font-size:18px}}
+.game-meta{margin-top:auto;display:flex;flex-wrap:nowrap;align-items:center;gap:4px 8px}
+.game-meta .genre{font-size:12px;white-space:nowrap;letter-spacing:-.03em}
+.game-meta .status{font-size:12px}
+.car-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.stage-chip{position:absolute;top:12px;left:12px;z-index:2;background:#fff;color:#16283d;border:1px solid #16283d;
+  border-radius:12px;font-size:12px;font-weight:800;line-height:1.4;padding:2px 8px}
+.stage-chip.diagram-chip{background:var(--pop-soft)}
+/* 操作ひとつが分かる添え書き（専用ページ） */
+.op-line{display:flex;align-items:baseline;gap:8px;margin:4px 0 12px;
+  font-size:15px;font-weight:700;line-height:1.6}
+.op-line b{color:var(--accent-ink);white-space:nowrap}
+.detail-info .op-line{margin:12px 0 4px}
+
+/* tools: 実画面のある1件だけ中サイズ、残りは行リスト */
+.tool-layout{display:grid;gap:16px}
+@media(min-width:900px){.tool-layout{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:24px;align-items:stretch}
+.tool-rows{display:grid;grid-template-rows:repeat(4,1fr)}.tool-rows li{display:flex}.tool-row{flex:1}}
+.tool-feature{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;text-decoration:none;scroll-margin-top:64px;
+  transition:border-color .15s ease,transform .15s ease}
+@media(min-width:900px){.tool-feature{scroll-margin-top:88px}}
+.tool-feature:hover{border-color:var(--accent-ink);transform:translateY(-2px)}
+.tool-feature:active{transform:scale(.99)}
+.tool-feature-img{position:relative;display:flex;align-items:center;justify-content:center;height:264px;padding:14px;
+  background:var(--stage);border-bottom:4px solid var(--accent)}
+.tool-feature-img picture{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0}
+.tool-feature-img img{width:100%;height:100%;object-fit:contain;border-radius:8px;
+  border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+@media(max-width:640px){.tool-feature-img{height:320px}.tool-feature-img picture{height:100%}.tool-feature-img img{width:min(230px,72%);height:100%;max-height:none;object-fit:cover;object-position:top}}
+.tool-feature-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.tool-feature-body h3{font-size:20px;line-height:1.45;margin:0}
+.tool-rows{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tool-rows li+li{border-top:1px solid var(--line)}
+.tool-row{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 16px;text-decoration:none;scroll-margin-top:64px}
+@media(min-width:900px){.tool-row{scroll-margin-top:88px}}
+.tool-row:hover{background:var(--accent-soft)}
+.tool-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tool-row-title{font-weight:800;line-height:1.5}
+.tool-row-desc{font-size:14px;color:var(--muted);line-height:1.55}
+.tool-row .status{flex:none}
+@media(max-width:480px){.tool-row{gap:8px;padding:12px}.tool-row .status{font-size:12px}}
+
+/* game detail page */
+.detail-wrap{padding-top:16px;padding-bottom:64px}
+.back-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--accent-ink);
+  text-decoration:none}
+.back-link:hover{text-decoration:underline;text-underline-offset:3px}
+.detail-grid{display:grid;gap:24px;margin-top:8px}
+@media(min-width:900px){.detail-grid{grid-template-columns:5fr 7fr;gap:40px;align-items:start}
+  .detail-media{position:sticky;top:96px}}
+@media(max-width:899px){#game-detail .detail-grid{display:flex;flex-direction:column;gap:0}#game-detail .detail-info{display:contents}#game-detail .car-meta{order:1}#game-detail h2{order:2}#game-detail .detail-hook{order:3}#game-detail .detail-media{order:4;margin:4px auto 16px}#game-detail .op-line{order:6}#game-detail h3,#game-detail .detail-play,#game-detail .highlights,#game-detail .release-note{order:7}}
+.detail-media{position:relative;margin:0 auto;width:fit-content;max-width:100%}
+/* ポスター静止画を先に表示し、専用ページを開いたら実プレイGIFへ差し替える。
+   枠は実機画面と同じ縦横比に固定して、差し替え時のレイアウトずれを防ぐ */
+.detail-img{width:auto;height:min(68vh,620px);max-width:100%;aspect-ratio:390/844;margin:0 auto;object-fit:contain;
+  border:1px solid var(--line);border-radius:12px;background:var(--stage);padding:16px;
+  box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.play-chip{display:none;position:absolute;top:12px;left:12px;z-index:2;background:#fff;color:#16283d;
+  border:2px solid #16283d;border-radius:12px;font-size:13px;font-weight:800;line-height:1.4;padding:3px 10px}
+.detail-media.playing .play-chip{display:block}
+.detail-info h2{font-size:clamp(28px,6vw,44px);line-height:1.3;margin:8px 0}
+.detail-hook{font-size:20px;font-weight:800;line-height:1.6;margin:0 0 16px}
+.detail-info h3{font-size:20px;margin:24px 0 8px}
+.detail-play{margin:0;color:var(--muted)}
+.highlights{margin:0;padding-left:1.3em}
+.highlights li{margin:4px 0}
+.release-note{margin:24px 0 0;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:15px}
+.detail-nav{display:flex;gap:12px;margin-top:32px;border-top:1px solid var(--line);padding-top:8px}
+.detail-nav a{flex:1;display:flex;flex-direction:column;gap:2px;min-height:52px;justify-content:center;
+  padding:8px 4px;text-decoration:none}
+.detail-nav a:hover .dn-t{text-decoration:underline;text-underline-offset:3px}
+.detail-nav .dn-next{text-align:right;align-items:flex-end}
+.dn-k{font-size:13px;font-weight:800;color:var(--accent-ink)}
+.dn-t{font-weight:800;line-height:1.5}
+.cat-item .t a{color:var(--accent-ink);text-decoration:none;display:inline-block;padding:13px 4px;margin:-13px -4px}
+.cat-item .t a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* tools detail: 実画面が主役、無いものは図解と明記 */
+.tool-visual{margin:0;position:relative}
+.tool-visual .frame{position:relative;width:fit-content;max-width:100%;margin:0 auto;background:var(--stage);
+  border-radius:12px;padding:16px;border-bottom:4px solid var(--accent)}
+.tool-visual img{width:auto;height:auto;max-width:100%;max-height:min(66vh,600px);object-fit:contain;
+  border-radius:12px;border:1px solid rgba(255,255,255,.35)}
+.tool-visual figcaption{margin-top:10px;font-size:14px;color:var(--muted);text-align:center}
+.pin{position:absolute;z-index:3;width:30px;height:30px;border-radius:50%;background:var(--pop-deep);color:#fff;
+  border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);font-size:15px;font-weight:800;line-height:26px;
+  text-align:center;transform:translate(-50%,-50%);left:var(--xm);top:var(--ym)}
+@media(min-width:900px){.pin{left:var(--xd);top:var(--yd)}}
+.tool-diagram-big{background:var(--stage);border-radius:12px;border-bottom:4px solid var(--accent);
+  padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.tool-diagram-big .route{justify-content:center;margin:0}
+.tool-diagram-big .node{font-size:17px;padding:10px 18px}
+.tool-diagram-big .check-list{color:var(--stage-ink);font-size:17px;gap:14px}
+.tool-diagram-big .check-list .box{border-color:var(--accent-on-dark)}
+.step-no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+  background:var(--pop-deep);color:#fff;font-size:14px;font-weight:800;margin-right:8px;vertical-align:-4px}
+.annotations{margin:0;padding:0;list-style:none}
+.annotations li{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.annotations li:first-child{padding-top:4px}
+.annotations .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pop-deep);color:#fff;
+  font-weight:800;line-height:30px;text-align:center}
+.annotations p{margin:0;font-size:15px;line-height:1.7}
+.annotations b{display:block;font-size:16px}
+.tool-detail-grid{display:grid;gap:24px;margin-top:8px;grid-template-areas:"head" "visual" "body"}
+.tool-head{grid-area:head}.tool-visual{grid-area:visual}.tool-body{grid-area:body;min-width:0}
+@media(min-width:900px){.tool-detail-grid{grid-template-columns:6fr 5fr;gap:24px 40px;align-items:start;
+  grid-template-areas:"visual head" "visual body"}
+  .tool-visual{position:sticky;top:96px}}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.route:last-child{margin-bottom:0}
+.node{border:1.5px solid var(--ink);border-radius:12px;padding:4px 12px;font-size:14px;font-weight:800;line-height:1.6;background:var(--panel);white-space:nowrap}
+.node.hot{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.arrow{font-weight:800;color:var(--accent-ink)}
+.check-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;font-weight:700}
+.check-list li,.check-list .check-item{display:flex;gap:8px;align-items:baseline}
+.check-list .box{flex:none;width:18px;height:18px;border:2px solid var(--accent-ink);border-radius:5px;transform:translateY(3px)}
+
+/* consult: 作る→進める→届ける の3群。群見出し(大きな動詞)→領域カード。
+   カード内は 一言定義(大) > 相談例 > 実践(小) > 相談リンク1つの階層。 */
+.consult-group{scroll-margin-top:64px;margin-bottom:40px}
+@media(min-width:900px){.consult-group{scroll-margin-top:88px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px}}
+.consult-group-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);
+  padding-bottom:8px;margin-bottom:16px}
+@media(min-width:900px){.consult-group-head{display:block;border-bottom:0;padding-bottom:0;margin-bottom:0}}
+.consult-group-head .verb{font-size:clamp(40px,10vw,56px);font-weight:800;line-height:1.2;margin:0;white-space:nowrap}
+.consult-group-head .verb .marker{box-shadow:inset 0 -.28em 0 var(--pop)}
+.consult-group-head .gloss{margin:0;font-size:15px;color:var(--muted);line-height:1.65}
+@media(min-width:900px){.consult-group-head .gloss{margin-top:8px}}
+.consult-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:720px){.consult-cards{grid-template-columns:1fr 1fr}}
+.consult-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;
+  display:flex;flex-direction:column;gap:10px}
+.consult-card h3{font-size:14px;font-weight:800;color:var(--accent-ink);letter-spacing:.04em;margin:0;line-height:1.5}
+.consult-card .promise{font-size:22px;font-weight:800;line-height:1.5;margin:0;text-wrap:balance}
+.consult-card .voice{border-top:1px solid var(--line);padding-top:12px}
+.consult-card .voice ul{margin:0;padding:0;list-style:none;font-size:15px}
+.consult-card .voice li{position:relative;padding-left:1em;line-height:1.65}
+.consult-card .voice li+li{margin-top:2px}
+.consult-card .voice li::before{content:"・";position:absolute;left:0;color:var(--accent-ink);font-weight:800}
+.consult-card .proof{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
+.consult-link{margin-top:auto;padding-top:4px;font-weight:800;color:var(--accent-ink);text-decoration:none;
+  display:inline-flex;align-items:center;min-height:44px}
+.consult-link:hover{text-decoration:underline;text-underline-offset:3px}
+.js .consult-card.in{animation-delay:var(--d,0s)}
+.consult-closing{background:var(--stage);color:var(--stage-ink);border-radius:12px;padding:20px 24px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+@media(min-width:900px){.consult-closing{padding:32px 40px}}
+.consult-closing p{margin:0;flex:1 1 280px;color:var(--stage-muted)}
+.consult-closing p b{display:block;font-size:clamp(20px,5vw,28px);line-height:1.5;color:var(--stage-ink);margin-bottom:4px}
+.consult-closing a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:52px;
+  padding:10px 28px;border-radius:12px;background:#fff;color:#16283d;font-weight:800;text-decoration:none;
+  box-shadow:5px 5px 0 var(--pop);transition:transform .15s ease}
+.consult-closing a:hover{transform:translateY(-2px)}
+.consult-closing a:active{transform:scale(.97)}
+@media(max-width:640px){.consult-closing a{flex:1}}
+
+.sec-head p b{color:var(--ink)}
+
+/* catalog */
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filter-btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:700;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.filter-btn[aria-pressed="true"]{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.filter-status{font-size:14px;color:var(--muted);margin:0 0 8px}
+.filter-status:empty{display:none}
+details.cat{border-top:1.5px solid var(--ink)}
+details.cat:last-of-type{border-bottom:1.5px solid var(--ink)}
+details.cat summary{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;cursor:pointer;padding:16px 36px 16px 4px;font-size:20px;font-weight:800;list-style:none;min-height:44px}
+details.cat summary::-webkit-details-marker{display:none}
+details.cat summary .cnt{font-size:14px;color:var(--accent-ink);white-space:nowrap}
+details.cat summary .chev{position:absolute;right:8px;top:50%;translate:0 -50%;color:var(--muted);transition:transform .2s ease}
+details.cat[open] summary .chev{transform:rotate(180deg)}
+.cat-note{font-size:14px;color:var(--muted);margin:0 0 8px}
+.catalog{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px;padding-bottom:20px}
+@media(min-width:720px){.catalog{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cat-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:8px 4px;border-bottom:1px solid var(--line)}
+.cat-item .t{grid-column:1;font-weight:800;line-height:1.5}
+.cat-item .op{grid-column:1;font-size:14px;color:var(--muted);line-height:1.6}
+.cat-item .st{grid-column:2;grid-row:1/span 2;align-self:center;justify-self:end;font-size:13px;font-weight:800;line-height:1.5;color:var(--muted);white-space:nowrap}
+.cat-item .st.ready{color:var(--accent-ink)}
+.cat-item .st.idea{text-decoration:underline dashed;text-underline-offset:3px}
+.cat[hidden]{display:none}
+
+/* closing / contact */
+.closing{padding-bottom:48px}
+.closing-card{background:var(--stage);color:var(--stage-ink);border-radius:12px;padding:24px;display:grid;gap:24px}
+@media(min-width:900px){.closing-card{grid-template-columns:4fr 8fr;gap:40px;align-items:center;padding:40px}}
+.closing-id{display:flex;align-items:center;gap:16px}
+@media(min-width:900px){.closing-id{flex-direction:column;align-items:flex-start}}
+.closing-id img{width:96px;height:auto;flex:none;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.35))}
+@media(min-width:900px){.closing-id{align-self:center}.closing-id img{width:176px}}
+.about-name{font-size:20px;font-weight:800;line-height:1.5;margin:0}
+.about-name .sub{display:block;font-size:15px;font-weight:700;color:var(--accent-on-dark)}
+.closing-copy h2{margin-top:0}
+.closing-copy p{margin:0 0 12px;max-width:38em}
+.support-box{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin:16px 0 0;
+  border-top:1px solid var(--stage-muted);padding-top:8px}
+.support-box .note{font-size:14px;color:var(--stage-muted)}
+.support-box a{display:inline-flex;align-items:center;min-height:44px;padding:4px 2px;
+  font-weight:800;color:var(--accent-on-dark);text-decoration:underline;text-underline-offset:3px}
+.support-box a:hover{color:var(--stage-ink)}
+/* 相談フォーム: 入力内容は保存せず、mailtoでメールアプリを開く */
+.contact-mail{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:12px 0 4px}
+.contact-mail .addr-email{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;font-weight:800;
+  color:var(--stage-ink);text-decoration:underline;text-underline-offset:3px;font-size:15px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.copy-btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;border:0;background:transparent;
+  color:var(--stage-muted);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.copy-btn:hover{color:var(--stage-ink)}
+.consult-form{margin-top:20px;display:grid;gap:16px}
+.form-row{display:grid;gap:16px}
+@media(min-width:720px){.form-row{grid-template-columns:1fr 1fr}}
+.field label{display:block;font-weight:800;margin-bottom:6px}
+.field label .req{color:var(--pop-soft);font-size:13px;margin-left:6px}
+.field label .opt{color:var(--stage-muted);font-size:13px;margin-left:6px}
+.field input,.field select,.field textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;
+  border:2px solid var(--stage-muted);background:#fff;color:#16283d;font:inherit;font-size:16px;line-height:1.6}
+.field textarea{min-height:150px;resize:vertical}
+.field ::placeholder{color:#4d626d;opacity:1}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--accent-on-dark);outline-offset:1px;border-color:#fff}
+.field [aria-invalid="true"]{border-color:var(--pop);background:#fff4e8}
+.field-error{margin:6px 0 0;color:var(--pop-soft);font-size:14px;font-weight:800}
+.form-submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;
+  padding:12px 28px;border-radius:12px;border:2px solid #fff;background:#fff;color:#16283d;
+  font-weight:800;font-size:17px;box-shadow:5px 5px 0 var(--pop);justify-self:start;
+  transition:transform .15s ease}
+.form-submit:hover{transform:translateY(-2px)}.form-submit:active{transform:scale(.97)}
+@media(max-width:640px){.form-submit{width:100%}}
+.form-note{margin:0;font-size:14px;color:var(--stage-muted);line-height:1.7}
+/* トップの連絡先はメール提示＋問い合わせページへの導線まで。フォームは #contact 専用ページ */
+.contact-page-link{text-decoration:none;margin-top:16px}
+.contact-card{align-items:start;margin-top:8px}
+.contact-card :focus-visible{outline-color:var(--accent-on-dark)}
+
+@media print{header nav,.hero-cta,.filter-bar,.aomaru-badge .bubble,.skip-link{display:none}
+  header,.hero,.closing-card,.consult-closing,footer{background:#fff!important;color:#16283d!important}
+  .hero .role-title,.closing-copy p,.consult-closing p,.consult-closing p b,footer p,.support-box .note{color:#16283d!important}
+  .role-map li{background:#fff;border:1px solid #bccdc6}.role-map li>span{color:#3d545f}
+  section{padding-top:28px}.closing{padding-bottom:28px}
+  .contact-mail .addr-email,.copy-btn,.footer-links a{color:#16283d!important}
+  .support-box{border-color:#3d545f}.support-box a{color:#0b5c9e!important}
+  .form-submit,.consult-closing a{border:2px solid #16283d;box-shadow:none}}
+footer{background:var(--stage);color:var(--stage-ink);border-top:4px solid var(--accent)}
+.footer-in{padding-top:24px;padding-bottom:24px;display:grid;gap:8px}
+@media(min-width:720px){.footer-in{grid-template-columns:1fr auto;align-items:center}}
+@media(hover:none){header nav a:hover{background:transparent;color:inherit}.footer-links a:hover{background:transparent;color:inherit}.game-card:hover,.tool-feature:hover,.cta:hover{transform:none}.copy-btn:hover{color:var(--stage-muted)}}
+footer .brand{font-size:24px}
+footer p{margin:8px 0 0;font-size:14px;color:var(--stage-muted)}
+.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.footer-links .fl-label{font-size:14px;font-weight:800;color:var(--stage-muted);margin-left:8px}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;font-weight:800;
+  text-decoration:underline;text-underline-offset:3px}
+.footer-links a:hover{color:var(--accent-on-dark)}
+
+/* 双方向リンク・UX: リンクの見分け、現在位置、戻り先の強調 */
+header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--stage);box-shadow:inset 0 -3px 0 var(--pop)}
+.role-map li{min-width:0}
+.role-map a{display:block;color:inherit;text-decoration:none;min-height:44px}
+.role-map a>span{display:block;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--stage-muted);letter-spacing:-.02em;white-space:nowrap}
+@media(min-width:641px){.role-map a>span{font-size:13px}}
+.role-map li{padding:0}.role-map a{padding:7px 8px 8px;border-radius:0 0 12px 12px}
+.role-map a:hover{background:rgba(255,255,255,.14)}
+.now-summary a{position:relative}
+.now-summary li.now-split{display:grid;grid-template-columns:1fr 1fr;padding:0}
+.now-summary li.now-split a+a{border-left:1px solid var(--line)}
+.moves a{color:var(--accent-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding:0 2px;margin:-8px -2px}
+.moves .when a{color:var(--muted)}
+.games-note a{text-decoration:underline}
+.cat-item .t a{text-decoration:underline;text-underline-offset:3px}
+.cat-item{scroll-margin-top:120px;border-radius:12px}
+.game-card,.tool-feature,.tool-row,.consult-card{scroll-margin-top:64px}
+@media(min-width:900px){.game-card,.tool-feature,.tool-row,.consult-card{scroll-margin-top:88px}.cat-item{scroll-margin-top:140px}}
+.flash{outline:3px solid var(--pop);outline-offset:2px}
+.cat-item.flash{background:var(--accent-soft)}
+.detail-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-bottom:8px}
+.related-nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:24px}
+.related-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--accent-ink);
+  text-decoration:underline;text-underline-offset:3px}
+.consult-card .proof a{color:var(--accent-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:11px 2px;margin:-11px -2px}
+.filter-groups{display:grid;gap:8px;margin-bottom:12px}
+.filter-groups .filter-bar{margin-bottom:0;align-items:center}
+.filter-label{font-size:14px;font-weight:800;color:var(--muted);min-width:76px}
+@media(hover:none){.role-map a:hover{background:transparent}}
+@media print{.related-nav{display:none}}
+
+/* ===== 豊かさの回復（整理後の見せ直し） =====
+   平板だった原因への手当て:
+   - 全セクションが同じ紙色・同じ見出し型で、塊の境界が罫だけだった
+     → 濃紺(ゲーム)/薄青(ツール)/白(相談)/灰緑(一覧)の色面で節を分ける
+   - 現在地の数字がラベルと同じ大きさで、最初に目が行く場所がなかった
+     → 89件を濃紺セル＋大きな数字にし、他は一段落とす
+   - 状態が小さな文字だけで手がかりが弱かった → 小さなピルに戻す
+   - 相談の左列(動詞)の下が大きく空いていた → あおまるを置き、群ごとに色を変える
+   - カードが薄い罫だけで並んでいた → 面の色・影・画像の大きさで強弱を付ける
+   テキストとリンクは増やしていない。 */
+:root{--band-tools:#d9ecfa;--band-list:#e7efeb;--card-dark:#1a2f47;--card-dark-line:#2e4d6e;--shadow:0 10px 26px rgba(16,32,47,.16)}
+@media (prefers-color-scheme:dark){:root{--band-tools:#122630;--band-list:#151f25;--card-dark:#1c3049;--card-dark-line:#33526f;--shadow:0 10px 26px rgba(0,0,0,.45)}}
+
+/* セクションを画面幅いっぱいの色面にする（本文幅は今まで通り） */
+#main{max-width:none;padding:0}
+#main>section{padding-left:max(16px,calc(50% - 516px));padding-right:max(16px,calc(50% - 516px));padding-bottom:56px}
+#now{padding-top:36px;padding-bottom:44px}
+#games{background:var(--stage);color:var(--stage-ink);padding-top:52px;
+  background-image:radial-gradient(circle,rgba(255,255,255,.06) 1.5px,transparent 1.6px);background-size:26px 26px}
+#tools{background:var(--band-tools);padding-top:52px}
+#consult{padding-top:56px}
+#list{background:var(--band-list);padding-top:52px}
+#about{padding-top:56px;padding-bottom:64px}
+#games :focus-visible{outline-color:var(--accent-on-dark)}
+
+/* ヒーロー: 下端に世界のバナーを帯で敷き、濃紺の面に景色を通す */
+.hero{border-bottom:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1.5px,transparent 1.6px);background-size:26px 26px}
+.hero-banner{height:clamp(64px,13vw,168px);overflow:hidden;border-top:4px solid var(--pop)}
+.hero-banner img{width:100%;height:100%;object-fit:cover;object-position:68% 28%}
+@media(max-width:640px){
+  .hero-banner{height:60px}
+  .hero-grid{padding-top:12px;padding-bottom:8px}
+  h1{font-size:32px}
+  .birdman-hero{width:min(106px,32vw)}
+  .aomaru-badge{width:min(54px,16vw)}
+  .hero-cast{padding-top:2px}
+}
+
+/* あおまるの小さな登場（ラベルなし、タップで跳ねる） */
+.mascot{cursor:pointer;filter:drop-shadow(4px 4px 0 rgba(16,32,47,.18));animation:bob 3.2s ease-in-out infinite}
+.mascot.hop-once{animation:hop .45s ease}
+.sec-head{position:relative;border-bottom:0;padding-bottom:0;margin-bottom:24px;padding-right:92px}
+.sec-head h2{font-size:34px;margin:0 0 6px}
+.sec-head h2::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--pop);margin-top:10px}
+.sec-head p{font-size:16px}
+.sec-mascot{position:absolute;right:0;bottom:-4px;width:78px;height:auto}
+#games .sec-head p{color:var(--stage-muted)}
+#list .sec-head h2{font-size:28px}
+#list .sec-head h2::after{background:var(--accent)}
+@media(max-width:640px){.sec-head{padding-right:72px}.sec-head h2{font-size:30px}.sec-mascot{width:62px}}
+
+/* 状態ピル: 主張しすぎない小さな面で、手がかりを戻す */
+.status,.cat-item .st{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;
+  background:#dce9f2;color:#24455c;font-size:12px;font-weight:800;line-height:1.6;text-decoration:none}
+.status.ready,.cat-item .st.ready{background:var(--accent-deep);color:#fff}
+.status.idea,.cat-item .st.idea{background:transparent;border:1.5px dashed var(--muted);color:var(--muted);padding:0 9px}
+@media (prefers-color-scheme:dark){.status,.cat-item .st{background:#24455c;color:#cfe6f7}.status.ready,.cat-item .st.ready{background:var(--accent-deep);color:#fff}}
+
+/* 現在地: 89件を主役に、数字の大小で視線の入口を作る */
+.now-band{position:relative;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--accent-soft);padding:20px 20px 12px}
+.mascot-now{position:absolute;right:16px;top:-30px;width:62px;height:auto;z-index:2}
+.now-head{border-bottom:0;padding-bottom:4px;padding-right:72px}
+.now-head h2{font-size:24px}
+.now-head h2::after{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--pop);margin-top:8px}
+.now-summary a{min-height:84px;padding:10px 14px;gap:2px}
+.now-summary .k{font-size:13px}
+.now-summary .v{font-size:30px;line-height:1.25}
+.now-summary li:first-child a{background:var(--stage);color:var(--stage-ink);border-radius:12px;margin:6px 6px 6px 0}
+.now-summary li:first-child .k{color:var(--accent-on-dark)}
+.now-summary li:first-child .v{font-size:40px;color:var(--pop-soft)}
+.now-summary li:first-child a:hover{background:var(--accent-deep)}
+.moves li{font-size:16px;padding-left:26px;position:relative}
+.moves li::before{content:"";position:absolute;left:10px;top:50%;translate:0 -50%;width:9px;height:9px;border-radius:50%;background:var(--pop)}
+@media(max-width:640px){.now-summary .v{font-size:24px}.now-summary li:first-child .v{font-size:32px}.now-summary a{min-height:76px;padding:8px 10px}.mascot-now{width:52px;top:-24px}}
+
+/* ゲーム: 濃紺の面に実画面を大きく。公開準備中は橙の縁で分かる */
+.game-card{background:var(--card-dark);border:1px solid var(--card-dark-line);color:var(--stage-ink);
+  box-shadow:0 8px 20px rgba(0,0,0,.35);transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.game-card:hover{border-color:var(--accent-on-dark);transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.45)}
+.game-img{height:244px;padding:8px;background:#0b1826}
+@media(min-width:720px){.game-img{height:324px;padding:10px}}
+@media(min-width:1024px){.game-img{height:302px}}
+.game-img img{transition:transform .25s ease}
+.game-card:hover .game-img img{transform:scale(1.045) rotate(-.6deg)}
+.game-card:has(.status.ready) .game-img{border-bottom-color:var(--pop)}
+.game-body{gap:8px;padding:14px 14px 16px}
+.game-body h3{font-size:17px}
+.game-meta .genre{color:var(--stage-muted);font-size:13px}
+.games-note{color:var(--stage-muted);font-size:16px}
+.games-note a{color:var(--accent-on-dark)}
+#tools .games-note{color:var(--muted)}
+#tools .games-note a{color:var(--accent-ink)}
+
+/* ツール: 実画面を大きく、行リストは独立したカードに分けて塊を見せる */
+.tool-feature{border:0;box-shadow:var(--shadow)}
+.tool-feature:hover{transform:translateY(-4px)}
+.tool-feature-img{height:344px;padding:12px}
+@media(max-width:640px){.tool-feature-img{height:320px}}
+.tool-feature-img img{transition:transform .25s ease}
+.tool-feature:hover .tool-feature-img img{transform:scale(1.02)}
+.tool-feature-body{padding:18px 22px 22px;gap:8px}
+.tool-feature-body h3{font-size:24px}
+.tool-feature-body .hook{font-size:17px}
+.tool-rows{background:transparent;border:0;border-radius:0;overflow:visible;display:grid;gap:12px;align-content:stretch}
+.tool-rows li{background:var(--panel);border-radius:12px;box-shadow:0 4px 14px rgba(16,32,47,.10);display:flex}
+.tool-rows li+li{border-top:0}
+.tool-row{flex:1;min-height:78px;border-radius:12px;transition:transform .15s ease,box-shadow .15s ease}
+.tool-row:hover{background:var(--panel);transform:translateX(4px);box-shadow:var(--shadow)}
+.tool-row::after{content:"›";flex:none;font-size:26px;font-weight:800;line-height:1;color:var(--accent-ink)}
+.tool-row-title{font-size:17px}
+@media(min-width:900px){.tool-rows{grid-template-rows:repeat(4,1fr)}}
+
+/* 相談: 群ごとに色と表情を変え、左列の空きにあおまるを置く */
+.consult-group{margin-bottom:48px}
+.consult-group-head{position:relative}
+.group-mascot{width:86px;height:auto;margin-top:16px}
+#consult-make .verb{color:var(--accent-ink)}
+#consult-move .verb{color:var(--pop-deep)}
+#consult-deliver .verb{color:var(--ink)}
+.consult-card{border:0;border-top:6px solid var(--accent);box-shadow:var(--shadow);padding:22px;gap:12px;
+  transition:transform .15s ease,box-shadow .15s ease}
+.consult-card:hover{transform:translateY(-3px)}
+#consult-move .consult-card{border-top-color:var(--pop)}
+#consult-deliver .consult-card{border-top-color:var(--stage)}
+.consult-card .promise{font-size:23px}
+.consult-card .voice{border-top:0;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
+#consult-move .voice{background:var(--pop-soft)}
+@media (prefers-color-scheme:dark){#consult-move .voice{background:#3a2a18}}
+.consult-card .proof{border-top:1px dashed var(--line);padding-top:10px}
+.consult-link{align-self:flex-start;border:2px solid var(--accent-ink);border-radius:999px;padding:4px 18px;min-height:44px;
+  transition:background .15s ease,color .15s ease,transform .15s ease}
+.consult-link:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;text-decoration:none}
+.consult-link:active{transform:scale(.97)}
+.consult-closing{background-image:radial-gradient(circle,rgba(255,255,255,.06) 1.5px,transparent 1.6px);background-size:26px 26px;padding:28px 32px}
+.closing-mascot{flex:none;width:78px;height:auto}
+@media(max-width:899px){
+  #consult .sec-mascot{display:none}
+  .group-mascot{position:absolute;right:0;top:-6px;width:60px;margin-top:0}
+  .consult-group-head{padding-right:72px}
+  .closing-mascot{width:60px}
+}
+
+/* 一覧: 絞り込みとカテゴリを面で分け、件数を橙のピルで拾えるように */
+.filter-groups{background:var(--panel);border-radius:12px;padding:16px;box-shadow:0 4px 14px rgba(16,32,47,.10);margin-bottom:16px}
+.filter-btn{border-width:1.5px;transition:background .15s ease,color .15s ease,transform .1s ease}
+.filter-btn:active{transform:scale(.96)}
+.filter-btn[aria-pressed="true"]{box-shadow:3px 3px 0 var(--pop)}
+details.cat{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+details.cat:last-of-type{border-bottom:1px solid var(--line)}
+details.cat summary{padding:18px 60px 18px 20px}
+details.cat summary .cnt{background:var(--pop-soft);color:#8a3d05;border-radius:999px;padding:2px 12px;font-size:13px}
+details.cat summary .chev{right:14px;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);
+  display:grid;place-items:center;font-size:15px}
+.cat-note{padding:0 20px}
+.catalog{padding:0 20px 16px}
+.cat-item{padding:11px 6px;border-radius:12px}
+.cat-item:hover{background:var(--accent-soft)}
+@media(max-width:640px){.catalog{padding:0 14px 14px}details.cat summary{padding-left:16px}}
+
+/* 連絡先・詳細ページ・フッターの節目にもキャラクターを */
+.closing-card{background-image:radial-gradient(circle,rgba(255,255,255,.06) 1.5px,transparent 1.6px);background-size:26px 26px}
+.closing-id{position:relative}
+.closing-id img.foot-mascot{position:absolute;right:-6px;bottom:34px;width:64px;height:auto}
+@media(min-width:900px){.closing-id img.foot-mascot{right:2px;bottom:58px;width:76px}}
+.detail-top{position:relative;padding-right:58px;min-height:50px}
+.detail-top::after{content:"";position:absolute;right:2px;top:50%;translate:0 -50%;width:46px;height:50px;
+  background:url(assets/asset-001.webp) center/contain no-repeat}
+.footer-in{position:relative}
+@media(min-width:900px){.footer-in::after{content:"";position:absolute;left:292px;bottom:14px;width:52px;height:56px;
+  background:url(assets/asset-002.webp) center/contain no-repeat}}
+
+/* 入場の動き: 少し大きく、グリッドは順に */
+@keyframes reveal-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.js .reveal.in{animation:reveal-in .55s cubic-bezier(.2,.7,.3,1) both}
+
+
+
+
+@media(hover:none){.game-card:hover,.tool-feature:hover,.consult-card:hover{transform:none}.tool-row:hover{transform:none}
+  .game-card:hover .game-img img,.tool-feature:hover .tool-feature-img img{transform:none}}
+
+/* ===== 整理と見せ方の磨き込み（新しい順・集約） =====
+   - 肩書きはヒーローの1行に集約し、対応表は動詞リンクだけにした
+   - バナーは景色側を見せ、Birdmanの二重登場を避ける
+   - あおまるは節目だけに絞り、見出し右は一覧への導線に使う
+   - 一覧は新しい順。日付は状態ピルの下に小さく添える */
+.hero-banner img{width:175%;max-width:none;object-position:0 30%}
+@media(min-width:900px){.hero-grid{padding-top:44px;padding-bottom:40px}.birdman-hero{width:330px}}
+@media(max-width:640px){.hero-banner{height:52px}}
+.role-map a{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:12px 12px;min-height:52px}
+.role-map a::after{content:"›";font-size:20px;font-weight:800;line-height:1;color:var(--accent-on-dark)}
+.role-map b{font-size:20px}
+@media(max-width:640px){.role-map a{padding:10px 8px;min-height:48px}.role-map b{font-size:18px}}
+#main>section{padding-bottom:48px}
+#consult,#about{padding-top:48px}
+#about{padding-bottom:56px}
+.sec-head{padding-right:0}
+#list .sec-head{padding-right:92px}
+@media(max-width:640px){#list .sec-head{padding-right:72px}}
+.sec-more{position:absolute;right:0;bottom:2px;display:inline-flex;align-items:center;min-height:44px;
+  font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.sec-more::after{content:"›";margin-left:4px;font-size:20px;line-height:1}
+#games .sec-more{color:var(--accent-on-dark)}
+#tools .sec-more{color:var(--accent-ink)}
+@media(max-width:640px){.sec-more{position:static;margin-top:2px}}
+.now-summary a::after{content:"›";position:absolute;right:10px;top:8px;font-size:18px;font-weight:800;line-height:1;color:var(--muted)}
+.now-summary li:first-child a::after{color:var(--accent-on-dark)}
+.game-img{height:232px}
+@media(min-width:720px){.game-img{height:300px}}
+@media(min-width:1024px){.game-img{height:272px}}
+.tool-feature-img{height:304px}
+@media(max-width:640px){.tool-feature-img{height:320px}}
+@media(min-width:641px){.tool-feature-img img{object-fit:cover}}
+@media(min-width:900px){
+  .consult-group-head{position:sticky;top:88px;align-self:start}
+}
+.consult-group{margin-bottom:40px}
+.consult-card{padding:20px}
+#consult-deliver .voice{background:#e9eef3}
+@media (prefers-color-scheme:dark){#consult-deliver .voice{background:#22303c}}
+.cat-item .st-wrap{grid-column:2;grid-row:1/span 2;align-self:center;justify-self:end;
+  display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.cat-date{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1.4}
+details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
+.footer-in::after{display:none!important}
+@media(min-width:900px){.closing-card{padding:36px}.closing-id img{width:164px}}
+
+/* ゲーム代表作2作: 画面全体ではなくロゴを主軸に見せる。
+   主役のおさんぽビンゴバトルは実ロゴを全幅で大きく、釣りゲームは
+   右に寄せた横型カードで一段落とす。正式名称は伏せ、実アイコンの
+   シンボル＋ジャンル名のタイポグラフィで見せる */
+#games .genre{color:var(--stage-muted)}
+.rep-lead{flex-direction:column}
+.rep-lead-img{display:flex;align-items:center;justify-content:center;padding:28px 24px;
+  background:#fff;border-bottom:4px solid var(--pop)}
+.rep-lead-img img{width:auto;height:auto;max-width:100%;max-height:400px;object-fit:contain;
+  transition:transform .25s ease}
+.rep-lead:hover .rep-lead-img img{transform:scale(1.02)}
+.rep-lead-body{padding:20px 20px 24px;display:flex;flex-direction:column;gap:8px}
+.rep-lead-body h3{font-size:26px;line-height:1.4;margin:0}
+.rep-lead-body .hook{font-size:18px;line-height:1.6}
+.rep-desc{margin:0;color:var(--stage-muted);font-size:15px;line-height:1.7}
+.rep-links{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
+.rep-play{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:12px;
+  background:#fff;color:#16283d;font-weight:800;text-decoration:none;box-shadow:5px 5px 0 var(--pop);
+  transition:transform .15s ease}
+.rep-play:hover{transform:translateY(-2px)}
+.rep-play:active{transform:scale(.98)}
+.rep-links a:not(.rep-play){color:var(--accent-on-dark);font-weight:800;text-underline-offset:3px;
+  display:inline-block;padding:12px 2px;margin:-12px -2px}
+.rep-second{flex-direction:row;margin-top:16px}
+.rep-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  flex:0 0 42%;min-height:200px;padding:18px 8px}
+.rep-logo img{width:auto;height:74px}
+.rep-logo-name{font-weight:900;line-height:1.25;white-space:nowrap}
+.rep-logo-fishing{background:linear-gradient(180deg,#eaf8ff,#c9eafb);border-right:4px solid #2f9ed4}
+.rep-logo-fishing img{filter:drop-shadow(0 6px 14px rgba(8,69,167,.28))}
+.rep-logo-fishing .rep-logo-name{font-size:24px;letter-spacing:.04em;transform:skewX(-7deg);
+  background:linear-gradient(100deg,#0845a7,#0b77cf 55%,#1cc6ef);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.rep-second .game-body{gap:6px;justify-content:center;padding:16px 16px 18px}
+.rep-second h3{font-size:19px}
+.rep-second .hook{font-size:15px;line-height:1.6}
+.rep-second .rep-links{margin-top:4px}
+@media(min-width:720px){
+  .rep-second{width:86%;margin:20px 0 0 auto}
+  .rep-logo{flex-basis:44%;min-height:232px;gap:16px}
+  .rep-logo img{height:100px}
+  .rep-logo-fishing .rep-logo-name{font-size:33px}
+  .rep-second .game-body{padding:20px 24px 22px}
+  .rep-second h3{font-size:23px}
+  .rep-second .hook{font-size:16px}
+}
+@media(min-width:900px){
+  .rep-second{width:min(780px,80%)}
+  .rep-logo{min-height:252px}
+  .rep-logo img{height:116px}
+  .rep-logo-fishing .rep-logo-name{font-size:38px}
+  .rep-second .game-body{padding:24px 30px 26px;gap:8px}
+  .rep-second h3{font-size:26px}
+  .rep-second .hook{font-size:17px}
+}
+@media(min-width:900px){
+  .rep-lead{flex-direction:row}
+  .rep-lead-img{flex:0 0 44%;border-bottom:0;border-right:4px solid var(--pop);padding:36px 32px}
+  .rep-lead-img img{max-height:480px}
+  .rep-lead-body{flex:1;justify-content:center;padding:36px 40px;gap:10px}
+  .rep-lead-body h3{font-size:34px}
+  .rep-lead-body .hook{font-size:21px}
+  .rep-desc{font-size:16px}
+}
+@media(hover:none){.rep-lead:hover .rep-lead-img img,.rep-play:hover{transform:none}}
+.rep-second{animation-delay:.08s}
+#games .games-note{margin-top:20px}
+@media print{
+  .rep-lead-img{background:#fff;border-color:#16283d}
+  .rep-desc{color:#3d545f}
+  .rep-links a:not(.rep-play){color:#0b5c9e}
+  .rep-play{border:2px solid #16283d;box-shadow:none}
+}
+
+@media print{
+  .hero-banner,.mascot,.detail-top::after,.footer-in::after{display:none!important}
+  #games,#tools,#list{background:#fff!important;color:#16283d}
+  #games .sec-head p,.games-note{color:#3d545f}
+  .game-card{background:#fff;color:#16283d;box-shadow:none}
+  .game-meta .genre{color:#3d545f}
+  .now-summary li:first-child a{background:#fff;color:#16283d}
+  .now-summary li:first-child .k{color:#0b5c9e}.now-summary li:first-child .v{color:#16283d}
+  .sec-head{padding-right:0}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#top"><img src="assets/asset-003.webp" width="400" height="400" alt="" /><span>birdman studio<span class="dot">.</span></span></a>
+    <nav aria-label="サイト内">
+      <a href="#now" data-nav="now">現在地</a><a href="#games" data-nav="games">ゲーム</a><a href="#tools" data-nav="tools">ツール</a><a href="#consult" data-nav="consult">相談</a><a href="#list" data-nav="list">一覧</a><a href="#about" data-nav="about">連絡先</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1><span class="nb">作って、進めて、</span><br /><span class="nb"><span class="marker">届ける</span>まで。</span></h1>
+      <p class="role-title"><span class="seg">プロジェクトマネージャー／</span><span class="seg">ゲームデザイナー（ディレクター・プロデューサー）</span></p>
+      <ul class="role-map" aria-label="作る・進める・届ける と肩書きの対応">
+        <li><a href="#consult-make" aria-label="相談メニューの「作る」へ"><b>作る</b></a></li>
+        <li><a href="#consult-move" aria-label="相談メニューの「進める」へ"><b>進める</b></a></li>
+        <li><a href="#consult-deliver" aria-label="相談メニューの「届ける」へ"><b><span class="marker">届ける</span></b></a></li>
+      </ul>
+      <p class="lead">ゲームと、仕事の漏れを減らす仕組みを作る<b class="seg">一人スタジオ</b>です。</p>
+      <div class="hero-cta">
+        <a class="cta primary" href="#games">ゲームを見る</a>
+      </div>
+    </div>
+    <div class="hero-cast" aria-label="作る人Birdmanと相棒あおまる">
+      <button class="aomaru-badge" id="aomaru" type="button" aria-label="相棒あおまるをタップ">
+        <span class="bubble" id="aomaru-bubble" aria-live="polite">タップしてみて！</span>
+        <img id="aomaru-img" src="assets/asset-004.webp" width="480" height="520" alt="相棒の青い鳥、あおまる" />
+      </button>
+      <figure class="birdman-hero">
+        <img src="assets/asset-005.webp" width="960" height="1280" fetchpriority="high" decoding="async" alt="作る人Birdman。紺の鳥フードに金のくちばし、白髪と白い翼、橙のスカーフ" />
+      </figure>
+    </div>
+  </div>
+  <div class="hero-banner" aria-hidden="true"><img src="assets/asset-006.webp" width="1500" height="500" decoding="async" alt="" /></div>
+</div>
+
+<div id="game-detail" hidden>
+  <div class="wrap detail-wrap">
+    <article class="detail-page" id="detail-iroate" data-title="色当てイルミネーション" hidden>
+      <div class="detail-top"><a class="back-link" href="#games">← ゲーム節へ戻る</a></div>
+      <div class="detail-grid">
+        <figure class="detail-media"><img class="detail-img" src="assets/asset-007.png" width="800" height="1067" decoding="async" data-gif="assets/asset-008.gif" alt="色当てイルミネーションの画面。光る飾りの付いたクリスマスツリー" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <div class="detail-info">
+          <div class="car-meta"><span class="genre">記憶</span><span class="status ready">公開準備中</span><span class="meta-spec">60秒</span></div>
+          <h2 tabindex="-1">色当てイルミネーション</h2>
+          <p class="detail-hook">光る歌を覚えて、同じ順に弾き返す。</p>
+          <p class="op-line"><b>タップ</b><span>光る順番を覚えて、同じ順に弾き返す</span></p>
+          <h3>遊び方</h3>
+          <p class="detail-play">光って鳴る順番を覚えて、同じ順にタップして弾き返します。正解するたびに商店街の明かりが増えていきます。音と色、どちらでも覚えられます。</p>
+          <h3>見どころ</h3>
+          <ul class="highlights"><li>正解するたびに商店街が明るくなる、目に見えるご褒美</li><li>音と色、どちらでも覚えられる二重の手がかり</li><li>覚えることは順番だけ。60秒で完結します</li></ul>
+          <p class="release-note">公開先は準備中です。決まり次第、ここにリンクを置きます。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-iroate">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのゲーム">
+        <a href="#game/tsumiage"><span class="dn-k">← 前のゲーム</span><span class="dn-t">つみあげタワー</span></a>
+        <a class="dn-next" href="#game/colormatch"><span class="dn-k">次のゲーム →</span><span class="dn-t">Color Match</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-tsumiage" data-title="つみあげタワー" hidden>
+      <div class="detail-top"><a class="back-link" href="#games">← ゲーム節へ戻る</a></div>
+      <div class="detail-grid">
+        <figure class="detail-media"><img class="detail-img" src="assets/asset-009.png" width="780" height="1688" decoding="async" data-gif="assets/asset-010.gif" alt="つみあげタワーの画面。青い鳥のあおまるが荷物の塔の上に乗っている" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <div class="detail-info">
+          <div class="car-meta"><span class="genre">積み上げ</span><span class="status ready">公開準備中</span><span class="meta-spec">60秒</span></div>
+          <h2 tabindex="-1">つみあげタワー</h2>
+          <p class="detail-hook">あと1段で崩れる、を60秒続ける。</p>
+          <p class="op-line"><b>タップ</b><span>揺れる荷物を真上で落として、高く積む</span></p>
+          <h3>遊び方</h3>
+          <p class="detail-play">揺れる荷物をタイミングよく落として、塔を積み上げます。細い荷物ほど高得点で、はみ出した分は切れて、塔はだんだん細くなります。</p>
+          <h3>見どころ</h3>
+          <ul class="highlights"><li>細い荷物ほど高得点の、リスクとリターン</li><li>はみ出しが切れて細くなるほど増す緊張</li><li>「あと1段」の欲張りが、崩れたときに笑えます</li></ul>
+          <p class="release-note">公開先は準備中です。決まり次第、ここにリンクを置きます。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-tsumiage">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのゲーム">
+        <a href="#game/machigai"><span class="dn-k">← 前のゲーム</span><span class="dn-t">間違い探しスプリント</span></a>
+        <a class="dn-next" href="#game/iroate"><span class="dn-k">次のゲーム →</span><span class="dn-t">色当てイルミネーション</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-colormatch" data-title="Color Match" hidden>
+      <div class="detail-top"><a class="back-link" href="#games">← ゲーム節へ戻る</a></div>
+      <div class="detail-grid">
+        <figure class="detail-media"><img class="detail-img" src="assets/asset-011.png" width="800" height="1067" decoding="async" data-gif="assets/asset-012.gif" alt="Color Match協力版の画面。「だいだい」と青色で表示された文字と色の選択肢" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <div class="detail-info">
+          <div class="car-meta"><span class="genre">判断</span><span class="status ready">公開準備中</span><span class="meta-spec">60秒</span></div>
+          <h2 tabindex="-1">Color Match</h2>
+          <p class="detail-hook">「だいだい」と書いてあるのに、色は青。</p>
+          <p class="op-line"><b>タップ</b><span>言葉と色の食い違いに引っかからず答える</span></p>
+          <h3>遊び方</h3>
+          <p class="detail-play">言葉と色の食い違いに引っかからずに答える判断ゲームです。2人協力版は、1回のミスで全滅します。</p>
+          <h3>見どころ</h3>
+          <ul class="highlights"><li>言葉と色の食い違いに、頭が引っかかる面白さ</li><li>2人協力版はミス1回で全滅する緊張感</li><li>見ている人が思わず口を出せる作りです</li></ul>
+          <p class="release-note">公開先は準備中です。決まり次第、ここにリンクを置きます。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-colormatch">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのゲーム">
+        <a href="#game/iroate"><span class="dn-k">← 前のゲーム</span><span class="dn-t">色当てイルミネーション</span></a>
+        <a class="dn-next" href="#game/aoitori"><span class="dn-k">次のゲーム →</span><span class="dn-t">青い鳥と7つの島</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-judge" data-title="ルールが変わる3秒ジャッジ" hidden>
+      <div class="detail-top"><a class="back-link" href="#games">← ゲーム節へ戻る</a></div>
+      <div class="detail-grid">
+        <figure class="detail-media"><img class="detail-img" src="assets/asset-013.png" width="800" height="450" decoding="async" data-gif="assets/asset-014.gif" alt="ルールが変わる3秒ジャッジの画面。色の名前と選択肢が表示されている" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <div class="detail-info">
+          <div class="car-meta"><span class="genre">判断</span><span class="status ready">公開準備中</span><span class="meta-spec">1問3秒</span></div>
+          <h2 tabindex="-1"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></h2>
+          <p class="detail-hook">文字の意味か、文字の色か。ルールは毎回変わる。</p>
+          <p class="op-line"><b>タップ</b><span>意味か色か、ルールに合わせて3秒で答える</span></p>
+          <h3>遊び方</h3>
+          <p class="detail-play">問題ごとに「文字の意味で答える／文字の色で答える」のルールが切り替わります。3秒以内に答えてください。</p>
+          <h3>見どころ</h3>
+          <ul class="highlights"><li>ルールが問題ごとに切り替わる</li><li>制限は1問3秒の即断勝負</li><li>慣れてきた頃に、ルールに裏切られます</li></ul>
+          <p class="release-note">公開先は準備中です。決まり次第、ここにリンクを置きます。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-judge">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのゲーム">
+        <a href="#game/trivia"><span class="dn-k">← 前のゲーム</span><span class="dn-t">トリビアナイト</span></a>
+        <a class="dn-next" href="#game/machigai"><span class="dn-k">次のゲーム →</span><span class="dn-t">間違い探しスプリント</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-aoitori" data-title="青い鳥と7つの島" hidden>
+      <div class="detail-top"><a class="back-link" href="#games">← ゲーム節へ戻る</a></div>
+      <div class="detail-grid">
+        <figure class="detail-media"><img class="detail-img" src="assets/asset-015.png" width="780" height="1688" decoding="async" data-gif="assets/asset-016.gif" alt="青い鳥と7つの島の画面。虹の下に青い鳥と仲間たち、エンディング図鑑のボタン" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <div class="detail-info">
+          <div class="car-meta"><span class="genre">冒険</span><span class="status">制作中（試作）</span><span class="meta-spec">結末8つ</span></div>
+          <h2 tabindex="-1">青い鳥と<span class="nb">7つ</span>の島</h2>
+          <p class="detail-hook">選択で結末が変わる、7つの島の冒険。</p>
+          <p class="op-line"><b>選択</b><span>島を巡って選択を重ね、結末を分ける</span></p>
+          <h3>遊び方</h3>
+          <p class="detail-play">7つの島を巡りながら、選択を重ねていきます。選択の積み重ねで8つの結末に分かれ、エンディング図鑑と周回引き継ぎで繰り返し遊べます。</p>
+          <h3>見どころ</h3>
+          <ul class="highlights"><li>選択の積み重ねで分かれる、8つの結末</li><li>集めた結末を振り返れるエンディング図鑑</li><li>60秒の型の外側へ広げる、本格寄りの挑戦です</li></ul>
+          <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-aoitori">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのゲーム">
+        <a href="#game/colormatch"><span class="dn-k">← 前のゲーム</span><span class="dn-t">Color Match</span></a>
+        <a class="dn-next" href="#game/turibori"><span class="dn-k">次のゲーム →</span><span class="dn-t">つりぼり</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-turibori" data-title="つりぼり" hidden>
+      <div class="detail-top"><a class="back-link" href="#games">← ゲーム節へ戻る</a></div>
+      <div class="detail-grid">
+        <figure class="detail-media"><img class="detail-img" src="assets/asset-017.png" width="780" height="1688" decoding="async" data-gif="assets/asset-018.gif" alt="つりぼりの画面。麦わら帽子の青い鳥が桟橋で釣りをし、水面下に魚の影が見える" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <div class="detail-info">
+          <div class="car-meta"><span class="genre">釣り・駆け引き</span><span class="status">試作中</span><span class="meta-spec">60秒</span></div>
+          <h2 tabindex="-1">つりぼり</h2>
+          <p class="detail-hook">えさは10個だけ。待つほど大物、でも逃げる。</p>
+          <p class="op-line"><b>タップ</b><span>「！」の瞬間に釣り上げる。待つほど大物</span></p>
+          <h3>遊び方</h3>
+          <p class="detail-play">魚の影が近づくのを見て、「！」の瞬間にタップします。待つほど大物が育ちますが、待ちすぎると逃げてしまいます。えさは10個だけです。</p>
+          <h3>見どころ</h3>
+          <ul class="highlights"><li>待つほど大物、待ちすぎると逃げる駆け引き</li><li>えさ10個という有限さが、判断を重くします</li><li>「！」の一瞬に賭ける気持ちよさ</li></ul>
+          <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-turibori">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのゲーム">
+        <a href="#game/aoitori"><span class="dn-k">← 前のゲーム</span><span class="dn-t">青い鳥と7つの島</span></a>
+        <a class="dn-next" href="#game/katanuki"><span class="dn-k">次のゲーム →</span><span class="dn-t">かたぬき</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-katanuki" data-title="かたぬき" hidden>
+      <div class="detail-top"><a class="back-link" href="#games">← ゲーム節へ戻る</a></div>
+      <div class="detail-grid">
+        <figure class="detail-media"><img class="detail-img" src="assets/asset-019.png" width="780" height="1688" decoding="async" data-gif="assets/asset-020.gif" alt="かたぬきの画面。星型の破線が入った丸い型と、横にいる青い鳥" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <div class="detail-info">
+          <div class="car-meta"><span class="genre">江戸・祭り</span><span class="status">試作中</span><span class="meta-spec">60秒</span></div>
+          <h2 tabindex="-1">かたぬき</h2>
+          <p class="detail-hook">あと1ミリで割れる、江戸の屋台遊び。</p>
+          <p class="op-line"><b>なぞる</b><span>線の内側ぎりぎりをなぞって切り取る</span></p>
+          <h3>遊び方</h3>
+          <p class="detail-play">線の内側ぎりぎりをなぞるほど点が増えます。攻めるほど割れやすくなり、ひびが3回入ると終わりです。</p>
+          <h3>見どころ</h3>
+          <ul class="highlights"><li>攻めるほど点が増え、同時に割れやすくなる</li><li>ひび3回で終わる、後がない緊張</li><li>江戸の屋台遊びを、そのままの手触りで</li></ul>
+          <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-katanuki">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのゲーム">
+        <a href="#game/turibori"><span class="dn-k">← 前のゲーム</span><span class="dn-t">つりぼり</span></a>
+        <a class="dn-next" href="#game/rhythm"><span class="dn-k">次のゲーム →</span><span class="dn-t">リズムタップ</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-machigai" data-title="間違い探しスプリント" hidden>
+      <div class="detail-top"><a class="back-link" href="#games">← ゲーム節へ戻る</a></div>
+      <div class="detail-grid">
+        <figure class="detail-media"><img class="detail-img" src="assets/asset-021.png" width="800" height="1067" decoding="async" data-gif="assets/asset-022.gif" alt="間違い探しスプリントの画面。タイルが並び、1つだけ違うものが混ざっている" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <div class="detail-info">
+          <div class="car-meta"><span class="genre">探す・反射</span><span class="status">試作中</span><span class="meta-spec">60秒</span></div>
+          <h2 tabindex="-1">間違い探しスプリント</h2>
+          <p class="detail-hook">1つだけ違うタイルを、速く探す。</p>
+          <p class="op-line"><b>タップ</b><span>1つだけ違うタイルを、速く見つける</span></p>
+          <h3>遊び方</h3>
+          <p class="detail-play">並んだタイルの中から、1つだけ違うものをタップします。見つける速さが、そのまま点になります。</p>
+          <h3>見どころ</h3>
+          <ul class="highlights"><li>見つける速さが、そのまま点になる明快さ</li><li>説明なしで、誰でもすぐに遊べます</li><li>見つけた瞬間の爽快さが続く60秒</li></ul>
+          <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-machigai">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのゲーム">
+        <a href="#game/judge"><span class="dn-k">← 前のゲーム</span><span class="dn-t">ルールが変わる3秒ジャッジ</span></a>
+        <a class="dn-next" href="#game/tsumiage"><span class="dn-k">次のゲーム →</span><span class="dn-t">つみあげタワー</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-rhythm" data-title="リズムタップ" hidden>
+      <div class="detail-top"><a class="back-link" href="#games">← ゲーム節へ戻る</a></div>
+      <div class="detail-grid">
+        <figure class="detail-media"><img class="detail-img" src="assets/asset-023.png" width="800" height="1067" decoding="async" data-gif="assets/asset-024.gif" alt="リズムタップの画面。4つのレーンにノーツが流れている" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <div class="detail-info">
+          <div class="car-meta"><span class="genre">リズム</span><span class="status">試作中</span><span class="meta-spec">60秒</span></div>
+          <h2 tabindex="-1">リズムタップ</h2>
+          <p class="detail-hook">4レーンを、拍に合わせて叩く。</p>
+          <p class="op-line"><b>タップ</b><span>流れるノーツを、拍のタイミングで叩く</span></p>
+          <h3>遊び方</h3>
+          <p class="detail-play">4つのレーンを流れてくるノーツを、拍のタイミングでタップします。操作はひとつだけです。</p>
+          <h3>見どころ</h3>
+          <ul class="highlights"><li>操作ひとつで、リズムの気持ちよさに寄せました</li><li>4レーンを拍に合わせて叩く爽快感</li><li>覚えることは、拍に合わせることだけ</li></ul>
+          <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-rhythm">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのゲーム">
+        <a href="#game/katanuki"><span class="dn-k">← 前のゲーム</span><span class="dn-t">かたぬき</span></a>
+        <a class="dn-next" href="#game/trivia"><span class="dn-k">次のゲーム →</span><span class="dn-t">トリビアナイト</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-trivia" data-title="トリビアナイト" hidden>
+      <div class="detail-top"><a class="back-link" href="#games">← ゲーム節へ戻る</a></div>
+      <div class="detail-grid">
+        <figure class="detail-media"><img class="detail-img" src="assets/asset-025.png" width="800" height="1056" decoding="async" data-gif="assets/asset-026.gif" alt="トリビアナイトの画面。クイズのお題と選択肢が表示されている" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <div class="detail-info">
+          <div class="car-meta"><span class="genre">クイズ・対抗</span><span class="status">試作中</span><span class="meta-spec">お題150問</span></div>
+          <h2 tabindex="-1">トリビアナイト</h2>
+          <p class="detail-hook">お題150問の、チーム対抗クイズ。</p>
+          <p class="op-line"><b>タップ</b><span>お題に答えて、チームで競う</span></p>
+          <h3>遊び方</h3>
+          <p class="detail-play">知識を競うチーム対抗形式のクイズです。お題は150問用意しています。</p>
+          <h3>見どころ</h3>
+          <ul class="highlights"><li>見ている人も一緒に考えられる、観客参加の型</li><li>チーム対抗で盛り上がる形式</li><li>お題は150問</li></ul>
+          <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-trivia">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのゲーム">
+        <a href="#game/rhythm"><span class="dn-k">← 前のゲーム</span><span class="dn-t">リズムタップ</span></a>
+        <a class="dn-next" href="#game/judge"><span class="dn-k">次のゲーム →</span><span class="dn-t">ルールが変わる3秒ジャッジ</span></a>
+      </nav>
+    </article>
+  </div>
+</div>
+<div id="tool-detail" hidden>
+  <div class="wrap detail-wrap">
+    <article class="detail-page" id="detail-tool-onboarding" data-title="オンボーディング支援ツール" hidden>
+      <div class="detail-top"><a class="back-link" href="#card-tool-onboarding">← ツール節へ戻る</a></div>
+      <div class="tool-detail-grid">
+        <div class="tool-head detail-info">
+          <div class="car-meta"><span class="genre">オンボーディング</span><span class="status">試作中</span></div>
+          <h2 tabindex="-1"><span class="seg">オンボーディング</span><span class="seg">支援ツール</span></h2>
+          <p class="detail-hook"><span class="seg">新人の相談が止まっても、</span><span class="seg">誰も気づけない——をなくす。</span></p>
+        </div>
+        <figure class="tool-visual">
+          <div class="frame">
+            <span class="stage-chip">実画面（ダミーデータ）</span>
+            <picture><source media="(max-width:899px)" srcset="assets/asset-027.webp" /><img src="assets/asset-028.webp" width="1440" height="726" decoding="async" alt="オンボーディング支援ツールの実画面。担当の新人の状態と、次にやることが表示されている" /></picture>
+            <span class="pin" style="--xm:64%;--ym:21%;--xd:21%;--yd:25%" aria-hidden="true">1</span>
+            <span class="pin" style="--xm:88%;--ym:42%;--xd:79%;--yd:50%" aria-hidden="true">2</span>
+            <span class="pin" style="--xm:88%;--ym:52%;--xd:77%;--yd:86%" aria-hidden="true">3</span>
+          </div>
+          <figcaption>試作の実画面です。名前・件数はすべてダミーデータです。スマホでは新人の画面、PCでは先輩（メンター）の画面を表示しています。</figcaption>
+        </figure>
+        <div class="tool-body detail-info">
+          <h3>どんな場面の困りごとか</h3>
+          <p class="detail-play">新人の相談が止まっても、誰も気づけない。新人→メンター→上司といういつもの相談経路だけでは、途中で止まった相談が見えなくなります。</p>
+          <h3>どう解いているか</h3>
+          <p class="detail-play">いつもの相談経路に加えて、<b>直接相談できる2本目の経路</b>（HR・外部窓口へ直接）と、相談が止まった<b>沈黙の検知</b>を用意します。状態を画面の上の方に集約し、「声をかけるべき人」が先に目に入る形にしています。</p>
+          <h3>UI/UXの工夫</h3>
+          <ol class="annotations"><li><span class="no">1</span><p><b>状態が一目で分かる</b>担当の新人を「声をかける／卒業を確認／順調」に分け、件数を大きく表示。誰に声をかけるべきか、開いた瞬間に分かります。新人の画面では進み具合（2/7クリア）と現在地のルートが同じ役割を担います。</p></li><li><span class="no">2</span><p><b>止まっている理由まで書く</b>「今週0件クリア・持ち越し3件。様子を聞いてみてください」のように、数字の理由と次の一手まで一文で添えます。新人の画面では持ち越しタスクが一番上に来ます。</p></li><li><span class="no">3</span><p><b>次にやることはボタンひとつ</b>「卒業にする」「クリアにする」のように、判断と記録を1タップで終えられる導線にし、入力の手間を減らしています。</p></li></ol>
+          <p class="release-note">相談経路2本目（直接相談＋沈黙検知）を追加した試作です。公開・導入の実績はまだありません。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-onboarding">制作物一覧の該当項目</a><a href="#contact/solution">この分野で相談する</a></nav>
+      <nav class="detail-nav" aria-label="ほかのツール">
+        <a href="#tool/article-research"><span class="dn-k">← 前のツール</span><span class="dn-t">記事研究の仕組み化</span></a>
+        <a class="dn-next" href="#tool/game-check"><span class="dn-k">次のツール →</span><span class="dn-t">ゲーム点検の検証手順</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-tool-release-check" data-title="ゲーム公開前チェック" hidden>
+      <div class="detail-top"><a class="back-link" href="#card-tool-release-check">← ツール節へ戻る</a></div>
+      <div class="tool-detail-grid">
+        <div class="tool-head detail-info">
+          <div class="car-meta"><span class="genre">公開前チェック</span><span class="status idea">構想・未実装</span></div>
+          <h2 tabindex="-1">ゲーム公開前チェック</h2>
+          <p class="detail-hook">公開前の見落としを、手順で潰す。まだ構想段階です。</p>
+        </div>
+        <figure class="tool-visual">
+          <div class="tool-diagram-big"><span class="stage-chip diagram-chip">図解</span><ul class="check-list">
+            <li><span class="box" aria-hidden="true"></span><span><span class="step-no">1</span>触り心地を実機で確かめる</span></li>
+            <li><span class="box" aria-hidden="true"></span><span><span class="step-no">2</span>文字の読みやすさ・重なりを見る</span></li>
+            <li><span class="box" aria-hidden="true"></span><span><span class="step-no">3</span>スマホ表示で崩れがないか見る</span></li>
+          </ul></div>
+          <figcaption>構想段階のため、実画面はまだありません。</figcaption>
+        </figure>
+        <div class="tool-body detail-info">
+          <h3>どんな場面の困りごとか</h3>
+          <p class="detail-play">公開直前に、操作の触り心地や文字の重なり、スマホ表示の崩れといった見落としが残りやすい。</p>
+          <h3>どう解いているか</h3>
+          <p class="detail-play">公開前に確認する項目を手順として固定し、毎回同じ順で潰せる形にする構想です。項目は、実際に見落としてきた点から作ります。</p>
+          <h3>UI/UXの工夫</h3>
+          <ol class="annotations"><li><span class="no">1</span><p><b>実機で触って確かめる</b>画面上の確認だけでは分からない触り心地を、公開前に実機で確かめる項目として最初に置きます。</p></li><li><span class="no">2</span><p><b>読みやすさと重なりを見る</b>文字の読みやすさ・要素の重なりは、作った本人ほど見落とします。独立した確認項目にします。</p></li><li><span class="no">3</span><p><b>スマホ表示の崩れを見る</b>スマホ幅での溢れ・改行の崩れを、公開前の必須確認にします。</p></li></ol>
+          <p class="release-note">まだ作っていません。構想として項目を整理している段階です。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-release-check">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのツール">
+        <a href="#tool/game-check"><span class="dn-k">← 前のツール</span><span class="dn-t">ゲーム点検の検証手順</span></a>
+        <a class="dn-next" href="#tool/ai-team"><span class="dn-k">次のツール →</span><span class="dn-t">AIチーム運用</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-tool-game-check" data-title="ゲーム点検の検証手順" hidden>
+      <div class="detail-top"><a class="back-link" href="#card-tool-game-check">← ツール節へ戻る</a></div>
+      <div class="tool-detail-grid">
+        <div class="tool-head detail-info">
+          <div class="car-meta"><span class="genre">検証手順</span><span class="status">運用中</span></div>
+          <h2 tabindex="-1">ゲーム点検の検証手順</h2>
+          <p class="detail-hook">遊び直して直し、記録を残す。38作の点検で運用中。</p>
+        </div>
+        <figure class="tool-visual">
+          <div class="tool-diagram-big"><span class="stage-chip diagram-chip">図解</span><div class="route"><span class="node"><span class="step-no">1</span>遊び直す</span><span class="arrow">→</span><span class="node"><span class="step-no">2</span>直す</span><span class="arrow">→</span><span class="node hot"><span class="step-no">3</span>記録を残す</span></div></div>
+          
+        </figure>
+        <div class="tool-body detail-info">
+          <h3>どんな場面の困りごとか</h3>
+          <p class="detail-play">作ったゲームが増えるほど、触り心地や表示の不具合がどこに残っているか分からなくなる。</p>
+          <h3>どう解いているか</h3>
+          <p class="detail-play">作ったゲームを遊び直し、触り心地と表示を直し、結果を記録に残す流れを手順化しました。38作を点検した記録をもとに運用しています。</p>
+          <h3>UI/UXの工夫</h3>
+          <ol class="annotations"><li><span class="no">1</span><p><b>まず遊び直す</b>仕様やコードではなく、実際に遊んだ感触から点検を始めます。</p></li><li><span class="no">2</span><p><b>直したら記録を残す</b>修正内容と判定を記録し、次に同じ見落としを繰り返さない形にします。</p></li><li><span class="no">3</span><p><b>全作に同じ手順を回す</b>題材ごとに基準がぶれないよう、同じ手順で点検します。</p></li></ol>
+          <p class="release-note">38作の点検記録をもとに運用中です。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-game-check">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="detail-nav" aria-label="ほかのツール">
+        <a href="#tool/onboarding"><span class="dn-k">← 前のツール</span><span class="dn-t">オンボーディング支援ツール</span></a>
+        <a class="dn-next" href="#tool/release-check"><span class="dn-k">次のツール →</span><span class="dn-t">ゲーム公開前チェック</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-tool-article-research" data-title="記事研究の仕組み化" hidden>
+      <div class="detail-top"><a class="back-link" href="#card-tool-article-research">← ツール節へ戻る</a></div>
+      <div class="tool-detail-grid">
+        <div class="tool-head detail-info">
+          <div class="car-meta"><span class="genre">記事研究</span><span class="status">運用中</span></div>
+          <h2 tabindex="-1">記事研究の仕組み化</h2>
+          <p class="detail-hook">人気記事から「型」を抽出し、自分の記事へ。</p>
+        </div>
+        <figure class="tool-visual">
+          <div class="tool-diagram-big"><span class="stage-chip diagram-chip">図解</span><div class="route"><span class="node"><span class="step-no">1</span>人気記事を調べる</span><span class="arrow">→</span><span class="node"><span class="step-no">2</span>型を抽出</span><span class="arrow">→</span><span class="node hot"><span class="step-no">3</span>自分の記事へ</span></div></div>
+          
+        </figure>
+        <div class="tool-body detail-info">
+          <h3>どんな場面の困りごとか</h3>
+          <p class="detail-play">記事を書くたびに、効く構成や見せ方を感覚で決めると、再現性がなく上達が見えにくい。</p>
+          <h3>どう解いているか</h3>
+          <p class="detail-play">人気記事を大量に調べて「型」を抽出し、自分の記事に適用して見直す仕組みです。調べた結果は、次に書くときにも使える形で残します。</p>
+          <h3>UI/UXの工夫</h3>
+          <ol class="annotations"><li><span class="no">1</span><p><b>大量に調べて型にする</b>単発の感想ではなく、多くの記事に共通する型として抽出します。</p></li><li><span class="no">2</span><p><b>自分の記事に適用する</b>型は眺めるためではなく、次に書く記事へ適用して初めて意味を持ちます。</p></li><li><span class="no">3</span><p><b>見直して更新する</b>適用結果を見直し、型の側も更新していきます。</p></li></ol>
+          <p class="release-note">仕組みとして運用中です。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-article-research">制作物一覧の該当項目</a><a href="#contact/promotion">この分野で相談する</a></nav>
+      <nav class="detail-nav" aria-label="ほかのツール">
+        <a href="#tool/ai-team"><span class="dn-k">← 前のツール</span><span class="dn-t">AIチーム運用</span></a>
+        <a class="dn-next" href="#tool/onboarding"><span class="dn-k">次のツール →</span><span class="dn-t">オンボーディング支援ツール</span></a>
+      </nav>
+    </article>
+    <article class="detail-page" id="detail-tool-ai-team" data-title="AIチーム運用" hidden>
+      <div class="detail-top"><a class="back-link" href="#card-tool-ai-team">← ツール節へ戻る</a></div>
+      <div class="tool-detail-grid">
+        <div class="tool-head detail-info">
+          <div class="car-meta"><span class="genre">AI運用</span><span class="status">運用中</span></div>
+          <h2 tabindex="-1">AIチーム運用</h2>
+          <p class="detail-hook">知見と判断記録を共有し、次の担当へ引き継ぐ。</p>
+        </div>
+        <figure class="tool-visual">
+          <div class="tool-diagram-big"><span class="stage-chip diagram-chip">図解</span><div class="route"><span class="node"><span class="step-no">1</span>調べる</span><span class="arrow">→</span><span class="node"><span class="step-no">2</span>型にする</span><span class="arrow">→</span><span class="node hot"><span class="step-no">3</span>知見を共有</span></div></div>
+          
+        </figure>
+        <div class="tool-body detail-info">
+          <h3>どんな場面の困りごとか</h3>
+          <p class="detail-play">複数のAIと作業すると、調べたことや決めた理由が会話の中に埋もれ、次の担当が同じ調査を繰り返してしまう。</p>
+          <h3>どう解いているか</h3>
+          <p class="detail-play">複数のAIと知見・判断記録を共有し、次の担当やAIへ引き継げる形で回しています。調べた結果は型にして残し、共有します。</p>
+          <h3>UI/UXの工夫</h3>
+          <ol class="annotations"><li><span class="no">1</span><p><b>判断の理由まで残す</b>結論だけでなく、なぜそう決めたかを記録し、引き継ぎで迷わない形にします。</p></li><li><span class="no">2</span><p><b>型にして再利用する</b>一度調べたことは手順・型として残し、次回はそこから始めます。</p></li><li><span class="no">3</span><p><b>共有して重複を減らす</b>知見を共有することで、同じ調査の繰り返しを減らします。</p></li></ol>
+          <p class="release-note">日常の制作・調査で実際に回しています。</p>
+        </div>
+      </div>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-ai-team">制作物一覧の該当項目</a><a href="#contact/ai">この分野で相談する</a></nav>
+      <nav class="detail-nav" aria-label="ほかのツール">
+        <a href="#tool/release-check"><span class="dn-k">← 前のツール</span><span class="dn-t">ゲーム公開前チェック</span></a>
+        <a class="dn-next" href="#tool/article-research"><span class="dn-k">次のツール →</span><span class="dn-t">記事研究の仕組み化</span></a>
+      </nav>
+    </article>
+  </div>
+</div>
+<div id="contact-detail" hidden>
+  <div class="wrap detail-wrap">
+    <article class="detail-page" id="detail-contact" data-title="問い合わせ">
+      <div class="detail-top"><a class="back-link contact-back" href="#consult">← 相談メニューへ戻る</a></div>
+      <div class="closing-card contact-card">
+        <div class="closing-id">
+          <img src="assets/asset-005.webp" width="960" height="1280" alt="作る人Birdman" />
+        <img class="mascot foot-mascot" src="assets/asset-029.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
+          <p class="about-name">Birdman Studio</p>
+        </div>
+        <div class="closing-copy">
+          <h2 tabindex="-1">問い合わせフォーム</h2>
+          <p>「こんなこと、相談できる？」の段階で大丈夫です。</p>
+          <div class="contact-mail">
+            <a class="addr addr-email" href="mailto:hiroki.torii4649@gmail.com" aria-label="メールアドレス hiroki.torii4649@gmail.com へメールする">hiroki.torii4649@gmail.com</a>
+            <button type="button" class="copy-btn copy-email-btn" data-copy="hiroki.torii4649@gmail.com"><span class="copy-email-label">コピー</span></button>
+          </div>
+          <form class="consult-form" id="consult-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-name">お名前<span class="opt">任意</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="例：山田" />
+              </div>
+              <div class="field">
+                <label for="f-email">返信先メールアドレス<span class="req">必須</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="f-email-error" />
+                <p class="field-error" id="f-email-error" hidden>返信先メールアドレスを、正しい形式で入力してください。</p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-domain">相談領域</label>
+                <select id="f-domain" name="domain">
+                  <option>ゲーム企画・開発</option>
+                  <option>AI推進・コンサルティング</option>
+                  <option>プロジェクトマネジメント</option>
+                  <option>ソリューション・デリバリー</option>
+                  <option>プロモーション</option>
+                  <option>マーケティング</option>
+                  <option selected>その他</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-timing">希望時期<span class="opt">任意</span></label>
+                <input id="f-timing" name="timing" type="text" placeholder="例：来月から／急ぎではありません" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-message">相談内容<span class="req">必須</span></label>
+              <textarea id="f-message" name="message" rows="6" placeholder="どこで止まっているかだけでも大丈夫です。作る前でも、作った後でも。" aria-describedby="f-message-error"></textarea>
+              <p class="field-error" id="f-message-error" hidden>相談内容を入力してください。一言だけでも大丈夫です。</p>
+            </div>
+            <button type="submit" class="form-submit">メールアプリで相談を送る</button>
+            <p class="form-note">入力内容は保存されず、メールアプリから送信されます。開かない場合は、上のアドレスへ直接どうぞ。</p>
+          </form>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+<noscript><style>#game-detail[hidden],#tool-detail[hidden],#contact-detail[hidden],.detail-page[hidden]{display:block!important}</style></noscript>
+
+<main class="wrap" id="main" tabindex="-1">
+  <section id="now" tabindex="-1">
+    <div class="now-band reveal">
+      <img class="mascot mascot-now" src="assets/asset-001.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
+      <div class="now-head">
+        <h2>現在地</h2>
+        <span class="now-date">2026年12月時点</span>
+      </div>
+      <ul class="now-summary">
+        <li><a href="#list/all/all" aria-label="制作物一覧をすべて表示"><span class="k">制作物ぜんぶ</span><span class="v"><span class="nb">89件</span></span></a></li>
+        <li><a href="#list/all/ready" aria-label="制作物一覧で公開中・準備中の11件を表示"><span class="k">公開中・準備中</span><span class="v"><span class="nb">11件</span></span></a></li>
+        <li><a href="#list/all/trial" aria-label="制作物一覧で試作・制作中の65件を表示"><span class="k">試作・制作中</span><span class="v"><span class="nb">65件</span></span></a></li>
+        <li class="now-split"><a href="#list/all/operating" aria-label="制作物一覧で運用中の12件を表示"><span class="k">運用中</span><span class="v"><span class="nb">12件</span></span></a><a href="#list/all/idea" aria-label="制作物一覧で構想の1件を表示"><span class="k">構想</span><span class="v"><span class="nb">1件</span></span></a></li>
+      </ul>
+      <ul class="moves" aria-label="最近の動き">
+        <li><span><a href="#tool/game-check">60秒ゲームを遊び直して、触り心地を改善中</a></span></li>
+        <li><span><a href="#item-game-osanpo-bingo">おさんぽビンゴバトル</a>・<a href="#item-game-emotion">Emotion Games</a>・<a href="#item-tool-otsukai">おうちのおつかい</a>など、<a href="#list/all/public">6件が公開中</a></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="games" tabindex="-1">
+    <div class="sec-head reveal">
+      <h2>ゲーム</h2>
+      <p>代表<span class="nb">2作</span>です。</p>
+      <a class="sec-more" href="#list/game/all">ほかは制作物一覧へ</a>
+    </div>
+    <article class="game-card rep-lead reveal" id="card-game-osanpo" tabindex="-1">
+      <a class="rep-lead-img" href="https://osanpobingo-battle.com" target="_blank" rel="noopener" aria-label="おさんぽビンゴバトルの公開先を開く"><img src="assets/asset-030.webp" width="841" height="1000" loading="eager" decoding="sync" alt="" /></a>
+      <div class="rep-lead-body">
+        <span class="car-meta"><span class="status ready">公開中</span><span class="genre">散歩・ビンゴ</span></span>
+        <h3>おさんぽビンゴバトル</h3>
+        <p class="hook">いつもの散歩が、宝さがしに変わる。</p>
+        <p class="rep-desc">カードのお題を街で見つけて写真でパチリ。合言葉で、友達・家族と同じカードでバトルもできます。</p>
+        <p class="rep-links"><a class="rep-play" href="https://osanpobingo-battle.com" target="_blank" rel="noopener">公開先で遊ぶ ↗</a><a href="#item-game-osanpo-bingo">一覧の該当項目</a></p>
+      </div>
+    </article>
+    <article class="game-card rep-second reveal" id="card-game-fishing" tabindex="-1">
+      <span class="rep-logo rep-logo-fishing" aria-hidden="true"><img src="assets/asset-031.svg" width="512" height="512" loading="eager" decoding="sync" alt="" /><span class="rep-logo-name">釣りゲーム</span></span>
+      <div class="game-body">
+        <span class="game-meta"><span class="status">試作中</span><span class="genre">釣り・町づくり</span></span>
+        <h3>釣りゲーム</h3>
+        <p class="hook">釣って、町を起こして、ボスに挑む。</p>
+        <p class="rep-desc">リリース候補として、実機で遊び心地を確認中です。</p>
+        <p class="rep-links"><a href="#item-game-50">一覧の該当項目</a></p>
+      </div>
+    </article>
+    <p class="games-note"><span class="nb">60秒ゲーム10作</span>の専用ページも、<a href="#list/game/all">制作物一覧</a>から開けます。</p>
+  </section>
+
+  <section id="tools" tabindex="-1">
+    <div class="sec-head reveal">
+      <h2>ツールと仕組み</h2>
+      <p>漏れと見落としを減らす、代表<span class="nb">5件</span>です。</p>
+      <a class="sec-more" href="#list/all/all">ほかは制作物一覧へ</a>
+    </div>
+    <div class="tool-layout">
+      <a class="tool-feature reveal" id="card-tool-onboarding" href="#tool/onboarding" data-tool="onboarding">
+        <span class="tool-feature-img"><span class="stage-chip">実画面（ダミーデータ）</span><picture><source media="(max-width:640px)" srcset="assets/asset-027.webp" /><img src="assets/asset-028.webp" width="1440" height="726" alt="オンボーディング支援ツールの画面。担当の新人3人の状態が「声をかける」「卒業を確認」「順調」に分かれて表示されている" /></picture></span>
+        <div class="tool-feature-body">
+          <span class="car-meta"><span class="status">試作中</span></span>
+          <h3><span class="seg">オンボーディング</span><span class="seg">支援ツール</span></h3>
+          <span class="hook"><span class="seg">新人の相談が止まっても、</span><span class="seg">誰も気づけない——をなくす。</span></span>
+        </div>
+      </a>
+      <ul class="tool-rows reveal">
+        <li><a class="tool-row" id="card-tool-game-check" href="#tool/game-check" data-tool="game-check"><span class="tool-row-main"><span class="tool-row-title">ゲーム点検の検証手順</span><span class="tool-row-desc">遊び直して直し、記録を残す。38作の点検で運用中。</span></span><span class="status">運用中</span></a></li>
+        <li><a class="tool-row" id="card-tool-release-check" href="#tool/release-check" data-tool="release-check"><span class="tool-row-main"><span class="tool-row-title">ゲーム公開前チェック</span><span class="tool-row-desc">公開前の見落としを、手順で潰す。</span></span><span class="status idea">構想・未実装</span></a></li>
+        <li><a class="tool-row" id="card-tool-ai-team" href="#tool/ai-team" data-tool="ai-team"><span class="tool-row-main"><span class="tool-row-title">AIチーム運用</span><span class="tool-row-desc">知見と判断記録を共有し、次の担当へ引き継ぐ。</span></span><span class="status">運用中</span></a></li>
+        <li><a class="tool-row" id="card-tool-article-research" href="#tool/article-research" data-tool="article-research"><span class="tool-row-main"><span class="tool-row-title">記事研究の仕組み化</span><span class="tool-row-desc">人気記事から「型」を抽出し、自分の記事へ。</span></span><span class="status">運用中</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="consult" tabindex="-1">
+    <div class="sec-head reveal">
+      <h2>相談メニュー</h2>
+    </div>
+    <div class="consult-group" id="consult-make">
+      <div class="consult-group-head reveal">
+        <p class="verb"><span class="marker">作る</span></p>
+        <p class="gloss">まず、形にする。</p>
+        <img class="mascot group-mascot" src="assets/asset-002.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
+      </div>
+      <div class="consult-cards">
+        <article class="consult-card reveal" id="consult-card-game" tabindex="-1" style="--d:0.00s">
+          <h3>ゲーム企画・開発</h3>
+          <p class="promise">遊びの核を決めて、触れる形まで作ります。</p>
+          <div class="voice"><ul><li>企画の面白さを早く確かめたい</li><li>既存ゲームの触り心地や分かりやすさを良くしたい</li></ul></div>
+          <p class="proof">実践：あおまるシリーズなど、<a href="#list/game/all">ゲーム制作</a>を継続中</p>
+          <a class="consult-link" href="#contact/game" data-domain="ゲーム企画・開発">この内容で相談する</a>
+        </article>
+        <article class="consult-card reveal" id="consult-card-ai" tabindex="-1" style="--d:0.08s">
+          <h3>AI推進・コンサルティング</h3>
+          <p class="promise">AIを入れる前に、どこに効くかを決めます。</p>
+          <div class="voice"><ul><li>AI活用の当たりを付けたい</li><li>運用ルールやガードレールを整えたい</li></ul></div>
+          <p class="proof">実践：AIエージェントとの協働と、知見を残す<a href="#tool/ai-team">仕組み化</a></p>
+          <a class="consult-link" href="#contact/ai" data-domain="AI推進・コンサルティング">この内容で相談する</a>
+        </article>
+      </div>
+    </div>
+    <div class="consult-group" id="consult-move">
+      <div class="consult-group-head reveal">
+        <p class="verb"><span class="marker">進める</span></p>
+        <p class="gloss">止めずに、着地させる。</p>
+        <img class="mascot group-mascot" src="assets/asset-001.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
+      </div>
+      <div class="consult-cards">
+        <article class="consult-card reveal" id="consult-card-pm" tabindex="-1" style="--d:0.00s">
+          <h3>プロジェクトマネジメント</h3>
+          <p class="promise">計画・進行・合意形成を回して、案件を着地させます。</p>
+          <div class="voice"><ul><li>止まっている案件を立て直したい</li><li>関係者の認識が揃っていない</li></ul></div>
+          <p class="proof">実践：<a href="#list/all/all">複数の制作物</a>の優先順位と次の一手を整理する運用</p>
+          <a class="consult-link" href="#contact/pm" data-domain="プロジェクトマネジメント">この内容で相談する</a>
+        </article>
+        <article class="consult-card reveal" id="consult-card-solution" tabindex="-1" style="--d:0.08s">
+          <h3>ソリューション・デリバリー</h3>
+          <p class="promise">課題を解く形に落として、現場で使える状態まで届けます。</p>
+          <div class="voice"><ul><li>AIツールを入れたが現場で使われていない</li><li>試作を運用に乗せたい</li></ul></div>
+          <p class="proof">実践：<a href="#tool/onboarding">オンボーディング支援の試作</a>（直接相談＋沈黙検知）</p>
+          <a class="consult-link" href="#contact/solution" data-domain="ソリューション・デリバリー">この内容で相談する</a>
+        </article>
+      </div>
+    </div>
+    <div class="consult-group" id="consult-deliver">
+      <div class="consult-group-head reveal">
+        <p class="verb"><span class="marker">届ける</span></p>
+        <p class="gloss">見つけてもらい、次に活かす。</p>
+        <img class="mascot group-mascot" src="assets/asset-029.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
+      </div>
+      <div class="consult-cards">
+        <article class="consult-card reveal" id="consult-card-promotion" tabindex="-1" style="--d:0.00s">
+          <h3>プロモーション</h3>
+          <p class="promise">作ったものを、見つけてもらえる形にします。</p>
+          <div class="voice"><ul><li>公開前の見せ方を整えたい</li><li>サムネイルや紹介文の切り口が欲しい</li></ul></div>
+          <p class="proof">実践：ゲーム紹介文の設計と、媒体ごとの<a href="#tool/article-research">記事の書き分け</a></p>
+          <a class="consult-link" href="#contact/promotion" data-domain="プロモーション">この内容で相談する</a>
+        </article>
+        <article class="consult-card reveal" id="consult-card-marketing" tabindex="-1" style="--d:0.08s">
+          <h3>マーケティング</h3>
+          <p class="promise">誰に何が刺さったかを測って、次に活かします。</p>
+          <div class="voice"><ul><li>反応の読み解き方を知りたい</li><li>発信を単発で終わらせず続けられる形にしたい</li></ul></div>
+          <p class="proof">実践：計測と改善を前提にした<a href="#list/all/ready">公開</a>・発信の設計</p>
+          <a class="consult-link" href="#contact/marketing" data-domain="マーケティング">この内容で相談する</a>
+        </article>
+      </div>
+    </div>
+    <div class="consult-closing reveal">
+      <img class="mascot closing-mascot" src="assets/asset-029.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
+      <p><b>まずは「どこで止まっているか」だけでも大丈夫です。</b></p>
+      <a href="#contact">問い合わせへ</a>
+    </div>
+  </section>
+
+  <section id="list" tabindex="-1">
+    <div class="sec-head reveal">
+      <img class="mascot sec-mascot" src="assets/asset-004.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
+      <h2>制作物一覧</h2>
+      <p>新しいものから順に、状態つきで。</p>
+    </div>
+    <div class="filter-groups">
+    <div class="filter-bar" role="group" aria-label="カテゴリで絞り込む">
+      <span class="filter-label" aria-hidden="true">カテゴリ</span>
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">すべて</button>
+      <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">ゲーム</button>
+      <button type="button" class="filter-btn" data-filter="tool" aria-pressed="false">ツール・アプリ</button>
+      <button type="button" class="filter-btn" data-filter="system" aria-pressed="false">仕組み・記事</button>
+    </div>
+    <div class="filter-bar" role="group" aria-label="状態で絞り込む">
+      <span class="filter-label" aria-hidden="true">状態</span>
+      <button type="button" class="filter-btn" data-status-filter="all" aria-pressed="true">すべて</button>
+      <button type="button" class="filter-btn" data-status-filter="ready" aria-pressed="false">公開中・準備中</button>
+      <button type="button" class="filter-btn" data-status-filter="trial" aria-pressed="false">試作・制作中</button>
+      <button type="button" class="filter-btn" data-status-filter="operating" aria-pressed="false">運用中</button>
+      <button type="button" class="filter-btn" data-status-filter="idea" aria-pressed="false">構想</button>
+    </div>
+    </div>
+    <p class="filter-status" id="filter-status" aria-live="polite"></p>
+    <details class="cat" data-cat="game">
+          <summary>ゲーム<span class="cnt"><span class="nb">55件</span>（<span class="nb">60秒42作</span>＋感情シリーズを<span class="nb">1件</span>＋その他<span class="nb">12件</span>）</span><span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="catalog">
+              <div class="cat-item" id="item-game-48" tabindex="-1" data-cat="game" data-status="trial"><span class="t">あおまるホーム</span><span class="op">タップで反応する、あおまるのホーム画面</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.22</span></span></div>
+              <div class="cat-item" id="item-game-46" tabindex="-1" data-cat="game" data-status="trial"><span class="t">あおまる指パルクール</span><span class="op">指<span class="nb">2本</span>交互タップで屋根わたり</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.20</span></span></div>
+              <div class="cat-item" id="item-game-45" tabindex="-1" data-cat="game" data-status="trial"><span class="t">振るだけスクラッチDJ</span><span class="op">左右スワイプでスクラッチ</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.19</span></span></div>
+              <div class="cat-item" id="item-game-judge" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/judge"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></a></span><span class="op">タップで色か意味を答える</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.17</span></span></div>
+              <div class="cat-item" id="item-game-machigai" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="#game/machigai">間違い探しスプリント</a></span><span class="op"><span class="nb">1つ</span>だけ違うタイルを探す</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.17</span></span></div>
+              <div class="cat-item" id="item-game-15" tabindex="-1" data-cat="game" data-status="trial"><span class="t">まって！タップ</span><span class="op">合図でタップ、早すぎはフライング</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.17</span></span></div>
+              <div class="cat-item" id="item-game-39" tabindex="-1" data-cat="game" data-status="trial"><span class="t">わなげ</span><span class="op">江戸・祭り｜有限の輪で奥の的を狙う</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.17</span></span></div>
+              <div class="cat-item" id="item-game-17" tabindex="-1" data-cat="game" data-status="trial"><span class="t">ぴったりストップ</span><span class="op">動くバーを目標値で止める</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.17</span></span></div>
+              <div class="cat-item" id="item-game-tsumiage" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/tsumiage">つみあげタワー</a></span><span class="op">揺れる荷物を落として積む</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.16</span></span></div>
+              <div class="cat-item" id="item-game-iroate" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/iroate">色当てイルミネーション</a></span><span class="op">光る歌を覚えて弾き返す</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.16</span></span></div>
+              <div class="cat-item" id="item-game-40" tabindex="-1" data-cat="game" data-status="trial"><span class="t">しゃてき</span><span class="op">江戸・祭り｜弾<span class="nb">15発</span>の射的</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.16</span></span></div>
+              <div class="cat-item" id="item-game-44" tabindex="-1" data-cat="game" data-status="trial"><span class="t">からあげあげる</span><span class="op">注文票どおりに揚げる<span class="nb">60秒</span>営業</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.16</span></span></div>
+              <div class="cat-item" id="item-game-37" tabindex="-1" data-cat="game" data-status="trial"><span class="t">かんじクイズ</span><span class="op">難読漢字<span class="nb">115問</span>に答える</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.16</span></span></div>
+              <div class="cat-item" id="item-game-20" tabindex="-1" data-cat="game" data-status="trial"><span class="t">おみせやさん</span><span class="op">注文どおりに品物を出す接客</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.15</span></span></div>
+              <div class="cat-item" id="item-game-43" tabindex="-1" data-cat="game" data-status="trial"><span class="t">くじびき</span><span class="op">引き直し有料の<span class="nb">2択</span>勝負</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.15</span></span></div>
+              <div class="cat-item" id="item-game-41" tabindex="-1" data-cat="game" data-status="trial"><span class="t">はなびうちあげ</span><span class="op">祭り｜花火玉を合体させて打ち上げる</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.15</span></span></div>
+              <div class="cat-item" id="item-game-49" tabindex="-1" data-cat="game" data-status="trial"><span class="t">歩数計RPG</span><span class="op">歩数で青い鳥が進み、おやつの誘惑と戦う減量連動</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.13</span></span></div>
+              <div class="cat-item" id="item-game-osanpo-bingo" tabindex="-1" data-cat="game" data-status="public"><span class="t"><a href="https://osanpobingo-battle.com" target="_blank" rel="noopener">おさんぽビンゴバトル ↗</a></span><span class="op">公開先で遊べる、歩くビンゴバトル</span><span class="st ready">公開中</span></div>
+              <div class="cat-item" id="item-game-emotion" tabindex="-1" data-cat="game" data-status="public"><span class="t"><a href="https://play.birdman-studio.com/" target="_blank" rel="noopener">Emotion Games ↗</a></span><span class="op">感情を遊ぶ短編<span class="nb">20作品</span>、各<span class="nb">5つ</span>の結末と結末図鑑</span><span class="st ready">公開中</span></div>
+              <div class="cat-item" id="item-game-3" tabindex="-1" data-cat="game" data-status="public"><span class="t"><a href="https://b-w-hiroki.github.io/nomisuke-bingo/" target="_blank" rel="noopener">呑み助ビンゴ ↗</a></span><span class="op">飲み会で盛り上がるビンゴ、ノンアル参加も選べる</span><span class="st ready">公開中</span></div>
+              <div class="cat-item" id="item-game-4" tabindex="-1" data-cat="game" data-status="public"><span class="t"><a href="https://b-w-hiroki.github.io/bingo-party/" target="_blank" rel="noopener">ビンゴパーティ ↗</a></span><span class="op">日常の場面から選ぶビンゴの入口（<span class="nb">5テーマ</span>中<span class="nb">2作品</span>公開）</span><span class="st ready">公開中</span></div>
+              <div class="cat-item" id="item-game-colormatch" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/colormatch">Color Match</a></span><span class="op">言葉と色の食い違いに答える</span><span class="st ready">公開準備中</span></div>
+              <div class="cat-item" id="item-game-aoitori" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="#game/aoitori">青い鳥と<span class="nb">7つ</span>の島</a></span><span class="op">冒険｜<span class="nb">8つ</span>の結末と図鑑、周回引き継ぎ</span><span class="st ">制作中（試作）</span></div>
+              <div class="cat-item" id="item-game-turibori" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="#game/turibori">つりぼり</a></span><span class="op">釣り｜えさ<span class="nb">10個</span>、待つほど大物が育つ</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-katanuki" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="#game/katanuki">かたぬき</a></span><span class="op">江戸・祭り｜線をなぞって型を抜く</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-rhythm" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="#game/rhythm">リズムタップ</a></span><span class="op"><span class="nb">4レーン</span>を拍に合わせて叩く</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-trivia" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="#game/trivia">トリビアナイト</a></span><span class="op">お題<span class="nb">150問</span>のチーム対抗クイズ</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-16" tabindex="-1" data-cat="game" data-status="trial"><span class="t">すうじタッチ25</span><span class="op"><span class="nb">1から25</span>を順に速く押す</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-18" tabindex="-1" data-cat="game" data-status="trial"><span class="t">ペアさがし</span><span class="op">カードをめくってペアをそろえる</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-19" tabindex="-1" data-cat="game" data-status="trial"><span class="t">めいろダッシュ</span><span class="op">スワイプで迷路を駆け抜ける</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-21" tabindex="-1" data-cat="game" data-status="trial"><span class="t">よるのへや</span><span class="op">音と影の方向を当てるホラー</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-22" tabindex="-1" data-cat="game" data-status="trial"><span class="t">あめキャッチ</span><span class="op">傘を動かして雨粒を受ける</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-23" tabindex="-1" data-cat="game" data-status="trial"><span class="t">かげふみ</span><span class="op">鬼の影を踏む、踏み返されたら終わり</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-24" tabindex="-1" data-cat="game" data-status="trial"><span class="t">ことばさがし</span><span class="op">文字盤から言葉をなぞる</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-25" tabindex="-1" data-cat="game" data-status="trial"><span class="t">ふうせんわり</span><span class="op">風船をタップで割る、爆弾は避ける</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-26" tabindex="-1" data-cat="game" data-status="trial"><span class="t">かけざんダッシュ</span><span class="op">九九を<span class="nb">3択</span>で即答する</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-27" tabindex="-1" data-cat="game" data-status="trial"><span class="t">おえかき当て</span><span class="op">下手な絵を見て何か当てる</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-28" tabindex="-1" data-cat="game" data-status="trial"><span class="t">ジャンプ台</span><span class="op">踏み切りのタイミングで飛距離を競う</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-29" tabindex="-1" data-cat="game" data-status="trial"><span class="t">フルーツ切り</span><span class="op">なぞって果物を切る</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-30" tabindex="-1" data-cat="game" data-status="trial"><span class="t">なわとび</span><span class="op">縄のリズムに合わせて跳ぶ</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-31" tabindex="-1" data-cat="game" data-status="trial"><span class="t">ブロックくずし</span><span class="op">パドルでボールを跳ね返す</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-32" tabindex="-1" data-cat="game" data-status="trial"><span class="t">すごろくダッシュ</span><span class="op">サイコロを止めるタイミング勝負</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-33" tabindex="-1" data-cat="game" data-status="trial"><span class="t">たいこたたき</span><span class="op">カッとドンを聞き分けて叩く</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-34" tabindex="-1" data-cat="game" data-status="trial"><span class="t">さかなすくい</span><span class="op">祭り｜ポイが破れる前に魚をすくう</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-35" tabindex="-1" data-cat="game" data-status="trial"><span class="t">おにぎりづくり</span><span class="op">注文どおりの具で作る</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-36" tabindex="-1" data-cat="game" data-status="trial"><span class="t">たまごキャッチ</span><span class="op">落ちる卵を巣で受ける</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-38" tabindex="-1" data-cat="game" data-status="trial"><span class="t">スライドパズル</span><span class="op">ピースを動かして絵をそろえる</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-42" tabindex="-1" data-cat="game" data-status="trial"><span class="t">ヨーヨーつり</span><span class="op">釣り・祭り｜紙ひも<span class="nb">3本</span>で大物を狙う</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-47" tabindex="-1" data-cat="game" data-status="trial"><span class="t">あおまる「どっちが人間？」</span><span class="op">AIのフリをした人間の答えを選ぶ<span class="nb">60秒2択</span></span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-50" tabindex="-1" data-cat="game" data-status="trial"><span class="t">釣りゲーム</span><span class="op">釣り→町おこし→成長→ボスのPWA、リリース候補・実機QA中</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-51" tabindex="-1" data-cat="game" data-status="trial"><span class="t">お江戸歓楽ゲーム</span><span class="op">江戸の町生活アドベンチャーを制作中</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-52" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/shinso-gacha/" target="_blank" rel="noopener">真相ガチャ ↗</a></span><span class="op">都市伝説・陰謀論を集めて黒塗りを剥がす収集ガチャ</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-53" tabindex="-1" data-cat="game" data-status="trial"><span class="t">時計島のシフト</span><span class="op">世界を<span class="nb">90度</span>回転させる<span class="nb">7×7</span>パズル、全<span class="nb">12面</span>・Game Off参加作</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-54" tabindex="-1" data-cat="game" data-status="trial"><span class="t">勇者の試練 〜CGI冒険記〜</span><span class="op"><span class="nb">1999年</span>風ウィンドウUIで遊ぶCGI風テキストRPG</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-55" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/mastergame-prototype/" target="_blank" rel="noopener">MasterGame ↗</a></span><span class="op">ポイ活×ゲームコミュニティの動作プロトタイプ（アプリ・集客LP・運営画面）</span><span class="st ">試作中</span></div>
+          </div>
+        </details>
+<details class="cat" data-cat="tool">
+          <summary>ツール・アプリ<span class="cnt"><span class="nb">22件</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+          <p class="cat-note">自分・家族用のものは、実データを出さずリンクも付けていません。</p>
+          <div class="catalog">
+              <div class="cat-item" id="item-tool-onboarding" tabindex="-1" data-cat="tool" data-status="trial"><span class="t"><a href="#tool/onboarding"><span class="seg">オンボーディング</span><span class="seg">支援ツール</span></a></span><span class="op">相談経路<span class="nb">2本</span>＋沈黙検知の試作、SaaS基盤版も試作中</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.16</span></span></div>
+              <div class="cat-item" id="item-tool-2" tabindex="-1" data-cat="tool" data-status="operating"><span class="t">アイデアリスト</span><span class="op">思いついたアイデアをためて、採用・見送りを決める一覧</span><span class="st-wrap"><span class="st ">運用中</span><span class="cat-date">2026.12.11</span></span></div>
+              <div class="cat-item" id="item-tool-release-check" tabindex="-1" data-cat="tool" data-status="idea"><span class="t"><a href="#tool/release-check">ゲーム公開前チェック</a></span><span class="op">公開前に操作・表示を点検する構想</span><span class="st-wrap"><span class="st idea">構想・未実装</span><span class="cat-date">2026.12.11</span></span></div>
+              <div class="cat-item" id="item-tool-3" tabindex="-1" data-cat="tool" data-status="operating"><span class="t">頼んだことリスト</span><span class="op">頼んだことと進み具合をためて、忘れ・漏れを防ぐ一覧</span><span class="st-wrap"><span class="st ">運用中</span><span class="cat-date">2026.12.02</span></span></div>
+              <div class="cat-item" id="item-tool-otsukai" tabindex="-1" data-cat="tool" data-status="public"><span class="t"><a href="https://otsukai.birdman-studio.com/" target="_blank" rel="noopener">おうちのおつかい ↗</a></span><span class="op">家族で買い物を共有するスマホアプリ（PWA）</span><span class="st ready">公開中</span></div>
+              <div class="cat-item" id="item-tool-4" tabindex="-1" data-cat="tool" data-status="operating"><span class="t">やったことリスト</span><span class="op">やったことをためて、あとから振り返る一覧</span><span class="st ">運用中</span></div>
+              <div class="cat-item" id="item-tool-5" tabindex="-1" data-cat="tool" data-status="operating"><span class="t"><span class="seg">定期注文</span><span class="seg">ダッシュボード</span></span><span class="op">定期注文の周期と次回をひと目で確認する画面</span><span class="st ">運用中</span></div>
+              <div class="cat-item" id="item-tool-6" tabindex="-1" data-cat="tool" data-status="operating"><span class="t"><span class="seg">成長</span><span class="seg">ダッシュボード</span></span><span class="op">成長の記録をまとめて見返す画面</span><span class="st ">運用中</span></div>
+              <div class="cat-item" id="item-tool-7" tabindex="-1" data-cat="tool" data-status="operating"><span class="t"><span class="seg">引越し準備</span><span class="seg">ツール</span></span><span class="op">引越しの準備項目と進み具合を管理するツール</span><span class="st ">運用中</span></div>
+              <div class="cat-item" id="item-tool-9" tabindex="-1" data-cat="tool" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/goto-tanteidan/" target="_blank" rel="noopener">GO-TO探偵団 ↗</a></span><span class="op">市民参加型防犯アプリの試作（ダミーデータで動作）</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-10" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">UX ARENA</span><span class="op"><span class="nb">1問10秒</span>のUI/UX A/B直感選択テスト</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-11" tabindex="-1" data-cat="tool" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/mita-map/" target="_blank" rel="noopener">三田・田町グルメマップ ↗</a></span><span class="op">周辺の飲食店・買い出し先を地図と一覧で探すガイド</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-12" tabindex="-1" data-cat="tool" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/nomiya-app-prototype/" target="_blank" rel="noopener">ハマベロ ↗</a></span><span class="op">横浜駅周辺の居酒屋クーポン・タイムセール共有の試作</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-13" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">SHORTS FACTORY</span><span class="op">縦型ショート動画の台本を<span class="nb">3タイプ</span>生成する試作</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-14" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">B・log</span><span class="op">観光地の体験をマス目に記録する、ビンゴ×旅の記録アプリ</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-15" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">ごはん食べた</span><span class="op">朝・昼・晩とカロリー・写真を日毎に記録する食事PWA</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-16" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">おさいふ</span><span class="op">毎月の支払いをカレンダーと通知で知らせる家計PWA</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-17" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">収支ダッシュボード</span><span class="op">CSV取り込みで家計の収支を可視化するWebアプリ</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-18" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">副業管理ツール</span><span class="op">副業の収支・案件・税務をひとまとめにする管理ツール</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-19" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">AI日記</span><span class="op">AIで振り返るスマート日記アプリの試作</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-20" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">通勤モニター</span><span class="op">通勤情報をまとめるモニター（Next.js）の試作</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-21" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">AI知見要約</span><span class="op">Xの長文に<span class="nb">3行</span>要約と注意フラグを付けるChrome拡張</span><span class="st ">試作中</span></div>
+          </div>
+        </details>
+<details class="cat" data-cat="system">
+          <summary>仕組み・記事<span class="cnt"><span class="nb">12件</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+          <p class="cat-note">記事の公開先はフッターの「発信」から。</p>
+          <div class="catalog">
+              <div class="cat-item" id="item-tool-game-check" tabindex="-1" data-cat="system" data-status="operating"><span class="t"><a href="#tool/game-check">ゲーム点検の検証手順</a></span><span class="op"><span class="nb">38作</span>を遊び直して直した記録</span><span class="st-wrap"><span class="st ">運用中</span><span class="cat-date">2026.12</span></span></div>
+              <div class="cat-item" id="item-system-6" tabindex="-1" data-cat="system" data-status="ready"><span class="t">制作記事<span class="nb">3本</span></span><span class="op">note・Qiita向けに公開準備中</span><span class="st ready">公開準備中</span></div>
+              <div class="cat-item" id="item-system-4" tabindex="-1" data-cat="system" data-status="operating"><span class="t"><span class="seg">ポッドキャスト</span><span class="seg">まとめ</span></span><span class="op">配信エピソードの要点をためて、読み返せるまとめ</span><span class="st ">運用中</span></div>
+              <div class="cat-item" id="item-system-5" tabindex="-1" data-cat="system" data-status="operating"><span class="t"><span class="seg">週次作業量</span><span class="seg">レポート</span></span><span class="op">週ごとの作業量を集計して振り返るレポート</span><span class="st ">運用中</span></div>
+              <div class="cat-item" id="item-tool-ai-team" tabindex="-1" data-cat="system" data-status="operating"><span class="t"><a href="#tool/ai-team">AIチーム運用</a></span><span class="op">知見共有と判断記録の引き継ぎ</span><span class="st ">運用中</span></div>
+              <div class="cat-item" id="item-tool-article-research" tabindex="-1" data-cat="system" data-status="operating"><span class="t"><a href="#tool/article-research">記事研究の仕組み化</a></span><span class="op">人気記事<span class="nb">1,100件</span>から型を抽出</span><span class="st ">運用中</span></div>
+              <div class="cat-item" id="item-system-8" tabindex="-1" data-cat="system" data-status="operating"><span class="t">ゲーム制作プレイブック</span><span class="op">作品追加の品質ゲートと制作手順を固める入れ物</span><span class="st ">運用中</span></div>
+              <div class="cat-item" id="item-system-7" tabindex="-1" data-cat="system" data-status="public"><span class="t"><a href="https://b-w-hiroki.github.io/scrum-guide/" target="_blank" rel="noopener">スクラム開発 完全ガイド ↗</a></span><span class="op">用語・役割・進め方を解説する日本語シングルページ</span><span class="st ready">公開中</span></div>
+              <div class="cat-item" id="item-system-9" tabindex="-1" data-cat="system" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/fiction-war-archive/" target="_blank" rel="noopener">物語の戦いアーカイブ ↗</a></span><span class="op">物語に描かれた戦いを作中の暦で並べた年表と<span class="nb">3D</span>再現</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-system-10" tabindex="-1" data-cat="system" data-status="trial"><span class="t">「面白い」とは何か</span><span class="op">感情の運動としてゲームデザインを考えるスライド</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-system-11" tabindex="-1" data-cat="system" data-status="trial"><span class="t">ビジネスライブラリ</span><span class="op">仕事で使えるビジネス知識の辞典（<span class="nb">290語</span>・フレームワーク<span class="nb">32</span>）</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-system-12" tabindex="-1" data-cat="system" data-status="trial"><span class="t">再利用アプリ部品集</span><span class="op">家族向け買い物PWAから抽出した周辺機能パーツ集</span><span class="st ">試作中</span></div>
+          </div>
+        </details>
+  </section>
+
+  <section id="about" class="closing" tabindex="-1">
+    <div class="closing-card reveal">
+      <div class="closing-id">
+        <img src="assets/asset-005.webp" width="960" height="1280" alt="作る人Birdman" />
+        <img class="mascot foot-mascot" src="assets/asset-029.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
+        <p class="about-name">Birdman Studio<span class="sub">作る人 Birdman と、相棒あおまる</span></p>
+      </div>
+      <div class="closing-copy">
+        <h2>まずは、気軽に一言から。</h2>
+        <p>「こんなこと、相談できる？」の段階で大丈夫です。</p>
+        <a class="form-submit contact-page-link" href="#contact">問い合わせへ</a>
+        <div class="contact-mail">
+          <a class="addr addr-email" href="mailto:hiroki.torii4649@gmail.com" aria-label="メールアドレス hiroki.torii4649@gmail.com へメールする">hiroki.torii4649@gmail.com</a>
+          <button type="button" class="copy-btn copy-email-btn" data-copy="hiroki.torii4649@gmail.com"><span class="copy-email-label">コピー</span></button>
+        </div>
+        <p class="support-box"><span class="note">応援・ファンレターは</span><a href="https://ofuse.me/ff51ce4a" target="_blank" rel="noopener" aria-label="OFUSE（新しいタブで開く）">OFUSE ↗</a><span class="note">から</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <a class="brand" href="#top"><img src="assets/asset-003.webp" width="400" height="400" alt="" /><span>birdman studio<span class="dot">.</span></span></a>
+    </div>
+    <div class="footer-links">
+      <span class="fl-label">発信</span>
+      <a href="https://x.com/toriihiroki4649" target="_blank" rel="noopener" aria-label="X（新しいタブで開く）">X ↗</a>
+      <a href="https://note.com/torijin" target="_blank" rel="noopener" aria-label="note（新しいタブで開く）">note ↗</a>
+      <a href="https://qiita.com/HirokiTorii" target="_blank" rel="noopener" aria-label="Qiita（新しいタブで開く）">Qiita ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* あおまる: タップで表情と一言が変わる */
+  var aomaru=document.getElementById("aomaru"),img=document.getElementById("aomaru-img"),bubble=document.getElementById("aomaru-bubble");
+  var faces=[
+    ["assets/asset-029.webp","いいね、その調子！"],
+    ["assets/asset-032.webp","おっと、びっくり！"],
+    ["assets/asset-033.webp","どう？ 決まったでしょ"],
+    ["assets/asset-004.webp","ゲーム、見ていってね"]
+  ],fi=0,timer=null;
+  if(aomaru){
+    aomaru.addEventListener("click",function(){
+      var f=faces[fi%faces.length];fi++;
+      img.src=f[0];bubble.textContent=f[1];
+      aomaru.classList.add("talking");aomaru.classList.remove("hop");
+      void aomaru.offsetWidth;aomaru.classList.add("hop");
+      clearTimeout(timer);timer=setTimeout(function(){aomaru.classList.remove("talking")},2200);
+    });
+  }
+  /* 相談カード → フォームの相談領域を初期選択 */
+  var domainSel=document.getElementById("f-domain");
+  document.querySelectorAll("[data-domain]").forEach(function(a){
+    a.addEventListener("click",function(){
+      if(domainSel)domainSel.value=a.getAttribute("data-domain");
+    });
+  });
+  /* コピー共通: clipboard不可の環境では一時textareaで代替、失敗も表示する */
+  function copyText(text,done,fail){
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+      ta.remove();if(ok)done();else fail();
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,fallback);
+    }else fallback();
+  }
+  /* メールアドレスのコピー */
+  document.querySelectorAll(".copy-email-btn").forEach(function(copyEmail){
+    var copyEmailLabel=copyEmail.querySelector(".copy-email-label");
+    copyEmail.addEventListener("click",function(){
+      function done(){copyEmailLabel.textContent="コピーしました";setTimeout(function(){copyEmailLabel.textContent="コピー";},2000);}
+      function fail(){copyEmailLabel.textContent="コピーできませんでした";setTimeout(function(){copyEmailLabel.textContent="コピー";},2400);}
+      copyText(copyEmail.getAttribute("data-copy"),done,fail);
+    });
+  });
+  /* 相談フォーム: 保存せず、mailtoでメールアプリを開く */
+  var form=document.getElementById("consult-form");
+  if(form){
+    var fName=document.getElementById("f-name"),fEmail=document.getElementById("f-email"),
+        fTiming=document.getElementById("f-timing"),fMsg=document.getElementById("f-message");
+    function setError(input,errId,bad){
+      var e=document.getElementById(errId);
+      if(e)e.hidden=!bad;
+      input.setAttribute("aria-invalid",bad?"true":"false");
+      return !bad;
+    }
+    [fEmail,fMsg].forEach(function(input){
+      input.addEventListener("input",function(){
+        setError(input,input.id+"-error",false);
+      });
+    });
+    form.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      var emailOk=setError(fEmail,"f-email-error",
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value.trim()));
+      var msgOk=setError(fMsg,"f-message-error",!fMsg.value.trim());
+      if(!emailOk){fEmail.focus();return;}
+      if(!msgOk){fMsg.focus();return;}
+      var domain=domainSel?domainSel.value:"その他";
+      var subject="【相談】"+domain+(fName.value.trim()?"（"+fName.value.trim()+"）":"");
+      var body=[
+        "お名前："+(fName.value.trim()||"（未入力）"),
+        "返信先メールアドレス："+fEmail.value.trim(),
+        "相談領域："+domain,
+        "希望時期："+(fTiming.value.trim()||"（未入力）"),
+        "",
+        "相談内容：",
+        fMsg.value.trim()
+      ].join("\n");
+      var mailLink=document.createElement("a");
+      mailLink.href="mailto:hiroki.torii4649@gmail.com?subject="+
+        encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+      document.body.appendChild(mailLink);
+      mailLink.click();
+      mailLink.remove();
+    });
+  }
+  /* スクロール出現 */
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets=document.querySelectorAll(".reveal");
+  if(reduced||!("IntersectionObserver" in window)){targets.forEach(function(el){el.classList.add("in")});}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){
+        if(e.boundingClientRect.top<window.innerHeight*0.35)e.target.classList.add("instant");
+        e.target.classList.add("in");io.unobserve(e.target);}});
+    },{threshold:.08,rootMargin:"0px 0px 160px 0px"});
+    targets.forEach(function(el){io.observe(el)});
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* 双方向リンクのルーター。
+     #game/<id> #tool/<id> 専用ページ / #contact[/<領域>] 問い合わせ /
+     #list/<カテゴリ>/<状態> 絞り込み適用済みの一覧 / #item-… #card-… 該当項目 /
+     それ以外はセクション。戻ったときは位置・絞り込み・フォーカスを復元する。 */
+  var detailBoxes={game:document.getElementById("game-detail"),tool:document.getElementById("tool-detail")};
+  var contactBox=document.getElementById("contact-detail");
+  var hero=document.querySelector(".hero"),main=document.querySelector("main");
+  var baseTitle=document.title;
+  var domainSel=document.getElementById("f-domain");
+  var domains={
+    game:{label:"ゲーム企画・開発",card:"consult-card-game"},
+    ai:{label:"AI推進・コンサルティング",card:"consult-card-ai"},
+    pm:{label:"プロジェクトマネジメント",card:"consult-card-pm"},
+    solution:{label:"ソリューション・デリバリー",card:"consult-card-solution"},
+    promotion:{label:"プロモーション",card:"consult-card-promotion"},
+    marketing:{label:"マーケティング",card:"consult-card-marketing"}
+  };
+  var catLabels={all:"すべて",game:"ゲーム",tool:"ツール・アプリ",system:"仕組み・記事"};
+  var statusLabels={all:"すべて",public:"公開中",ready:"公開中・準備中",trial:"試作・制作中",operating:"運用中",idea:"構想"};
+  var filterState={cat:"all",status:"all"};
+  var cats=document.querySelectorAll("details.cat");
+  var filterStatus=document.getElementById("filter-status");
+  var scrollMemory={},focusMemory={},pendingIntent=null;
+  var lastHash=window.location.hash||"#top";
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+
+  /* 外部リンクは新しいタブであることを読み上げでも伝える */
+  document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+    if(!a.getAttribute("aria-label")){
+      a.setAttribute("aria-label",a.textContent.replace(/\s+/g," ").trim()+"（新しいタブで開く）");
+    }
+  });
+
+  function statusMatches(itemStatus,filter){
+    if(filter==="all")return true;
+    if(filter==="ready")return itemStatus==="public"||itemStatus==="ready";
+    return itemStatus===filter;
+  }
+  function applyFilter(cat,status,forceOpen){
+    filterState={cat:cat,status:status};
+    document.querySelectorAll("[data-filter]").forEach(function(b){
+      b.setAttribute("aria-pressed",b.getAttribute("data-filter")===cat?"true":"false");
+    });
+    document.querySelectorAll("[data-status-filter]").forEach(function(b){
+      /* 公開中だけの絞り込みは「公開中・準備中」ボタンを押下状態に見せる */
+      var v=b.getAttribute("data-status-filter");
+      b.setAttribute("aria-pressed",(v===status||(status==="public"&&v==="ready"))?"true":"false");
+    });
+    var visible=0;
+    cats.forEach(function(details){
+      var catOk=cat==="all"||details.getAttribute("data-cat")===cat;
+      var shown=0;
+      details.querySelectorAll(".cat-item").forEach(function(item){
+        var show=catOk&&statusMatches(item.getAttribute("data-status"),status);
+        item.hidden=!show;
+        if(show)shown++;
+      });
+      details.hidden=shown===0;
+      if(forceOpen)details.open=shown>0&&(cat!=="all"||status!=="all");
+      visible+=shown;
+    });
+    if(filterStatus){
+      if(cat==="all"&&status==="all"){
+        filterStatus.textContent="";
+      }else{
+        var parts=[];
+        if(cat!=="all")parts.push(catLabels[cat]);
+        if(status!=="all")parts.push(statusLabels[status]);
+        filterStatus.textContent=parts.join("・")+" "+visible+"件を表示中です";
+      }
+    }
+    return visible;
+  }
+  /* 絞り込みボタン: URLにも残すので、専用ページから戻っても状態が保たれる */
+  function onFilterClick(){
+    scrollMemory[lastHash]=window.scrollY;
+    var hash="#list/"+filterState.cat+"/"+filterState.status;
+    if(window.location.hash!==hash)history.pushState(null,"",hash);
+    lastHash=hash;
+    applyFilter(filterState.cat,filterState.status,true);
+  }
+  document.querySelectorAll("[data-filter]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      filterState.cat=btn.getAttribute("data-filter");onFilterClick();
+    });
+  });
+  document.querySelectorAll("[data-status-filter]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      filterState.status=btn.getAttribute("data-status-filter");onFilterClick();
+    });
+  });
+
+  /* 現在位置の手がかり: ナビの現在地表示 */
+  var navLinks=document.querySelectorAll("header nav a[data-nav]");
+  function setActiveNav(key){
+    navLinks.forEach(function(a){
+      if(a.getAttribute("data-nav")===key)a.setAttribute("aria-current","location");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  if("IntersectionObserver" in window){
+    var secObserver=new IntersectionObserver(function(entries){
+      if(main.hidden)return;
+      entries.forEach(function(e){
+        if(e.isIntersecting)setActiveNav(e.target===hero?null:e.target.id);
+      });
+    },{rootMargin:"-30% 0px -60% 0px"});
+    if(hero)secObserver.observe(hero);
+    ["now","games","tools","consult","list","about"].forEach(function(id){
+      var el=document.getElementById(id);if(el)secObserver.observe(el);
+    });
+  }
+
+  /* 実プレイGIF: 専用ページを開いたときだけ読み込む */
+  var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+  function setPlayGif(page){
+    document.querySelectorAll("img[data-gif]").forEach(function(img){
+      var fig=img.closest(".detail-media");
+      if(page&&page.contains(img)&&!reduceMotion.matches){
+        if(img.getAttribute("src")!==img.getAttribute("data-gif")){
+          var pre=new Image();
+          pre.onload=function(){
+            if(!page.hidden){img.src=img.getAttribute("data-gif");if(fig)fig.classList.add("playing");}
+          };
+          pre.src=img.getAttribute("data-gif");
+        }else if(fig)fig.classList.add("playing");
+      }else{
+        var poster=img.getAttribute("data-gif").replace("play-","screen-").replace(".gif",".png");
+        if(img.getAttribute("src")!==poster)img.src=poster;
+        if(fig)fig.classList.remove("playing");
+      }
+    });
+  }
+
+  var flashTimer=null;
+  function flash(el){
+    document.querySelectorAll(".flash").forEach(function(e){e.classList.remove("flash");});
+    if(!el)return;
+    el.classList.add("flash");
+    clearTimeout(flashTimer);
+    flashTimer=setTimeout(function(){el.classList.remove("flash");},2600);
+  }
+  function focusEl(el){
+    if(el&&el.hasAttribute("tabindex"))el.focus({preventScroll:true});
+  }
+  function showMain(){
+    setPlayGif(null);
+    if(contactBox)contactBox.hidden=true;
+    Object.keys(detailBoxes).forEach(function(k){if(detailBoxes[k])detailBoxes[k].hidden=true;});
+    if(hero)hero.hidden=false;
+    if(main)main.hidden=false;
+    document.title=baseTitle;
+  }
+  function updateContactBack(slug){
+    var href=slug&&domains[slug]?"#"+domains[slug].card:"#consult";
+    document.querySelectorAll(".contact-back").forEach(function(a){a.setAttribute("href",href);});
+  }
+
+  function route(intent){
+    var hash=window.location.hash||"#top";
+    var restoring=!intent&&scrollMemory[hash]!=null;
+    var m=hash.match(/^#(game|tool)\/([a-z0-9-]+)$/);
+    var page=m?document.getElementById(m[1]==="game"?"detail-"+m[2]:"detail-tool-"+m[2]):null;
+    var contactMatch=hash.match(/^#contact(?:\/(game|ai|pm|solution|promotion|marketing))?$/);
+
+    if(contactMatch&&contactBox){
+      var slug=contactMatch[1]||null;
+      setPlayGif(null);
+      Object.keys(detailBoxes).forEach(function(k){if(detailBoxes[k])detailBoxes[k].hidden=true;});
+      contactBox.hidden=false;
+      if(hero)hero.hidden=true;
+      if(main)main.hidden=true;
+      if(slug&&domainSel)domainSel.value=domains[slug].label;
+      updateContactBack(slug);
+      document.title="問い合わせ — birdman studio";
+      setActiveNav("about");
+      window.scrollTo({top:restoring?scrollMemory[hash]:0,behavior:"instant"});
+      if(!restoring){var ch=contactBox.querySelector("h2");if(ch){ch.setAttribute("tabindex","-1");ch.focus({preventScroll:true});}}
+    }else if(page){
+      if(contactBox)contactBox.hidden=true;
+      Object.keys(detailBoxes).forEach(function(k){if(detailBoxes[k])detailBoxes[k].hidden=k!==m[1];});
+      if(hero)hero.hidden=true;
+      if(main)main.hidden=true;
+      detailBoxes[m[1]].querySelectorAll(".detail-page").forEach(function(a){a.hidden=a!==page;});
+      setPlayGif(m[1]==="game"?page:null);
+      document.title=page.getAttribute("data-title")+" — birdman studio";
+      setActiveNav(m[1]==="game"?"games":"tools");
+      window.scrollTo({top:restoring?scrollMemory[hash]:0,behavior:"instant"});
+      if(!restoring){var h=page.querySelector("h2");if(h)h.focus({preventScroll:true});}
+    }else{
+      showMain();
+      var listMatch=hash.match(/^#list\/(all|game|tool|system)\/(all|public|ready|trial|operating|idea)$/);
+      var target=null,block="start",doFlash=false;
+      if(listMatch){
+        applyFilter(listMatch[1],listMatch[2],true);
+        target=document.getElementById("list");setActiveNav("list");
+      }else if(hash==="#top"||hash==="#"){
+        window.scrollTo({top:0,behavior:"instant"});
+        setActiveNav(null);
+        lastHash=hash;return;
+      }else{
+        target=document.getElementById(hash.slice(1));
+        if(target&&target.classList.contains("cat-item")){
+          /* 一覧の該当項目: カテゴリを開いて見える状態にしてから寄せる */
+          applyFilter(target.getAttribute("data-cat"),statusMatches(target.getAttribute("data-status"),filterState.status)?filterState.status:"all",true);
+          block="center";doFlash=true;setActiveNav("list");
+        }else if(target&&(target.classList.contains("game-card")||target.classList.contains("tool-feature")||target.classList.contains("tool-row"))){
+          block="center";doFlash=true;
+          setActiveNav(target.id.indexOf("card-game")===0?"games":"tools");
+        }else if(target&&target.classList.contains("consult-card")){
+          block="center";doFlash=true;setActiveNav("consult");
+        }else if(target){
+          var sec=target.closest("section");
+          if(sec)setActiveNav(sec.id);
+        }
+      }
+      if(restoring){
+        window.scrollTo({top:scrollMemory[hash],behavior:"instant"});
+        if(focusMemory[hash])focusMemory[hash].focus({preventScroll:true});
+        else focusEl(target);
+      }else if(target){
+        target.scrollIntoView({behavior:"instant",block:block});
+        focusEl(target);
+      }else{
+        window.scrollTo({top:0,behavior:"instant"});
+      }
+      if(doFlash)flash(target);
+    }
+    lastHash=hash;
+  }
+
+  /* 内部リンク: 離れる場所の位置とフォーカスを覚えてから遷移する */
+  document.addEventListener("click",function(ev){
+    var a=ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var href=a.getAttribute("href");
+    if(href==="#main"){
+      /* スキップリンク: いま見えている本文の先頭へ */
+      ev.preventDefault();
+      var visible=contactBox&&!contactBox.hidden?contactBox.querySelector("h2")
+        :(!detailBoxes.game.hidden||!detailBoxes.tool.hidden)
+          ?document.querySelector(".detail-page:not([hidden]) h2"):main;
+      if(visible){visible.setAttribute("tabindex","-1");visible.focus({preventScroll:true});
+        visible.scrollIntoView({behavior:"instant",block:"start"});}
+      return;
+    }
+    scrollMemory[lastHash]=window.scrollY;
+    focusMemory[lastHash]=a;
+    pendingIntent={href:href,from:lastHash};
+    if(href===lastHash||(href==="#top"&&!window.location.hash)){
+      ev.preventDefault();
+      route(pendingIntent);pendingIntent=null;
+    }
+  });
+  window.addEventListener("hashchange",function(){
+    var intent=pendingIntent;pendingIntent=null;
+    route(intent);
+  });
+  /* 相談領域を手で変えたらURLと戻り先も合わせる */
+  if(domainSel){
+    domainSel.addEventListener("change",function(){
+      var slug=null;
+      Object.keys(domains).forEach(function(k){if(domains[k].label===domainSel.value)slug=k;});
+      var hash=slug?"#contact/"+slug:"#contact";
+      if(window.location.hash!==hash)history.replaceState(null,"",hash);
+      lastHash=hash;
+      updateContactBack(slug);
+    });
+  }
+  applyFilter("all","all",false);
+  route(null);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* 節目のあおまる: タップで跳ねるだけ（リンク・ボタンは増やさない） */
+  document.querySelectorAll(".mascot").forEach(function(m){
+    m.addEventListener("click",function(){
+      m.classList.remove("hop-once");void m.offsetWidth;m.classList.add("hop-once");
+    });
+    m.addEventListener("animationend",function(){m.classList.remove("hop-once");});
+  });
+  /* 現在地の数字: 見えたときに数え上げる（読み上げはリンクのラベル側） */
+  var nums=document.querySelectorAll(".now-summary .v .nb");
+  if(reduced||!("IntersectionObserver" in window)||!nums.length)return;
+  nums.forEach(function(n){n.parentNode.setAttribute("aria-hidden","true");});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      io.disconnect();
+      nums.forEach(function(n,i){
+        var target=parseInt(n.textContent,10);if(isNaN(target))return;
+        var start=null,dur=650+i*90;
+        function step(ts){
+          if(!start)start=ts;
+          var t=Math.min(1,(ts-start)/dur),ease=1-Math.pow(1-t,3);
+          n.textContent=Math.round(target*ease)+"件";
+          if(t<1)requestAnimationFrame(step);else n.textContent=target+"件";
+        }
+        requestAnimationFrame(step);
+      });
+    });
+  },{threshold:.35});
+  var band=document.querySelector(".now-band");
+  if(band)io.observe(band);
+})();
+</script>
+</body>
+</html>
