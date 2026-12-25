@@ -1013,6 +1013,26 @@ h2[tabindex="-1"]:focus{outline:none}
 .consult-line .verb{font-size:40px;font-weight:800;line-height:1.2;margin:0;white-space:nowrap}
 .consult-line .verb .marker{box-shadow:inset 0 -.28em 0 var(--pop)}
 .consult-line-text{margin:0;font-size:20px;font-weight:700;line-height:1.65}
+.consult-voice{display:inline-block;margin:8px 0 0;padding:4px 14px;border-radius:12px;
+  background:var(--accent-soft);color:var(--ink);font-size:15px;font-weight:700;line-height:1.65}
+#consult-move .consult-voice{background:var(--pop-soft)}
+#consult-deliver .consult-voice{background:#e9eef3}
+@media (prefers-color-scheme:dark){#consult-move .consult-voice{background:#3a2a18}#consult-deliver .consult-voice{background:#22303c}}
+.birdman-about a{color:var(--accent-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;
+  display:inline-block;padding:10px 2px;margin:-10px -2px}
+.consult-flow{margin-bottom:24px}
+.consult-flow h3{font-size:18px;line-height:1.5;margin:0 0 12px}
+.consult-steps{list-style:none;margin:0;padding:20px 24px;background:var(--panel);border-radius:12px;
+  box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 32px}
+.consult-step{position:relative;padding-left:44px;min-width:0}
+.consult-step .no{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+  background:var(--accent-deep);color:#fff;font-weight:800;line-height:32px;text-align:center}
+.consult-step:nth-child(2) .no{background:var(--pop-deep)}
+.consult-step:nth-child(3) .no{background:var(--stage);color:var(--stage-ink)}
+.consult-step b{display:block;font-size:17px;line-height:1.55}
+.consult-step span{display:block;font-size:14px;color:var(--muted);line-height:1.65;margin-top:2px}
+.consult-step:not(:last-child)::after{content:"›";position:absolute;right:-22px;top:0;
+  font-size:26px;font-weight:800;line-height:1.2;color:var(--accent-ink)}
 .birdman-about{display:flex;gap:24px;align-items:center;background:var(--panel);border-radius:12px;
   box-shadow:var(--shadow);padding:24px 28px;margin-bottom:24px}
 .birdman-about-copy{min-width:0;max-width:42em}
@@ -1030,6 +1050,9 @@ h2[tabindex="-1"]:focus{outline:none}
   .birdman-about{padding:20px;gap:12px;align-items:flex-start}
   .birdman-about-mascot{width:60px}
   .birdman-role{font-size:15px}
+  .consult-voice{font-size:14px;padding:4px 12px}
+  .consult-steps{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px}
+  .consult-step:not(:last-child)::after{content:"⌄";right:auto;left:8px;top:auto;bottom:-20px;font-size:18px}
 }
 </style>
 </head>
@@ -1280,15 +1303,24 @@ h2[tabindex="-1"]:focus{outline:none}
     <ul class="consult-lines">
       <li class="consult-line reveal" id="consult-make" tabindex="-1">
         <p class="verb"><span class="marker">作る</span></p>
-        <p class="consult-line-text">ゲームやツールの企画から、実際に触れる形まで作ります。</p>
+        <div>
+          <p class="consult-line-text">ゲームやツールの企画から、実際に触れる形まで作ります。</p>
+          <p class="consult-voice">「企画はあるけど、形になっていない」</p>
+        </div>
       </li>
       <li class="consult-line reveal" id="consult-move" tabindex="-1">
         <p class="verb"><span class="marker">進める</span></p>
-        <p class="consult-line-text">止まった案件の立て直しから、現場で使える状態まで進めます。</p>
+        <div>
+          <p class="consult-line-text">止まった案件の立て直しから、現場で使える状態まで進めます。</p>
+          <p class="consult-voice">「AIを入れたいけど、現場で止まっている」</p>
+        </div>
       </li>
       <li class="consult-line reveal" id="consult-deliver" tabindex="-1">
         <p class="verb"><span class="marker">届ける</span></p>
-        <p class="consult-line-text">公開前の見せ方から、反応を次に活かすところまで届けます。</p>
+        <div>
+          <p class="consult-line-text">公開前の見せ方から、反応を次に活かすところまで届けます。</p>
+          <p class="consult-voice">「作ったけど、見せ方が分からない」</p>
+        </div>
       </li>
     </ul>
     <div class="birdman-about reveal">
@@ -1296,9 +1328,17 @@ h2[tabindex="-1"]:focus{outline:none}
         <h3>Birdmanについて</h3>
         <p class="birdman-role">プロジェクトマネージャー／ゲームデザイナー（ディレクター、プロデューサー）</p>
         <p>ゲーム開発で企画・制作進行・マーケティングを担当し、現在はAI業務改善や新サービスの立ち上げ支援にも関わっています。</p>
-        <p>個人ではBirdman Studioとして、60秒ミニゲームやツールを公開・運用しています。</p>
+        <p>個人ではBirdman Studioとして、<a href="#tools">ツール</a>や<a href="#list/system/all">記事・ガイド</a>を公開・運用しています。</p>
       </div>
       <img class="mascot birdman-about-mascot" src="assets/asset-002.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
+    </div>
+    <div class="consult-flow reveal">
+      <h3>相談の流れ</h3>
+      <ol class="consult-steps">
+        <li class="consult-step"><span class="no" aria-hidden="true">1</span><b>相談を送る</b><span>どこで止まっているかだけでも大丈夫です。</span></li>
+        <li class="consult-step"><span class="no" aria-hidden="true">2</span><b>内容を確認して返信</b><span>分からない点があれば、こちらから聞きます。</span></li>
+        <li class="consult-step"><span class="no" aria-hidden="true">3</span><b>進め方と見積もりを提案</b><span>料金は内容に応じて見積もりします。</span></li>
+      </ol>
     </div>
     <div class="consult-closing reveal">
       <img class="mascot closing-mascot" src="assets/asset-029.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
