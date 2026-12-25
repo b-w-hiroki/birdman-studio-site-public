@@ -534,6 +534,8 @@ header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--st
 .status,.cat-item .st{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;
   background:#dce9f2;color:#24455c;font-size:12px;font-weight:800;line-height:1.6;text-decoration:none}
 .status.ready,.cat-item .st.ready{background:var(--accent-deep);color:#fff}
+.status.coming,.cat-item .st.coming{background:var(--pop-soft);color:#8a3d05;box-shadow:inset 0 0 0 1.5px var(--pop)}
+.status.coming .coming-en{margin-left:6px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.78}
 .status.idea,.cat-item .st.idea{background:transparent;border:1.5px dashed var(--muted);color:var(--muted);padding:0 9px}
 @media (prefers-color-scheme:dark){.status,.cat-item .st{background:#24455c;color:#cfe6f7}.status.ready,.cat-item .st.ready{background:var(--accent-deep);color:#fff}}
 
@@ -1202,7 +1204,7 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
     <article class="game-card rep-second reveal" id="card-game-fishing" tabindex="-1">
       <span class="rep-logo rep-logo-fishing" aria-hidden="true"><img src="assets/asset-031.svg" width="512" height="512" loading="eager" decoding="sync" alt="" /><span class="rep-logo-name">釣りゲーム</span></span>
       <div class="game-body">
-        <span class="game-meta"><span class="status">試作中</span><span class="genre">釣り・町づくり</span></span>
+        <span class="game-meta"><span class="status coming">カミングスーン<span class="coming-en" lang="en">Coming Soon</span></span><span class="genre">釣り・町づくり</span></span>
         <h3>釣りゲーム</h3>
         <p class="hook">釣って、町を起こして、ボスに挑む。</p>
         <p class="rep-desc">リリース候補として、実機で遊び心地を確認中です。</p>
@@ -1408,7 +1410,7 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
               <div class="cat-item" id="item-game-38" tabindex="-1" data-cat="game" data-status="trial"><span class="t">スライドパズル</span><span class="op">ピースを動かして絵をそろえる</span><span class="st ">試作中</span></div>
               <div class="cat-item" id="item-game-42" tabindex="-1" data-cat="game" data-status="trial"><span class="t">ヨーヨーつり</span><span class="op">釣り・祭り｜紙ひも<span class="nb">3本</span>で大物を狙う</span><span class="st ">試作中</span></div>
               <div class="cat-item" id="item-game-47" tabindex="-1" data-cat="game" data-status="trial"><span class="t">あおまる「どっちが人間？」</span><span class="op">AIのフリをした人間の答えを選ぶ<span class="nb">60秒2択</span></span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-game-50" tabindex="-1" data-cat="game" data-status="trial"><span class="t">釣りゲーム</span><span class="op">釣り→町おこし→成長→ボスのPWA、リリース候補・実機QA中</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-50" tabindex="-1" data-cat="game" data-status="trial"><span class="t">釣りゲーム</span><span class="op">釣り→町おこし→成長→ボスのPWA、リリース候補・実機QA中</span><span class="st coming">カミングスーン</span></div>
               <div class="cat-item" id="item-game-51" tabindex="-1" data-cat="game" data-status="trial"><span class="t">お江戸歓楽ゲーム</span><span class="op">江戸の町生活アドベンチャーを制作中</span><span class="st ">試作中</span></div>
               <div class="cat-item" id="item-game-52" tabindex="-1" data-cat="game" data-status="trial"><span class="t">真相ガチャ</span><span class="op">都市伝説・陰謀論を集めて黒塗りを剥がす収集ガチャ</span><span class="st ">試作中</span></div>
               <div class="cat-item" id="item-game-53" tabindex="-1" data-cat="game" data-status="trial"><span class="t">時計島のシフト</span><span class="op">世界を<span class="nb">90度</span>回転させる<span class="nb">7×7</span>パズル、全<span class="nb">12面</span>・Game Off参加作</span><span class="st ">試作中</span></div>
