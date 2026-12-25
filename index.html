@@ -6,21 +6,19 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#10202f" />
 <meta name="description" content="birdman studio — 作って、進めて、届けるまで。おさんぽビンゴバトルなどのゲームと、仕事の漏れを減らすツール・仕組みを作る一人スタジオ。プロジェクトマネージャー／ゲームデザイナー（ディレクター・プロデューサー）の相談も受け付けています。" />
-<link rel="canonical" href="https://birdman-studio.com/" />
-<meta property="og:url" content="https://birdman-studio.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:site_name" content="birdman studio" />
 <meta property="og:title" content="birdman studio｜作って、進めて、届けるまで。" />
 <meta property="og:description" content="おさんぽビンゴバトルなどのゲームと、仕事の漏れを減らすツール・仕組みを作る一人スタジオ。企画から公開・運用まで、止まっているところから一緒に進めます。" />
-<meta property="og:image" content="https://birdman-studio.com/assets/og-image.jpg" />
+<meta property="og:image" content="assets/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="birdman studio。海と山の町に立つ、作る人Birdman" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="birdman studio｜作って、進めて、届けるまで。" />
 <meta name="twitter:description" content="おさんぽビンゴバトルなどのゲームと、仕事の漏れを減らすツール・仕組みを作る一人スタジオ。" />
-<meta name="twitter:image" content="https://birdman-studio.com/assets/og-image.jpg" />
+<meta name="twitter:image" content="assets/og-image.jpg" />
 <meta name="twitter:image:alt" content="birdman studio。海と山の町に立つ、作る人Birdman" />
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/favicon.png" />
@@ -213,7 +211,7 @@ h2{font-size:28px;line-height:1.35;margin:2px 0 4px;font-weight:800}
 /* tools: 実画面のある1件だけ中サイズ、残りは行リスト */
 .tool-layout{display:grid;gap:16px}
 @media(min-width:900px){.tool-layout{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:24px;align-items:stretch}
-.tool-rows{display:grid;grid-template-rows:repeat(4,1fr)}.tool-rows li{display:flex}.tool-row{flex:1}}
+.tool-rows{display:grid;grid-template-rows:repeat(3,1fr)}.tool-rows li{display:flex}.tool-row{flex:1}}
 .tool-feature{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);
   border-radius:12px;overflow:hidden;text-decoration:none;scroll-margin-top:64px;
   transition:border-color .15s ease,transform .15s ease}
@@ -486,7 +484,7 @@ header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--st
    - 全セクションが同じ紙色・同じ見出し型で、塊の境界が罫だけだった
      → 濃紺(ゲーム)/薄青(ツール)/白(相談)/灰緑(一覧)の色面で節を分ける
    - 現在地の数字がラベルと同じ大きさで、最初に目が行く場所がなかった
-     → 89件を濃紺セル＋大きな数字にし、他は一段落とす
+     → 63件を濃紺セル＋大きな数字にし、他は一段落とす
    - 状態が小さな文字だけで手がかりが弱かった → 小さなピルに戻す
    - 相談の左列(動詞)の下が大きく空いていた → あおまるを置き、群ごとに色を変える
    - カードが薄い罫だけで並んでいた → 面の色・影・画像の大きさで強弱を付ける
@@ -539,7 +537,7 @@ header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--st
 .status.idea,.cat-item .st.idea{background:transparent;border:1.5px dashed var(--muted);color:var(--muted);padding:0 9px}
 @media (prefers-color-scheme:dark){.status,.cat-item .st{background:#24455c;color:#cfe6f7}.status.ready,.cat-item .st.ready{background:var(--accent-deep);color:#fff}}
 
-/* 現在地: 89件を主役に、数字の大小で視線の入口を作る */
+/* 現在地: 63件を主役に、数字の大小で視線の入口を作る */
 .now-band{position:relative;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--accent-soft);padding:20px 20px 12px}
 .mascot-now{position:absolute;right:16px;top:-30px;width:62px;height:auto;z-index:2}
 .now-head{border-bottom:0;padding-bottom:4px;padding-right:72px}
@@ -591,7 +589,7 @@ header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--st
 .tool-row:hover{background:var(--panel);transform:translateX(4px);box-shadow:var(--shadow)}
 .tool-row::after{content:"›";flex:none;font-size:26px;font-weight:800;line-height:1;color:var(--accent-ink)}
 .tool-row-title{font-size:17px}
-@media(min-width:900px){.tool-rows{grid-template-rows:repeat(4,1fr)}}
+@media(min-width:900px){.tool-rows{grid-template-rows:repeat(3,1fr)}}
 
 /* 相談: 群ごとに色と表情を変え、左列の空きにあおまるを置く */
 .consult-group{margin-bottom:48px}
@@ -792,6 +790,60 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
   .now-summary li:first-child .k{color:#0b5c9e}.now-summary li:first-child .v{color:#16283d}
   .sec-head{padding-right:0}
 }
+
+/* ===== オープン済みが上、試作中はアイデア帳 =====
+   各カテゴリ内で公開中・公開準備中・運用中を上に置き、
+   試作中は破線の枠＋薄い面の「アイデア帳」として下に区切る。
+   状態ピルもアイデア帳側は破線にして、育てている途中だと分かる形にする */
+:root{--idea-bg:#eef4f0}
+@media (prefers-color-scheme:dark){:root{--idea-bg:#152129}}
+.cat-group{padding:2px 20px 10px}
+.cat-group .catalog{padding:0 0 10px}
+.cat-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:16px 0 2px}
+.cat-group-head h3{font-size:19px;line-height:1.4;margin:0}
+.open-group .cat-group-head h3{box-shadow:inset 0 -.32em 0 var(--pop-soft)}
+.cat-group-cnt{background:var(--accent-deep);color:#fff;border-radius:999px;
+  padding:1px 12px;font-size:13px;font-weight:800;line-height:1.6;white-space:nowrap}
+.cat-group-head p{flex:1 1 100%;margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.65}
+.idea-group{margin:10px 14px 18px;padding:2px 14px 8px;background:var(--idea-bg);
+  border:1.5px dashed var(--muted);border-radius:12px}
+.idea-group .cat-group-head h3{box-shadow:none}
+.idea-group .cat-group-cnt{background:transparent;border:1.5px dashed var(--muted);
+  color:var(--muted);padding:0 11px}
+.idea-group .cat-item .t{font-weight:700}
+.idea-group .cat-item .st{background:transparent;border:1.5px dashed var(--muted);
+  color:var(--muted);padding:0 9px}
+@media(max-width:640px){.cat-group{padding:2px 14px 8px}.idea-group{margin:8px 10px 14px;padding:2px 10px 6px}}
+@media print{.idea-group{background:#fff}.open-group .cat-group-head h3{box-shadow:none}}
+
+/* ツール節も同じ並び: オープン済み・運用中の行カードを上に、
+   試作中2件はアイデア帳の枠の中に置く */
+.tool-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 12px}
+.tool-group-head h3{font-size:22px;line-height:1.4;margin:0;box-shadow:inset 0 -.32em 0 var(--pop-soft)}
+.tool-group-head .cat-group-cnt{font-size:14px}
+.tool-open-grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.tool-open-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.tool-open-grid{grid-template-rows:none}}
+.tool-note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.tool-idea{margin-top:32px;padding:20px;background:var(--idea-bg);
+  border:1.5px dashed var(--muted);border-radius:12px}
+.tool-idea .tool-group-head h3{box-shadow:none}
+.tool-idea .cat-group-cnt{background:transparent;border:1.5px dashed var(--muted);
+  color:var(--muted);padding:0 11px}
+.tool-idea-desc{margin:-4px 0 16px;font-size:15px;color:var(--muted)}
+@media(min-width:900px){.tool-idea .tool-rows{grid-template-rows:1fr auto}}
+.tool-rows li.idea-note{align-items:center;padding:16px 18px;font-size:15px;line-height:1.7;color:var(--muted)}
+.idea-note a{color:var(--accent-ink);font-weight:800;text-underline-offset:3px;
+  display:inline-block;padding:11px 2px;margin:-11px -2px}
+@media(max-width:640px){.tool-idea{padding:16px 12px}}
+@media print{.tool-idea{background:#fff}.tool-group-head h3{box-shadow:none}}
+
+/* 公開中ではないものの詳細は、名前・状態・一言だけ（実画面があるものは実画面まで）。
+   図解・注釈・作り込んだ説明は置かない */
+.detail-page.minimal .tool-detail-grid{grid-template-areas:"head" "body";
+  grid-template-columns:minmax(0,720px)}
+@media(min-width:900px){.detail-page.minimal .tool-detail-grid{
+  grid-template-areas:"head" "body";grid-template-columns:minmax(0,720px)}}
 </style>
 </head>
 <body>
@@ -843,11 +895,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="car-meta"><span class="genre">記憶</span><span class="status ready">公開準備中</span><span class="meta-spec">60秒</span></div>
           <h2 tabindex="-1">色当てイルミネーション</h2>
           <p class="detail-hook">光る歌を覚えて、同じ順に弾き返す。</p>
-          <p class="op-line"><b>タップ</b><span>光る順番を覚えて、同じ順に弾き返す</span></p>
-          <h3>遊び方</h3>
-          <p class="detail-play">光って鳴る順番を覚えて、同じ順にタップして弾き返します。正解するたびに商店街の明かりが増えていきます。音と色、どちらでも覚えられます。</p>
-          <h3>見どころ</h3>
-          <ul class="highlights"><li>正解するたびに商店街が明るくなる、目に見えるご褒美</li><li>音と色、どちらでも覚えられる二重の手がかり</li><li>覚えることは順番だけ。60秒で完結します</li></ul>
           <p class="release-note">公開先は準備中です。決まり次第、ここにリンクを置きます。</p>
         </div>
       </div>
@@ -865,11 +912,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="car-meta"><span class="genre">積み上げ</span><span class="status ready">公開準備中</span><span class="meta-spec">60秒</span></div>
           <h2 tabindex="-1">つみあげタワー</h2>
           <p class="detail-hook">あと1段で崩れる、を60秒続ける。</p>
-          <p class="op-line"><b>タップ</b><span>揺れる荷物を真上で落として、高く積む</span></p>
-          <h3>遊び方</h3>
-          <p class="detail-play">揺れる荷物をタイミングよく落として、塔を積み上げます。細い荷物ほど高得点で、はみ出した分は切れて、塔はだんだん細くなります。</p>
-          <h3>見どころ</h3>
-          <ul class="highlights"><li>細い荷物ほど高得点の、リスクとリターン</li><li>はみ出しが切れて細くなるほど増す緊張</li><li>「あと1段」の欲張りが、崩れたときに笑えます</li></ul>
           <p class="release-note">公開先は準備中です。決まり次第、ここにリンクを置きます。</p>
         </div>
       </div>
@@ -887,11 +929,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="car-meta"><span class="genre">判断</span><span class="status ready">公開準備中</span><span class="meta-spec">60秒</span></div>
           <h2 tabindex="-1">Color Match</h2>
           <p class="detail-hook">「だいだい」と書いてあるのに、色は青。</p>
-          <p class="op-line"><b>タップ</b><span>言葉と色の食い違いに引っかからず答える</span></p>
-          <h3>遊び方</h3>
-          <p class="detail-play">言葉と色の食い違いに引っかからずに答える判断ゲームです。2人協力版は、1回のミスで全滅します。</p>
-          <h3>見どころ</h3>
-          <ul class="highlights"><li>言葉と色の食い違いに、頭が引っかかる面白さ</li><li>2人協力版はミス1回で全滅する緊張感</li><li>見ている人が思わず口を出せる作りです</li></ul>
           <p class="release-note">公開先は準備中です。決まり次第、ここにリンクを置きます。</p>
         </div>
       </div>
@@ -909,11 +946,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="car-meta"><span class="genre">判断</span><span class="status ready">公開準備中</span><span class="meta-spec">1問3秒</span></div>
           <h2 tabindex="-1"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></h2>
           <p class="detail-hook">文字の意味か、文字の色か。ルールは毎回変わる。</p>
-          <p class="op-line"><b>タップ</b><span>意味か色か、ルールに合わせて3秒で答える</span></p>
-          <h3>遊び方</h3>
-          <p class="detail-play">問題ごとに「文字の意味で答える／文字の色で答える」のルールが切り替わります。3秒以内に答えてください。</p>
-          <h3>見どころ</h3>
-          <ul class="highlights"><li>ルールが問題ごとに切り替わる</li><li>制限は1問3秒の即断勝負</li><li>慣れてきた頃に、ルールに裏切られます</li></ul>
           <p class="release-note">公開先は準備中です。決まり次第、ここにリンクを置きます。</p>
         </div>
       </div>
@@ -931,11 +963,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="car-meta"><span class="genre">冒険</span><span class="status">制作中（試作）</span><span class="meta-spec">結末8つ</span></div>
           <h2 tabindex="-1">青い鳥と<span class="nb">7つ</span>の島</h2>
           <p class="detail-hook">選択で結末が変わる、7つの島の冒険。</p>
-          <p class="op-line"><b>選択</b><span>島を巡って選択を重ね、結末を分ける</span></p>
-          <h3>遊び方</h3>
-          <p class="detail-play">7つの島を巡りながら、選択を重ねていきます。選択の積み重ねで8つの結末に分かれ、エンディング図鑑と周回引き継ぎで繰り返し遊べます。</p>
-          <h3>見どころ</h3>
-          <ul class="highlights"><li>選択の積み重ねで分かれる、8つの結末</li><li>集めた結末を振り返れるエンディング図鑑</li><li>60秒の型の外側へ広げる、本格寄りの挑戦です</li></ul>
           <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
         </div>
       </div>
@@ -953,11 +980,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="car-meta"><span class="genre">釣り・駆け引き</span><span class="status">試作中</span><span class="meta-spec">60秒</span></div>
           <h2 tabindex="-1">つりぼり</h2>
           <p class="detail-hook">えさは10個だけ。待つほど大物、でも逃げる。</p>
-          <p class="op-line"><b>タップ</b><span>「！」の瞬間に釣り上げる。待つほど大物</span></p>
-          <h3>遊び方</h3>
-          <p class="detail-play">魚の影が近づくのを見て、「！」の瞬間にタップします。待つほど大物が育ちますが、待ちすぎると逃げてしまいます。えさは10個だけです。</p>
-          <h3>見どころ</h3>
-          <ul class="highlights"><li>待つほど大物、待ちすぎると逃げる駆け引き</li><li>えさ10個という有限さが、判断を重くします</li><li>「！」の一瞬に賭ける気持ちよさ</li></ul>
           <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
         </div>
       </div>
@@ -975,11 +997,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="car-meta"><span class="genre">江戸・祭り</span><span class="status">試作中</span><span class="meta-spec">60秒</span></div>
           <h2 tabindex="-1">かたぬき</h2>
           <p class="detail-hook">あと1ミリで割れる、江戸の屋台遊び。</p>
-          <p class="op-line"><b>なぞる</b><span>線の内側ぎりぎりをなぞって切り取る</span></p>
-          <h3>遊び方</h3>
-          <p class="detail-play">線の内側ぎりぎりをなぞるほど点が増えます。攻めるほど割れやすくなり、ひびが3回入ると終わりです。</p>
-          <h3>見どころ</h3>
-          <ul class="highlights"><li>攻めるほど点が増え、同時に割れやすくなる</li><li>ひび3回で終わる、後がない緊張</li><li>江戸の屋台遊びを、そのままの手触りで</li></ul>
           <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
         </div>
       </div>
@@ -997,11 +1014,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="car-meta"><span class="genre">探す・反射</span><span class="status">試作中</span><span class="meta-spec">60秒</span></div>
           <h2 tabindex="-1">間違い探しスプリント</h2>
           <p class="detail-hook">1つだけ違うタイルを、速く探す。</p>
-          <p class="op-line"><b>タップ</b><span>1つだけ違うタイルを、速く見つける</span></p>
-          <h3>遊び方</h3>
-          <p class="detail-play">並んだタイルの中から、1つだけ違うものをタップします。見つける速さが、そのまま点になります。</p>
-          <h3>見どころ</h3>
-          <ul class="highlights"><li>見つける速さが、そのまま点になる明快さ</li><li>説明なしで、誰でもすぐに遊べます</li><li>見つけた瞬間の爽快さが続く60秒</li></ul>
           <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
         </div>
       </div>
@@ -1019,11 +1031,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="car-meta"><span class="genre">リズム</span><span class="status">試作中</span><span class="meta-spec">60秒</span></div>
           <h2 tabindex="-1">リズムタップ</h2>
           <p class="detail-hook">4レーンを、拍に合わせて叩く。</p>
-          <p class="op-line"><b>タップ</b><span>流れるノーツを、拍のタイミングで叩く</span></p>
-          <h3>遊び方</h3>
-          <p class="detail-play">4つのレーンを流れてくるノーツを、拍のタイミングでタップします。操作はひとつだけです。</p>
-          <h3>見どころ</h3>
-          <ul class="highlights"><li>操作ひとつで、リズムの気持ちよさに寄せました</li><li>4レーンを拍に合わせて叩く爽快感</li><li>覚えることは、拍に合わせることだけ</li></ul>
           <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
         </div>
       </div>
@@ -1041,11 +1048,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="car-meta"><span class="genre">クイズ・対抗</span><span class="status">試作中</span><span class="meta-spec">お題150問</span></div>
           <h2 tabindex="-1">トリビアナイト</h2>
           <p class="detail-hook">お題150問の、チーム対抗クイズ。</p>
-          <p class="op-line"><b>タップ</b><span>お題に答えて、チームで競う</span></p>
-          <h3>遊び方</h3>
-          <p class="detail-play">知識を競うチーム対抗形式のクイズです。お題は150問用意しています。</p>
-          <h3>見どころ</h3>
-          <ul class="highlights"><li>見ている人も一緒に考えられる、観客参加の型</li><li>チーム対抗で盛り上がる形式</li><li>お題は150問</li></ul>
           <p class="release-note">未公開です。公開が決まったら、ここにリンクを置きます。</p>
         </div>
       </div>
@@ -1071,142 +1073,29 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <div class="frame">
             <span class="stage-chip">実画面（ダミーデータ）</span>
             <picture><source media="(max-width:899px)" srcset="assets/asset-027.webp" /><img src="assets/asset-028.webp" width="1440" height="726" decoding="async" alt="オンボーディング支援ツールの実画面。担当の新人の状態と、次にやることが表示されている" /></picture>
-            <span class="pin" style="--xm:64%;--ym:21%;--xd:21%;--yd:25%" aria-hidden="true">1</span>
-            <span class="pin" style="--xm:88%;--ym:42%;--xd:79%;--yd:50%" aria-hidden="true">2</span>
-            <span class="pin" style="--xm:88%;--ym:52%;--xd:77%;--yd:86%" aria-hidden="true">3</span>
           </div>
           <figcaption>試作の実画面です。名前・件数はすべてダミーデータです。スマホでは新人の画面、PCでは先輩（メンター）の画面を表示しています。</figcaption>
         </figure>
-        <div class="tool-body detail-info">
-          <h3>どんな場面の困りごとか</h3>
-          <p class="detail-play">新人の相談が止まっても、誰も気づけない。新人→メンター→上司といういつもの相談経路だけでは、途中で止まった相談が見えなくなります。</p>
-          <h3>どう解いているか</h3>
-          <p class="detail-play">いつもの相談経路に加えて、<b>直接相談できる2本目の経路</b>（HR・外部窓口へ直接）と、相談が止まった<b>沈黙の検知</b>を用意します。状態を画面の上の方に集約し、「声をかけるべき人」が先に目に入る形にしています。</p>
-          <h3>UI/UXの工夫</h3>
-          <ol class="annotations"><li><span class="no">1</span><p><b>状態が一目で分かる</b>担当の新人を「声をかける／卒業を確認／順調」に分け、件数を大きく表示。誰に声をかけるべきか、開いた瞬間に分かります。新人の画面では進み具合（2/7クリア）と現在地のルートが同じ役割を担います。</p></li><li><span class="no">2</span><p><b>止まっている理由まで書く</b>「今週0件クリア・持ち越し3件。様子を聞いてみてください」のように、数字の理由と次の一手まで一文で添えます。新人の画面では持ち越しタスクが一番上に来ます。</p></li><li><span class="no">3</span><p><b>次にやることはボタンひとつ</b>「卒業にする」「クリアにする」のように、判断と記録を1タップで終えられる導線にし、入力の手間を減らしています。</p></li></ol>
-          <p class="release-note">相談経路2本目（直接相談＋沈黙検知）を追加した試作です。公開・導入の実績はまだありません。</p>
-        </div>
+        <div class="tool-body detail-info"><p class="release-note">相談経路<span class="nb">2本目</span>（直接相談＋沈黙検知）を追加した試作です。公開・導入の実績はまだありません。</p></div>
       </div>
       <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-onboarding">制作物一覧の該当項目</a><a href="#contact/solution">この分野で相談する</a></nav>
       <nav class="detail-nav" aria-label="ほかのツール">
-        <a href="#tool/article-research"><span class="dn-k">← 前のツール</span><span class="dn-t">記事研究の仕組み化</span></a>
-        <a class="dn-next" href="#tool/game-check"><span class="dn-k">次のツール →</span><span class="dn-t">ゲーム点検の検証手順</span></a>
-      </nav>
-    </article>
-    <article class="detail-page" id="detail-tool-release-check" data-title="ゲーム公開前チェック" hidden>
-      <div class="detail-top"><a class="back-link" href="#card-tool-release-check">← ツール節へ戻る</a></div>
-      <div class="tool-detail-grid">
-        <div class="tool-head detail-info">
-          <div class="car-meta"><span class="genre">公開前チェック</span><span class="status idea">構想・未実装</span></div>
-          <h2 tabindex="-1">ゲーム公開前チェック</h2>
-          <p class="detail-hook">公開前の見落としを、手順で潰す。まだ構想段階です。</p>
-        </div>
-        <figure class="tool-visual">
-          <div class="tool-diagram-big"><span class="stage-chip diagram-chip">図解</span><ul class="check-list">
-            <li><span class="box" aria-hidden="true"></span><span><span class="step-no">1</span>触り心地を実機で確かめる</span></li>
-            <li><span class="box" aria-hidden="true"></span><span><span class="step-no">2</span>文字の読みやすさ・重なりを見る</span></li>
-            <li><span class="box" aria-hidden="true"></span><span><span class="step-no">3</span>スマホ表示で崩れがないか見る</span></li>
-          </ul></div>
-          <figcaption>構想段階のため、実画面はまだありません。</figcaption>
-        </figure>
-        <div class="tool-body detail-info">
-          <h3>どんな場面の困りごとか</h3>
-          <p class="detail-play">公開直前に、操作の触り心地や文字の重なり、スマホ表示の崩れといった見落としが残りやすい。</p>
-          <h3>どう解いているか</h3>
-          <p class="detail-play">公開前に確認する項目を手順として固定し、毎回同じ順で潰せる形にする構想です。項目は、実際に見落としてきた点から作ります。</p>
-          <h3>UI/UXの工夫</h3>
-          <ol class="annotations"><li><span class="no">1</span><p><b>実機で触って確かめる</b>画面上の確認だけでは分からない触り心地を、公開前に実機で確かめる項目として最初に置きます。</p></li><li><span class="no">2</span><p><b>読みやすさと重なりを見る</b>文字の読みやすさ・要素の重なりは、作った本人ほど見落とします。独立した確認項目にします。</p></li><li><span class="no">3</span><p><b>スマホ表示の崩れを見る</b>スマホ幅での溢れ・改行の崩れを、公開前の必須確認にします。</p></li></ol>
-          <p class="release-note">まだ作っていません。構想として項目を整理している段階です。</p>
-        </div>
-      </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-release-check">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
-      <nav class="detail-nav" aria-label="ほかのツール">
-        <a href="#tool/game-check"><span class="dn-k">← 前のツール</span><span class="dn-t">ゲーム点検の検証手順</span></a>
-        <a class="dn-next" href="#tool/ai-team"><span class="dn-k">次のツール →</span><span class="dn-t">AIチーム運用</span></a>
-      </nav>
-    </article>
-    <article class="detail-page" id="detail-tool-game-check" data-title="ゲーム点検の検証手順" hidden>
-      <div class="detail-top"><a class="back-link" href="#card-tool-game-check">← ツール節へ戻る</a></div>
-      <div class="tool-detail-grid">
-        <div class="tool-head detail-info">
-          <div class="car-meta"><span class="genre">検証手順</span><span class="status">運用中</span></div>
-          <h2 tabindex="-1">ゲーム点検の検証手順</h2>
-          <p class="detail-hook">遊び直して直し、記録を残す。38作の点検で運用中。</p>
-        </div>
-        <figure class="tool-visual">
-          <div class="tool-diagram-big"><span class="stage-chip diagram-chip">図解</span><div class="route"><span class="node"><span class="step-no">1</span>遊び直す</span><span class="arrow">→</span><span class="node"><span class="step-no">2</span>直す</span><span class="arrow">→</span><span class="node hot"><span class="step-no">3</span>記録を残す</span></div></div>
-          
-        </figure>
-        <div class="tool-body detail-info">
-          <h3>どんな場面の困りごとか</h3>
-          <p class="detail-play">作ったゲームが増えるほど、触り心地や表示の不具合がどこに残っているか分からなくなる。</p>
-          <h3>どう解いているか</h3>
-          <p class="detail-play">作ったゲームを遊び直し、触り心地と表示を直し、結果を記録に残す流れを手順化しました。38作を点検した記録をもとに運用しています。</p>
-          <h3>UI/UXの工夫</h3>
-          <ol class="annotations"><li><span class="no">1</span><p><b>まず遊び直す</b>仕様やコードではなく、実際に遊んだ感触から点検を始めます。</p></li><li><span class="no">2</span><p><b>直したら記録を残す</b>修正内容と判定を記録し、次に同じ見落としを繰り返さない形にします。</p></li><li><span class="no">3</span><p><b>全作に同じ手順を回す</b>題材ごとに基準がぶれないよう、同じ手順で点検します。</p></li></ol>
-          <p class="release-note">38作の点検記録をもとに運用中です。</p>
-        </div>
-      </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-game-check">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
-      <nav class="detail-nav" aria-label="ほかのツール">
-        <a href="#tool/onboarding"><span class="dn-k">← 前のツール</span><span class="dn-t">オンボーディング支援ツール</span></a>
         <a class="dn-next" href="#tool/release-check"><span class="dn-k">次のツール →</span><span class="dn-t">ゲーム公開前チェック</span></a>
       </nav>
     </article>
-    <article class="detail-page" id="detail-tool-article-research" data-title="記事研究の仕組み化" hidden>
-      <div class="detail-top"><a class="back-link" href="#card-tool-article-research">← ツール節へ戻る</a></div>
+    <article class="detail-page minimal" id="detail-tool-release-check" data-title="ゲーム公開前チェック" hidden>
+      <div class="detail-top"><a class="back-link" href="#card-tool-release-check">← ツール節へ戻る</a></div>
       <div class="tool-detail-grid">
         <div class="tool-head detail-info">
-          <div class="car-meta"><span class="genre">記事研究</span><span class="status">運用中</span></div>
-          <h2 tabindex="-1">記事研究の仕組み化</h2>
-          <p class="detail-hook">人気記事から「型」を抽出し、自分の記事へ。</p>
+          <div class="car-meta"><span class="genre">公開前チェック</span><span class="status">試作中</span></div>
+          <h2 tabindex="-1">ゲーム公開前チェック</h2>
+          <p class="detail-hook">公開前の見落としを、手順で潰す。<span class="nb">23項目</span>の点検画面の初版ができています。</p>
         </div>
-        <figure class="tool-visual">
-          <div class="tool-diagram-big"><span class="stage-chip diagram-chip">図解</span><div class="route"><span class="node"><span class="step-no">1</span>人気記事を調べる</span><span class="arrow">→</span><span class="node"><span class="step-no">2</span>型を抽出</span><span class="arrow">→</span><span class="node hot"><span class="step-no">3</span>自分の記事へ</span></div></div>
-          
-        </figure>
-        <div class="tool-body detail-info">
-          <h3>どんな場面の困りごとか</h3>
-          <p class="detail-play">記事を書くたびに、効く構成や見せ方を感覚で決めると、再現性がなく上達が見えにくい。</p>
-          <h3>どう解いているか</h3>
-          <p class="detail-play">人気記事を大量に調べて「型」を抽出し、自分の記事に適用して見直す仕組みです。調べた結果は、次に書くときにも使える形で残します。</p>
-          <h3>UI/UXの工夫</h3>
-          <ol class="annotations"><li><span class="no">1</span><p><b>大量に調べて型にする</b>単発の感想ではなく、多くの記事に共通する型として抽出します。</p></li><li><span class="no">2</span><p><b>自分の記事に適用する</b>型は眺めるためではなく、次に書く記事へ適用して初めて意味を持ちます。</p></li><li><span class="no">3</span><p><b>見直して更新する</b>適用結果を見直し、型の側も更新していきます。</p></li></ol>
-          <p class="release-note">仕組みとして運用中です。</p>
-        </div>
+        <div class="tool-body detail-info"><p class="release-note"><span class="nb">23項目</span>の点検画面の初版はできていますが、試作中です。公開先が決まったら、ここにリンクを置きます。</p></div>
       </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-article-research">制作物一覧の該当項目</a><a href="#contact/promotion">この分野で相談する</a></nav>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-release-check">制作物一覧の該当項目</a><a href="#contact/game">ゲームの相談をする</a></nav>
       <nav class="detail-nav" aria-label="ほかのツール">
-        <a href="#tool/ai-team"><span class="dn-k">← 前のツール</span><span class="dn-t">AIチーム運用</span></a>
-        <a class="dn-next" href="#tool/onboarding"><span class="dn-k">次のツール →</span><span class="dn-t">オンボーディング支援ツール</span></a>
-      </nav>
-    </article>
-    <article class="detail-page" id="detail-tool-ai-team" data-title="AIチーム運用" hidden>
-      <div class="detail-top"><a class="back-link" href="#card-tool-ai-team">← ツール節へ戻る</a></div>
-      <div class="tool-detail-grid">
-        <div class="tool-head detail-info">
-          <div class="car-meta"><span class="genre">AI運用</span><span class="status">運用中</span></div>
-          <h2 tabindex="-1">AIチーム運用</h2>
-          <p class="detail-hook">知見と判断記録を共有し、次の担当へ引き継ぐ。</p>
-        </div>
-        <figure class="tool-visual">
-          <div class="tool-diagram-big"><span class="stage-chip diagram-chip">図解</span><div class="route"><span class="node"><span class="step-no">1</span>調べる</span><span class="arrow">→</span><span class="node"><span class="step-no">2</span>型にする</span><span class="arrow">→</span><span class="node hot"><span class="step-no">3</span>知見を共有</span></div></div>
-          
-        </figure>
-        <div class="tool-body detail-info">
-          <h3>どんな場面の困りごとか</h3>
-          <p class="detail-play">複数のAIと作業すると、調べたことや決めた理由が会話の中に埋もれ、次の担当が同じ調査を繰り返してしまう。</p>
-          <h3>どう解いているか</h3>
-          <p class="detail-play">複数のAIと知見・判断記録を共有し、次の担当やAIへ引き継げる形で回しています。調べた結果は型にして残し、共有します。</p>
-          <h3>UI/UXの工夫</h3>
-          <ol class="annotations"><li><span class="no">1</span><p><b>判断の理由まで残す</b>結論だけでなく、なぜそう決めたかを記録し、引き継ぎで迷わない形にします。</p></li><li><span class="no">2</span><p><b>型にして再利用する</b>一度調べたことは手順・型として残し、次回はそこから始めます。</p></li><li><span class="no">3</span><p><b>共有して重複を減らす</b>知見を共有することで、同じ調査の繰り返しを減らします。</p></li></ol>
-          <p class="release-note">日常の制作・調査で実際に回しています。</p>
-        </div>
-      </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-tool-ai-team">制作物一覧の該当項目</a><a href="#contact/ai">この分野で相談する</a></nav>
-      <nav class="detail-nav" aria-label="ほかのツール">
-        <a href="#tool/release-check"><span class="dn-k">← 前のツール</span><span class="dn-t">ゲーム公開前チェック</span></a>
-        <a class="dn-next" href="#tool/article-research"><span class="dn-k">次のツール →</span><span class="dn-t">記事研究の仕組み化</span></a>
+        <a href="#tool/onboarding"><span class="dn-k">← 前のツール</span><span class="dn-t">オンボーディング支援ツール</span></a>
       </nav>
     </article>
   </div>
@@ -1282,14 +1171,14 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
         <span class="now-date">2026年12月時点</span>
       </div>
       <ul class="now-summary">
-        <li><a href="#list/all/all" aria-label="制作物一覧をすべて表示"><span class="k">制作物ぜんぶ</span><span class="v"><span class="nb">89件</span></span></a></li>
-        <li><a href="#list/all/ready" aria-label="制作物一覧で公開中・準備中の11件を表示"><span class="k">公開中・準備中</span><span class="v"><span class="nb">11件</span></span></a></li>
-        <li><a href="#list/all/trial" aria-label="制作物一覧で試作・制作中の65件を表示"><span class="k">試作・制作中</span><span class="v"><span class="nb">65件</span></span></a></li>
-        <li class="now-split"><a href="#list/all/operating" aria-label="制作物一覧で運用中の12件を表示"><span class="k">運用中</span><span class="v"><span class="nb">12件</span></span></a><a href="#list/all/idea" aria-label="制作物一覧で構想の1件を表示"><span class="k">構想</span><span class="v"><span class="nb">1件</span></span></a></li>
+        <li><a href="#list/all/all" aria-label="制作物一覧をすべて表示"><span class="k">制作物ぜんぶ</span><span class="v"><span class="nb">63件</span></span></a></li>
+        <li><a href="#list/all/ready" aria-label="制作物一覧で公開中・準備中の10件を表示"><span class="k">公開中・準備中</span><span class="v"><span class="nb">10件</span></span></a></li>
+        <li><a href="#list/all/trial" aria-label="制作物一覧でアイデア帳（試作・制作中）の52件を表示"><span class="k">アイデア帳（試作中）</span><span class="v"><span class="nb">52件</span></span></a></li>
+        <li><a href="#list/all/operating" aria-label="制作物一覧で運用中の1件を表示"><span class="k">運用中</span><span class="v"><span class="nb">1件</span></span></a></li>
       </ul>
       <ul class="moves" aria-label="最近の動き">
-        <li><span><a href="#tool/game-check">60秒ゲームを遊び直して、触り心地を改善中</a></span></li>
-        <li><span><a href="#item-game-osanpo-bingo">おさんぽビンゴバトル</a>・<a href="#item-game-emotion">Emotion Games</a>・<a href="#item-tool-otsukai">おうちのおつかい</a>など、<a href="#list/all/public">6件が公開中</a></span></li>
+        <li><span><a href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener">Qiita記事「AIに60秒ゲームを41作つくらせたら、点検した38作全部に操作の穴があった」を公開 ↗</a></span></li>
+        <li><span><a href="#item-game-osanpo-bingo">おさんぽビンゴバトル</a>・<a href="#item-tool-otsukai">おうちのおつかい</a>・<a href="#item-tool-gohan">ごはん食べた</a>・<a href="#item-tool-osaifu">おさいふ</a>など、<a href="#list/all/public">6件が公開中</a></span></li>
       </ul>
     </div>
   </section>
@@ -1325,25 +1214,35 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
 
   <section id="tools" tabindex="-1">
     <div class="sec-head reveal">
-      <h2>ツールと仕組み</h2>
-      <p>漏れと見落としを減らす、代表<span class="nb">5件</span>です。</p>
-      <a class="sec-more" href="#list/all/all">ほかは制作物一覧へ</a>
+      <h2>ツール</h2>
+      <p>漏れと見落としを減らす<span class="nb">6件</span>。オープン済みを上に、試作中はアイデア帳として下に置いています。</p>
+      <a class="sec-more" href="#list/tool/all">制作物一覧で見る</a>
     </div>
-    <div class="tool-layout">
-      <a class="tool-feature reveal" id="card-tool-onboarding" href="#tool/onboarding" data-tool="onboarding">
-        <span class="tool-feature-img"><span class="stage-chip">実画面（ダミーデータ）</span><picture><source media="(max-width:640px)" srcset="assets/asset-027.webp" /><img src="assets/asset-028.webp" width="1440" height="726" alt="オンボーディング支援ツールの画面。担当の新人3人の状態が「声をかける」「卒業を確認」「順調」に分かれて表示されている" /></picture></span>
-        <div class="tool-feature-body">
-          <span class="car-meta"><span class="status">試作中</span></span>
-          <h3><span class="seg">オンボーディング</span><span class="seg">支援ツール</span></h3>
-          <span class="hook"><span class="seg">新人の相談が止まっても、</span><span class="seg">誰も気づけない——をなくす。</span></span>
-        </div>
-      </a>
-      <ul class="tool-rows reveal">
-        <li><a class="tool-row" id="card-tool-game-check" href="#tool/game-check" data-tool="game-check"><span class="tool-row-main"><span class="tool-row-title">ゲーム点検の検証手順</span><span class="tool-row-desc">遊び直して直し、記録を残す。38作の点検で運用中。</span></span><span class="status">運用中</span></a></li>
-        <li><a class="tool-row" id="card-tool-release-check" href="#tool/release-check" data-tool="release-check"><span class="tool-row-main"><span class="tool-row-title">ゲーム公開前チェック</span><span class="tool-row-desc">公開前の見落としを、手順で潰す。</span></span><span class="status idea">構想・未実装</span></a></li>
-        <li><a class="tool-row" id="card-tool-ai-team" href="#tool/ai-team" data-tool="ai-team"><span class="tool-row-main"><span class="tool-row-title">AIチーム運用</span><span class="tool-row-desc">知見と判断記録を共有し、次の担当へ引き継ぐ。</span></span><span class="status">運用中</span></a></li>
-        <li><a class="tool-row" id="card-tool-article-research" href="#tool/article-research" data-tool="article-research"><span class="tool-row-main"><span class="tool-row-title">記事研究の仕組み化</span><span class="tool-row-desc">人気記事から「型」を抽出し、自分の記事へ。</span></span><span class="status">運用中</span></a></li>
-      </ul>
+    <div class="tool-group-head reveal"><h3>オープン済み・運用中</h3><span class="cat-group-cnt"><span class="nb">4件</span></span></div>
+    <ul class="tool-rows tool-open-grid reveal">
+      <li><a class="tool-row" id="card-tool-otsukai" href="https://otsukai.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">おうちのおつかい ↗</span><span class="tool-row-desc">家族で買い物を共有するスマホアプリ（PWA）。公開して、家族で使っています。</span></span><span class="status ready">公開中</span></a></li>
+      <li><a class="tool-row" id="card-tool-gohan" href="https://gohan-tabeta.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">ごはん食べた ↗</span><span class="tool-row-desc">朝・昼・晩とカロリー・写真を日毎に記録する食事PWA。</span></span><span class="status ready">公開中</span></a></li>
+      <li><a class="tool-row" id="card-tool-osaifu" href="https://osaifu.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">おさいふ ↗</span><span class="tool-row-desc">毎月の支払いをカレンダーと通知で知らせる家計PWA。</span></span><span class="status ready">公開中</span></a></li>
+      <li><a class="tool-row" id="card-tool-ai-ledger" href="#item-tool-ai-ledger"><span class="tool-row-main"><span class="tool-row-title">AI運用の台帳</span><span class="tool-row-desc">アイデア・頼んだこと・やったことをためて、漏れと重複を防ぐ。</span></span><span class="status">運用中</span></a></li>
+    </ul>
+    <p class="tool-note reveal">ごはん食べた・おさいふ・AI運用の台帳の実データは、このページには載せていません。</p>
+    <div class="tool-idea reveal">
+      <div class="tool-group-head"><h3>アイデア帳</h3><span class="cat-group-cnt"><span class="nb">試作中 2件</span></span></div>
+      <p class="tool-idea-desc">まだ公開レベルではない試作を、育てている途中として置いています。</p>
+      <div class="tool-layout">
+        <a class="tool-feature" id="card-tool-onboarding" href="#tool/onboarding" data-tool="onboarding">
+          <span class="tool-feature-img"><span class="stage-chip">実画面（ダミーデータ）</span><picture><source media="(max-width:640px)" srcset="assets/asset-027.webp" /><img src="assets/asset-028.webp" width="1440" height="726" alt="オンボーディング支援ツールの画面。担当の新人3人の状態が「声をかける」「卒業を確認」「順調」に分かれて表示されている" /></picture></span>
+          <div class="tool-feature-body">
+            <span class="car-meta"><span class="status">試作中</span></span>
+            <h3><span class="seg">オンボーディング</span><span class="seg">支援ツール</span></h3>
+            <span class="hook"><span class="seg">新人の相談が止まっても、</span><span class="seg">誰も気づけない——をなくす。</span></span>
+          </div>
+        </a>
+        <ul class="tool-rows">
+          <li><a class="tool-row" id="card-tool-release-check" href="#tool/release-check" data-tool="release-check"><span class="tool-row-main"><span class="tool-row-title">ゲーム公開前チェック</span><span class="tool-row-desc">公開前の見落としを、<span class="nb">23項目</span>の点検で潰す。</span></span><span class="status">試作中</span></a></li>
+          <li class="idea-note"><span>試作は、公開レベルになるまで育てている途中です。ゲームの試作も含め、<a href="#list/all/trial">制作物一覧のアイデア帳</a>にまとめています。</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -1369,7 +1268,7 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <h3>AI推進・コンサルティング</h3>
           <p class="promise">AIを入れる前に、どこに効くかを決めます。</p>
           <div class="voice"><ul><li>AI活用の当たりを付けたい</li><li>運用ルールやガードレールを整えたい</li></ul></div>
-          <p class="proof">実践：AIエージェントとの協働と、知見を残す<a href="#tool/ai-team">仕組み化</a></p>
+          <p class="proof">実践：AIエージェントとの協働の記録を、<a href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener">Qiita記事 ↗</a>で公開中</p>
           <a class="consult-link" href="#contact/ai" data-domain="AI推進・コンサルティング">この内容で相談する</a>
         </article>
       </div>
@@ -1408,7 +1307,7 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
           <h3>プロモーション</h3>
           <p class="promise">作ったものを、見つけてもらえる形にします。</p>
           <div class="voice"><ul><li>公開前の見せ方を整えたい</li><li>サムネイルや紹介文の切り口が欲しい</li></ul></div>
-          <p class="proof">実践：ゲーム紹介文の設計と、媒体ごとの<a href="#tool/article-research">記事の書き分け</a></p>
+          <p class="proof">実践：制作の記録を記事にして公開中（<a href="#list/system/all">公開記事・ガイド</a>）</p>
           <a class="consult-link" href="#contact/promotion" data-domain="プロモーション">この内容で相談する</a>
         </article>
         <article class="consult-card reveal" id="consult-card-marketing" tabindex="-1" style="--d:0.08s">
@@ -1431,7 +1330,7 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
     <div class="sec-head reveal">
       <img class="mascot sec-mascot" src="assets/asset-004.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
       <h2>制作物一覧</h2>
-      <p>新しいものから順に、状態つきで。</p>
+      <p>オープン済みを上に、試作中はアイデア帳として下に置いています。</p>
     </div>
     <div class="filter-groups">
     <div class="filter-bar" role="group" aria-label="カテゴリで絞り込む">
@@ -1439,31 +1338,39 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
       <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">すべて</button>
       <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">ゲーム</button>
       <button type="button" class="filter-btn" data-filter="tool" aria-pressed="false">ツール・アプリ</button>
-      <button type="button" class="filter-btn" data-filter="system" aria-pressed="false">仕組み・記事</button>
+      <button type="button" class="filter-btn" data-filter="system" aria-pressed="false">公開記事・ガイド</button>
     </div>
     <div class="filter-bar" role="group" aria-label="状態で絞り込む">
       <span class="filter-label" aria-hidden="true">状態</span>
       <button type="button" class="filter-btn" data-status-filter="all" aria-pressed="true">すべて</button>
       <button type="button" class="filter-btn" data-status-filter="ready" aria-pressed="false">公開中・準備中</button>
-      <button type="button" class="filter-btn" data-status-filter="trial" aria-pressed="false">試作・制作中</button>
+      <button type="button" class="filter-btn" data-status-filter="trial" aria-pressed="false">アイデア帳（試作中）</button>
       <button type="button" class="filter-btn" data-status-filter="operating" aria-pressed="false">運用中</button>
-      <button type="button" class="filter-btn" data-status-filter="idea" aria-pressed="false">構想</button>
     </div>
     </div>
     <p class="filter-status" id="filter-status" aria-live="polite"></p>
     <details class="cat" data-cat="game">
           <summary>ゲーム<span class="cnt"><span class="nb">55件</span>（<span class="nb">60秒42作</span>＋感情シリーズを<span class="nb">1件</span>＋その他<span class="nb">12件</span>）</span><span class="chev" aria-hidden="true">▾</span></summary>
-          <div class="catalog">
+          <div class="cat-group open-group">
+            <div class="cat-group-head"><h3>オープン済み・公開準備中</h3><span class="cat-group-cnt"><span class="nb">5件</span></span><p>公開中のものには、公開先へのリンク（↗）を付けています。</p></div>
+            <div class="catalog">
+              <div class="cat-item" id="item-game-osanpo-bingo" tabindex="-1" data-cat="game" data-status="public"><span class="t"><a href="https://osanpobingo-battle.com" target="_blank" rel="noopener">おさんぽビンゴバトル ↗</a></span><span class="op">公開先で遊べる、歩くビンゴバトル</span><span class="st ready">公開中</span></div>
+              <div class="cat-item" id="item-game-judge" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/judge"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></a></span><span class="op">タップで色か意味を答える</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.17</span></span></div>
+              <div class="cat-item" id="item-game-tsumiage" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/tsumiage">つみあげタワー</a></span><span class="op">揺れる荷物を落として積む</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.16</span></span></div>
+              <div class="cat-item" id="item-game-iroate" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/iroate">色当てイルミネーション</a></span><span class="op">光る歌を覚えて弾き返す</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.16</span></span></div>
+              <div class="cat-item" id="item-game-colormatch" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/colormatch">Color Match</a></span><span class="op">言葉と色の食い違いに答える</span><span class="st ready">公開準備中</span></div>
+            </div>
+          </div>
+          <div class="cat-group idea-group">
+            <div class="cat-group-head"><h3>アイデア帳</h3><span class="cat-group-cnt"><span class="nb">試作中 50件</span></span><p>まだ公開レベルではない試作を、育てている途中として置いています。</p></div>
+            <div class="catalog">
               <div class="cat-item" id="item-game-48" tabindex="-1" data-cat="game" data-status="trial"><span class="t">あおまるホーム</span><span class="op">タップで反応する、あおまるのホーム画面</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.22</span></span></div>
               <div class="cat-item" id="item-game-46" tabindex="-1" data-cat="game" data-status="trial"><span class="t">あおまる指パルクール</span><span class="op">指<span class="nb">2本</span>交互タップで屋根わたり</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.20</span></span></div>
               <div class="cat-item" id="item-game-45" tabindex="-1" data-cat="game" data-status="trial"><span class="t">振るだけスクラッチDJ</span><span class="op">左右スワイプでスクラッチ</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.19</span></span></div>
-              <div class="cat-item" id="item-game-judge" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/judge"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></a></span><span class="op">タップで色か意味を答える</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.17</span></span></div>
               <div class="cat-item" id="item-game-machigai" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="#game/machigai">間違い探しスプリント</a></span><span class="op"><span class="nb">1つ</span>だけ違うタイルを探す</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.17</span></span></div>
               <div class="cat-item" id="item-game-15" tabindex="-1" data-cat="game" data-status="trial"><span class="t">まって！タップ</span><span class="op">合図でタップ、早すぎはフライング</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.17</span></span></div>
               <div class="cat-item" id="item-game-39" tabindex="-1" data-cat="game" data-status="trial"><span class="t">わなげ</span><span class="op">江戸・祭り｜有限の輪で奥の的を狙う</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.17</span></span></div>
               <div class="cat-item" id="item-game-17" tabindex="-1" data-cat="game" data-status="trial"><span class="t">ぴったりストップ</span><span class="op">動くバーを目標値で止める</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.17</span></span></div>
-              <div class="cat-item" id="item-game-tsumiage" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/tsumiage">つみあげタワー</a></span><span class="op">揺れる荷物を落として積む</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.16</span></span></div>
-              <div class="cat-item" id="item-game-iroate" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/iroate">色当てイルミネーション</a></span><span class="op">光る歌を覚えて弾き返す</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.16</span></span></div>
               <div class="cat-item" id="item-game-40" tabindex="-1" data-cat="game" data-status="trial"><span class="t">しゃてき</span><span class="op">江戸・祭り｜弾<span class="nb">15発</span>の射的</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.16</span></span></div>
               <div class="cat-item" id="item-game-44" tabindex="-1" data-cat="game" data-status="trial"><span class="t">からあげあげる</span><span class="op">注文票どおりに揚げる<span class="nb">60秒</span>営業</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.16</span></span></div>
               <div class="cat-item" id="item-game-37" tabindex="-1" data-cat="game" data-status="trial"><span class="t">かんじクイズ</span><span class="op">難読漢字<span class="nb">115問</span>に答える</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.16</span></span></div>
@@ -1471,11 +1378,9 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
               <div class="cat-item" id="item-game-43" tabindex="-1" data-cat="game" data-status="trial"><span class="t">くじびき</span><span class="op">引き直し有料の<span class="nb">2択</span>勝負</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.15</span></span></div>
               <div class="cat-item" id="item-game-41" tabindex="-1" data-cat="game" data-status="trial"><span class="t">はなびうちあげ</span><span class="op">祭り｜花火玉を合体させて打ち上げる</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.15</span></span></div>
               <div class="cat-item" id="item-game-49" tabindex="-1" data-cat="game" data-status="trial"><span class="t">歩数計RPG</span><span class="op">歩数で青い鳥が進み、おやつの誘惑と戦う減量連動</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.13</span></span></div>
-              <div class="cat-item" id="item-game-osanpo-bingo" tabindex="-1" data-cat="game" data-status="public"><span class="t"><a href="https://osanpobingo-battle.com" target="_blank" rel="noopener">おさんぽビンゴバトル ↗</a></span><span class="op">公開先で遊べる、歩くビンゴバトル</span><span class="st ready">公開中</span></div>
-              <div class="cat-item" id="item-game-emotion" tabindex="-1" data-cat="game" data-status="public"><span class="t"><a href="https://play.birdman-studio.com/" target="_blank" rel="noopener">Emotion Games ↗</a></span><span class="op">感情を遊ぶ短編<span class="nb">20作品</span>、各<span class="nb">5つ</span>の結末と結末図鑑</span><span class="st ready">公開中</span></div>
-              <div class="cat-item" id="item-game-3" tabindex="-1" data-cat="game" data-status="public"><span class="t"><a href="https://b-w-hiroki.github.io/nomisuke-bingo/" target="_blank" rel="noopener">呑み助ビンゴ ↗</a></span><span class="op">飲み会で盛り上がるビンゴ、ノンアル参加も選べる</span><span class="st ready">公開中</span></div>
-              <div class="cat-item" id="item-game-4" tabindex="-1" data-cat="game" data-status="public"><span class="t"><a href="https://b-w-hiroki.github.io/bingo-party/" target="_blank" rel="noopener">ビンゴパーティ ↗</a></span><span class="op">日常の場面から選ぶビンゴの入口（<span class="nb">5テーマ</span>中<span class="nb">2作品</span>公開）</span><span class="st ready">公開中</span></div>
-              <div class="cat-item" id="item-game-colormatch" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/colormatch">Color Match</a></span><span class="op">言葉と色の食い違いに答える</span><span class="st ready">公開準備中</span></div>
+              <div class="cat-item" id="item-game-emotion" tabindex="-1" data-cat="game" data-status="trial"><span class="t">Emotion Games</span><span class="op">感情を遊ぶ短編<span class="nb">20作品</span>、各<span class="nb">5つ</span>の結末と結末図鑑。公開レベルへ育てている途中です</span><span class="st">試作中</span></div>
+              <div class="cat-item" id="item-game-3" tabindex="-1" data-cat="game" data-status="trial"><span class="t">呑み助ビンゴ</span><span class="op">飲み会で盛り上がるビンゴ、ノンアル参加も選べる。公開レベルへ育てている途中です</span><span class="st">試作中</span></div>
+              <div class="cat-item" id="item-game-4" tabindex="-1" data-cat="game" data-status="trial"><span class="t">ビンゴパーティ</span><span class="op">日常の場面から選ぶビンゴの入口（<span class="nb">5テーマ</span>）。公開レベルへ育てている途中です</span><span class="st">試作中</span></div>
               <div class="cat-item" id="item-game-aoitori" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="#game/aoitori">青い鳥と<span class="nb">7つ</span>の島</a></span><span class="op">冒険｜<span class="nb">8つ</span>の結末と図鑑、周回引き継ぎ</span><span class="st ">制作中（試作）</span></div>
               <div class="cat-item" id="item-game-turibori" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="#game/turibori">つりぼり</a></span><span class="op">釣り｜えさ<span class="nb">10個</span>、待つほど大物が育つ</span><span class="st ">試作中</span></div>
               <div class="cat-item" id="item-game-katanuki" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="#game/katanuki">かたぬき</a></span><span class="op">江戸・祭り｜線をなぞって型を抜く</span><span class="st ">試作中</span></div>
@@ -1505,56 +1410,42 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
               <div class="cat-item" id="item-game-47" tabindex="-1" data-cat="game" data-status="trial"><span class="t">あおまる「どっちが人間？」</span><span class="op">AIのフリをした人間の答えを選ぶ<span class="nb">60秒2択</span></span><span class="st ">試作中</span></div>
               <div class="cat-item" id="item-game-50" tabindex="-1" data-cat="game" data-status="trial"><span class="t">釣りゲーム</span><span class="op">釣り→町おこし→成長→ボスのPWA、リリース候補・実機QA中</span><span class="st ">試作中</span></div>
               <div class="cat-item" id="item-game-51" tabindex="-1" data-cat="game" data-status="trial"><span class="t">お江戸歓楽ゲーム</span><span class="op">江戸の町生活アドベンチャーを制作中</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-game-52" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/shinso-gacha/" target="_blank" rel="noopener">真相ガチャ ↗</a></span><span class="op">都市伝説・陰謀論を集めて黒塗りを剥がす収集ガチャ</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-52" tabindex="-1" data-cat="game" data-status="trial"><span class="t">真相ガチャ</span><span class="op">都市伝説・陰謀論を集めて黒塗りを剥がす収集ガチャ</span><span class="st ">試作中</span></div>
               <div class="cat-item" id="item-game-53" tabindex="-1" data-cat="game" data-status="trial"><span class="t">時計島のシフト</span><span class="op">世界を<span class="nb">90度</span>回転させる<span class="nb">7×7</span>パズル、全<span class="nb">12面</span>・Game Off参加作</span><span class="st ">試作中</span></div>
               <div class="cat-item" id="item-game-54" tabindex="-1" data-cat="game" data-status="trial"><span class="t">勇者の試練 〜CGI冒険記〜</span><span class="op"><span class="nb">1999年</span>風ウィンドウUIで遊ぶCGI風テキストRPG</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-game-55" tabindex="-1" data-cat="game" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/mastergame-prototype/" target="_blank" rel="noopener">MasterGame ↗</a></span><span class="op">ポイ活×ゲームコミュニティの動作プロトタイプ（アプリ・集客LP・運営画面）</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-game-55" tabindex="-1" data-cat="game" data-status="trial"><span class="t">MasterGame</span><span class="op">ポイ活×ゲームコミュニティの動作プロトタイプ（アプリ・集客LP・運営画面）</span><span class="st ">試作中</span></div>
+            </div>
           </div>
         </details>
 <details class="cat" data-cat="tool">
-          <summary>ツール・アプリ<span class="cnt"><span class="nb">22件</span></span><span class="chev" aria-hidden="true">▾</span></summary>
-          <p class="cat-note">自分・家族用のものは、実データを出さずリンクも付けていません。</p>
-          <div class="catalog">
-              <div class="cat-item" id="item-tool-onboarding" tabindex="-1" data-cat="tool" data-status="trial"><span class="t"><a href="#tool/onboarding"><span class="seg">オンボーディング</span><span class="seg">支援ツール</span></a></span><span class="op">相談経路<span class="nb">2本</span>＋沈黙検知の試作、SaaS基盤版も試作中</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.16</span></span></div>
-              <div class="cat-item" id="item-tool-2" tabindex="-1" data-cat="tool" data-status="operating"><span class="t">アイデアリスト</span><span class="op">思いついたアイデアをためて、採用・見送りを決める一覧</span><span class="st-wrap"><span class="st ">運用中</span><span class="cat-date">2026.12.11</span></span></div>
-              <div class="cat-item" id="item-tool-release-check" tabindex="-1" data-cat="tool" data-status="idea"><span class="t"><a href="#tool/release-check">ゲーム公開前チェック</a></span><span class="op">公開前に操作・表示を点検する構想</span><span class="st-wrap"><span class="st idea">構想・未実装</span><span class="cat-date">2026.12.11</span></span></div>
-              <div class="cat-item" id="item-tool-3" tabindex="-1" data-cat="tool" data-status="operating"><span class="t">頼んだことリスト</span><span class="op">頼んだことと進み具合をためて、忘れ・漏れを防ぐ一覧</span><span class="st-wrap"><span class="st ">運用中</span><span class="cat-date">2026.12.02</span></span></div>
+          <summary>ツール・アプリ<span class="cnt"><span class="nb">6件</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+          <p class="cat-note">「AI運用の台帳」は実データを出さず、リンクも付けていません。ごはん食べた・おさいふについても、このページに実データは載せていません。</p>
+          <div class="cat-group open-group">
+            <div class="cat-group-head"><h3>オープン済み・運用中</h3><span class="cat-group-cnt"><span class="nb">4件</span></span><p>公開中のものには、公開先へのリンク（↗）を付けています。</p></div>
+            <div class="catalog">
               <div class="cat-item" id="item-tool-otsukai" tabindex="-1" data-cat="tool" data-status="public"><span class="t"><a href="https://otsukai.birdman-studio.com/" target="_blank" rel="noopener">おうちのおつかい ↗</a></span><span class="op">家族で買い物を共有するスマホアプリ（PWA）</span><span class="st ready">公開中</span></div>
-              <div class="cat-item" id="item-tool-4" tabindex="-1" data-cat="tool" data-status="operating"><span class="t">やったことリスト</span><span class="op">やったことをためて、あとから振り返る一覧</span><span class="st ">運用中</span></div>
-              <div class="cat-item" id="item-tool-5" tabindex="-1" data-cat="tool" data-status="operating"><span class="t"><span class="seg">定期注文</span><span class="seg">ダッシュボード</span></span><span class="op">定期注文の周期と次回をひと目で確認する画面</span><span class="st ">運用中</span></div>
-              <div class="cat-item" id="item-tool-6" tabindex="-1" data-cat="tool" data-status="operating"><span class="t"><span class="seg">成長</span><span class="seg">ダッシュボード</span></span><span class="op">成長の記録をまとめて見返す画面</span><span class="st ">運用中</span></div>
-              <div class="cat-item" id="item-tool-7" tabindex="-1" data-cat="tool" data-status="operating"><span class="t"><span class="seg">引越し準備</span><span class="seg">ツール</span></span><span class="op">引越しの準備項目と進み具合を管理するツール</span><span class="st ">運用中</span></div>
-              <div class="cat-item" id="item-tool-9" tabindex="-1" data-cat="tool" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/goto-tanteidan/" target="_blank" rel="noopener">GO-TO探偵団 ↗</a></span><span class="op">市民参加型防犯アプリの試作（ダミーデータで動作）</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-10" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">UX ARENA</span><span class="op"><span class="nb">1問10秒</span>のUI/UX A/B直感選択テスト</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-11" tabindex="-1" data-cat="tool" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/mita-map/" target="_blank" rel="noopener">三田・田町グルメマップ ↗</a></span><span class="op">周辺の飲食店・買い出し先を地図と一覧で探すガイド</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-12" tabindex="-1" data-cat="tool" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/nomiya-app-prototype/" target="_blank" rel="noopener">ハマベロ ↗</a></span><span class="op">横浜駅周辺の居酒屋クーポン・タイムセール共有の試作</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-13" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">SHORTS FACTORY</span><span class="op">縦型ショート動画の台本を<span class="nb">3タイプ</span>生成する試作</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-14" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">B・log</span><span class="op">観光地の体験をマス目に記録する、ビンゴ×旅の記録アプリ</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-15" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">ごはん食べた</span><span class="op">朝・昼・晩とカロリー・写真を日毎に記録する食事PWA</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-16" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">おさいふ</span><span class="op">毎月の支払いをカレンダーと通知で知らせる家計PWA</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-17" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">収支ダッシュボード</span><span class="op">CSV取り込みで家計の収支を可視化するWebアプリ</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-18" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">副業管理ツール</span><span class="op">副業の収支・案件・税務をひとまとめにする管理ツール</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-19" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">AI日記</span><span class="op">AIで振り返るスマート日記アプリの試作</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-20" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">通勤モニター</span><span class="op">通勤情報をまとめるモニター（Next.js）の試作</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-tool-21" tabindex="-1" data-cat="tool" data-status="trial"><span class="t">AI知見要約</span><span class="op">Xの長文に<span class="nb">3行</span>要約と注意フラグを付けるChrome拡張</span><span class="st ">試作中</span></div>
+              <div class="cat-item" id="item-tool-gohan" tabindex="-1" data-cat="tool" data-status="public"><span class="t"><a href="https://gohan-tabeta.birdman-studio.com/" target="_blank" rel="noopener">ごはん食べた ↗</a></span><span class="op">朝・昼・晩とカロリー・写真を日毎に記録する食事PWA</span><span class="st ready">公開中</span></div>
+              <div class="cat-item" id="item-tool-osaifu" tabindex="-1" data-cat="tool" data-status="public"><span class="t"><a href="https://osaifu.birdman-studio.com/" target="_blank" rel="noopener">おさいふ ↗</a></span><span class="op">毎月の支払いをカレンダーと通知で知らせる家計PWA</span><span class="st ready">公開中</span></div>
+              <div class="cat-item" id="item-tool-ai-ledger" tabindex="-1" data-cat="tool" data-status="operating"><span class="t">AI運用の台帳</span><span class="op">アイデア・頼んだこと・やったことをためて、漏れと重複を防ぐ台帳</span><span class="st ">運用中</span></div>
+            </div>
+          </div>
+          <div class="cat-group idea-group">
+            <div class="cat-group-head"><h3>アイデア帳</h3><span class="cat-group-cnt"><span class="nb">試作中 2件</span></span><p>まだ公開レベルではない試作を、育てている途中として置いています。</p></div>
+            <div class="catalog">
+              <div class="cat-item" id="item-tool-release-check" tabindex="-1" data-cat="tool" data-status="trial"><span class="t"><a href="#tool/release-check">ゲーム公開前チェック</a></span><span class="op">公開前に操作・表示を点検する<span class="nb">23項目</span>の画面</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.24</span></span></div>
+              <div class="cat-item" id="item-tool-onboarding" tabindex="-1" data-cat="tool" data-status="trial"><span class="t"><a href="#tool/onboarding"><span class="seg">オンボーディング</span><span class="seg">支援ツール</span></a></span><span class="op">相談経路<span class="nb">2本</span>＋沈黙検知の試作、SaaS基盤版も試作中</span><span class="st-wrap"><span class="st ">試作中</span><span class="cat-date">2026.12.16</span></span></div>
+            </div>
           </div>
         </details>
 <details class="cat" data-cat="system">
-          <summary>仕組み・記事<span class="cnt"><span class="nb">12件</span></span><span class="chev" aria-hidden="true">▾</span></summary>
-          <p class="cat-note">記事の公開先はフッターの「発信」から。</p>
-          <div class="catalog">
-              <div class="cat-item" id="item-tool-game-check" tabindex="-1" data-cat="system" data-status="operating"><span class="t"><a href="#tool/game-check">ゲーム点検の検証手順</a></span><span class="op"><span class="nb">38作</span>を遊び直して直した記録</span><span class="st-wrap"><span class="st ">運用中</span><span class="cat-date">2026.12</span></span></div>
-              <div class="cat-item" id="item-system-6" tabindex="-1" data-cat="system" data-status="ready"><span class="t">制作記事<span class="nb">3本</span></span><span class="op">note・Qiita向けに公開準備中</span><span class="st ready">公開準備中</span></div>
-              <div class="cat-item" id="item-system-4" tabindex="-1" data-cat="system" data-status="operating"><span class="t"><span class="seg">ポッドキャスト</span><span class="seg">まとめ</span></span><span class="op">配信エピソードの要点をためて、読み返せるまとめ</span><span class="st ">運用中</span></div>
-              <div class="cat-item" id="item-system-5" tabindex="-1" data-cat="system" data-status="operating"><span class="t"><span class="seg">週次作業量</span><span class="seg">レポート</span></span><span class="op">週ごとの作業量を集計して振り返るレポート</span><span class="st ">運用中</span></div>
-              <div class="cat-item" id="item-tool-ai-team" tabindex="-1" data-cat="system" data-status="operating"><span class="t"><a href="#tool/ai-team">AIチーム運用</a></span><span class="op">知見共有と判断記録の引き継ぎ</span><span class="st ">運用中</span></div>
-              <div class="cat-item" id="item-tool-article-research" tabindex="-1" data-cat="system" data-status="operating"><span class="t"><a href="#tool/article-research">記事研究の仕組み化</a></span><span class="op">人気記事<span class="nb">1,100件</span>から型を抽出</span><span class="st ">運用中</span></div>
-              <div class="cat-item" id="item-system-8" tabindex="-1" data-cat="system" data-status="operating"><span class="t">ゲーム制作プレイブック</span><span class="op">作品追加の品質ゲートと制作手順を固める入れ物</span><span class="st ">運用中</span></div>
+          <summary>公開記事・ガイド<span class="cnt"><span class="nb">2件</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+          <p class="cat-note">公開した記事とガイドの記録です。</p>
+          <div class="cat-group open-group">
+            <div class="cat-group-head"><h3>オープン済み</h3><span class="cat-group-cnt"><span class="nb">2件</span></span><p>公開先へのリンク（↗）を付けています。</p></div>
+            <div class="catalog">
+              <div class="cat-item" id="item-article-qiita-41" tabindex="-1" data-cat="system" data-status="public"><span class="t"><a href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener">AIに<span class="nb">60秒</span>ゲームを<span class="nb">41作</span>つくらせたら、点検した<span class="nb">38作</span>全部に操作の穴があった ↗</a></span><span class="op">Qiita｜点検した<span class="nb">38作</span>すべてに操作の穴があった記録</span><span class="st-wrap"><span class="st ready">公開中</span><span class="cat-date">2026.12.25</span></span></div>
               <div class="cat-item" id="item-system-7" tabindex="-1" data-cat="system" data-status="public"><span class="t"><a href="https://b-w-hiroki.github.io/scrum-guide/" target="_blank" rel="noopener">スクラム開発 完全ガイド ↗</a></span><span class="op">用語・役割・進め方を解説する日本語シングルページ</span><span class="st ready">公開中</span></div>
-              <div class="cat-item" id="item-system-9" tabindex="-1" data-cat="system" data-status="trial"><span class="t"><a href="https://b-w-hiroki.github.io/fiction-war-archive/" target="_blank" rel="noopener">物語の戦いアーカイブ ↗</a></span><span class="op">物語に描かれた戦いを作中の暦で並べた年表と<span class="nb">3D</span>再現</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-system-10" tabindex="-1" data-cat="system" data-status="trial"><span class="t">「面白い」とは何か</span><span class="op">感情の運動としてゲームデザインを考えるスライド</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-system-11" tabindex="-1" data-cat="system" data-status="trial"><span class="t">ビジネスライブラリ</span><span class="op">仕事で使えるビジネス知識の辞典（<span class="nb">290語</span>・フレームワーク<span class="nb">32</span>）</span><span class="st ">試作中</span></div>
-              <div class="cat-item" id="item-system-12" tabindex="-1" data-cat="system" data-status="trial"><span class="t">再利用アプリ部品集</span><span class="op">家族向け買い物PWAから抽出した周辺機能パーツ集</span><span class="st ">試作中</span></div>
+            </div>
           </div>
         </details>
   </section>
@@ -1719,8 +1610,8 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
     promotion:{label:"プロモーション",card:"consult-card-promotion"},
     marketing:{label:"マーケティング",card:"consult-card-marketing"}
   };
-  var catLabels={all:"すべて",game:"ゲーム",tool:"ツール・アプリ",system:"仕組み・記事"};
-  var statusLabels={all:"すべて",public:"公開中",ready:"公開中・準備中",trial:"試作・制作中",operating:"運用中",idea:"構想"};
+  var catLabels={all:"すべて",game:"ゲーム",tool:"ツール・アプリ",system:"公開記事・ガイド"};
+  var statusLabels={all:"すべて",public:"公開中",ready:"公開中・準備中",trial:"アイデア帳（試作中）",operating:"運用中",idea:"構想"};
   var filterState={cat:"all",status:"all"};
   var cats=document.querySelectorAll("details.cat");
   var filterStatus=document.getElementById("filter-status");
@@ -1758,6 +1649,12 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
         var show=catOk&&statusMatches(item.getAttribute("data-status"),status);
         item.hidden=!show;
         if(show)shown++;
+      });
+      /* 絞り込みで空になった群（オープン済み／アイデア帳）の見出しは隠す */
+      details.querySelectorAll(".cat-group").forEach(function(group){
+        var any=false;
+        group.querySelectorAll(".cat-item").forEach(function(item){if(!item.hidden)any=true;});
+        group.hidden=!any;
       });
       details.hidden=shown===0;
       if(forceOpen)details.open=shown>0&&(cat!=="all"||status!=="all");
