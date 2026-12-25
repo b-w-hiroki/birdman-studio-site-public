@@ -30,7 +30,7 @@
    暗地の青文字は明青。あおまる/Birdmanは焼き込み二重縁で地から分離。
    構成: トップは俯瞰、詳細は大きく。ヒーロー(肩書き+作る/進める/届ける対応)
    →現在地(細い帯)→ゲーム代表作2作→ツール(実画面1件中サイズ+行リスト)
-   →相談6領域(全表示)→制作物一覧→連絡先。詳細は #game/<id> 等の専用ページ。
+   →相談(作る/進める/届けるの3行+Birdmanについて)→制作物一覧→連絡先。詳細は #game/<id> 等の専用ページ。
    ページ内試遊は置かない。 */
 :root{
   --paper:#f4f6f5; --panel:#ffffff; --ink:#16283d; --muted:#3d545f;
@@ -1003,6 +1003,34 @@ h2[tabindex="-1"]:focus{outline:none}
   .now-summary .k{font-size:12px}
   .consult-card .promise{font-size:20px}
 }
+
+/* 相談: 作る/進める/届ける の3行＋Birdmanについての軽い経歴紹介。
+   細かい相談領域は問い合わせフォームの選択肢に置く。 */
+.consult-lines{list-style:none;margin:0 0 32px;padding:0;border-top:2px solid var(--ink)}
+.consult-line{display:grid;grid-template-columns:168px minmax(0,1fr);gap:8px 32px;align-items:center;
+  padding:20px 4px;border-bottom:1px solid var(--line);scroll-margin-top:64px;border-radius:12px}
+@media(min-width:900px){.consult-line{scroll-margin-top:88px}}
+.consult-line .verb{font-size:40px;font-weight:800;line-height:1.2;margin:0;white-space:nowrap}
+.consult-line .verb .marker{box-shadow:inset 0 -.28em 0 var(--pop)}
+.consult-line-text{margin:0;font-size:20px;font-weight:700;line-height:1.65}
+.birdman-about{display:flex;gap:24px;align-items:center;background:var(--panel);border-radius:12px;
+  box-shadow:var(--shadow);padding:24px 28px;margin-bottom:24px}
+.birdman-about-copy{min-width:0;max-width:42em}
+.birdman-about h3{font-size:22px;line-height:1.45;margin:0 0 10px}
+.birdman-about h3::after{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--pop);margin-top:8px}
+.birdman-about p{margin:0 0 8px}
+.birdman-about p:last-child{margin-bottom:0}
+.birdman-role{font-weight:800;color:var(--accent-ink)}
+.birdman-about-mascot{width:92px;height:auto;flex:none;margin-left:auto}
+@media(max-width:640px){
+  .consult-lines{margin-bottom:24px}
+  .consult-line{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:16px 2px}
+  .consult-line .verb{font-size:30px}
+  .consult-line-text{font-size:17px;line-height:1.65}
+  .birdman-about{padding:20px;gap:12px;align-items:flex-start}
+  .birdman-about-mascot{width:60px}
+  .birdman-role{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -1247,79 +1275,34 @@ h2[tabindex="-1"]:focus{outline:none}
   <section id="consult" tabindex="-1">
     <div class="sec-head reveal">
       <h2>相談メニュー</h2>
+      <p>作る・進める・届ける。止まっているところから、一緒に進めます。</p>
     </div>
-    <div class="consult-group" id="consult-make">
-      <div class="consult-group-head reveal">
+    <ul class="consult-lines">
+      <li class="consult-line reveal" id="consult-make" tabindex="-1">
         <p class="verb"><span class="marker">作る</span></p>
-        <p class="gloss">まず、形にする。</p>
-        <img class="mascot group-mascot" src="assets/asset-002.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
-      </div>
-      <div class="consult-cards">
-        <article class="consult-card reveal" id="consult-card-game" tabindex="-1" style="--d:0.00s">
-          <h3>ゲーム企画・開発</h3>
-          <p class="promise">面白さの中心を決めて、実際に触れる形まで作ります。</p>
-          <div class="voice"><ul><li>企画の面白さを早く確かめたい</li><li>既存ゲームの触り心地や分かりやすさを良くしたい</li></ul></div>
-          <p class="proof">実践：<a href="#list/game/all">ゲーム6件</a>を公開中・公開準備中です</p>
-          <a class="consult-link" href="#contact/game" data-domain="ゲーム企画・開発">この内容で相談する</a>
-        </article>
-        <article class="consult-card reveal" id="consult-card-ai" tabindex="-1" style="--d:0.08s">
-          <h3>AI推進・コンサルティング</h3>
-          <p class="promise">AIを導入する前に、どこに使うと効果が出るかを決めます。</p>
-          <div class="voice"><ul><li>AIをどこに使えばよいか知りたい</li><li>安全に使うためのルールを決めたい</li></ul></div>
-          <p class="proof">実践：AIエージェントとの協働の記録を、<a href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener">Qiita記事 ↗</a>で公開中</p>
-          <a class="consult-link" href="#contact/ai" data-domain="AI推進・コンサルティング">この内容で相談する</a>
-        </article>
-      </div>
-    </div>
-    <div class="consult-group" id="consult-move">
-      <div class="consult-group-head reveal">
+        <p class="consult-line-text">ゲームやツールの企画から、実際に触れる形まで作ります。</p>
+      </li>
+      <li class="consult-line reveal" id="consult-move" tabindex="-1">
         <p class="verb"><span class="marker">進める</span></p>
-        <p class="gloss">止まった仕事を、最後まで進める。</p>
-        <img class="mascot group-mascot" src="assets/asset-001.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
-      </div>
-      <div class="consult-cards">
-        <article class="consult-card reveal" id="consult-card-pm" tabindex="-1" style="--d:0.00s">
-          <h3>プロジェクトマネジメント</h3>
-          <p class="promise">計画と進行管理、関係者との合意づくりで、案件を最後まで進めます。</p>
-          <div class="voice"><ul><li>止まっている案件を立て直したい</li><li>関係者の間で、認識が食い違っている</li></ul></div>
-          <p class="proof">実践：<a href="#list/all/all">12件の制作物</a>について、優先順位と次にやることを整理して進めています</p>
-          <a class="consult-link" href="#contact/pm" data-domain="プロジェクトマネジメント">この内容で相談する</a>
-        </article>
-        <article class="consult-card reveal" id="consult-card-solution" tabindex="-1" style="--d:0.08s">
-          <h3>ソリューション・デリバリー</h3>
-          <p class="promise">課題を具体的な仕組みにし、現場で実際に使える状態まで仕上げます。</p>
-          <div class="voice"><ul><li>AIツールを入れたが現場で使われていない</li><li>作ったものを、実際に使える状態にしたい</li></ul></div>
-          <p class="proof">実践：家族で使う買い物リストなど、<a href="#list/tool/all">暮らしのツール</a>を公開・運用中です</p>
-          <a class="consult-link" href="#contact/solution" data-domain="ソリューション・デリバリー">この内容で相談する</a>
-        </article>
-      </div>
-    </div>
-    <div class="consult-group" id="consult-deliver">
-      <div class="consult-group-head reveal">
+        <p class="consult-line-text">止まった案件の立て直しから、現場で使える状態まで進めます。</p>
+      </li>
+      <li class="consult-line reveal" id="consult-deliver" tabindex="-1">
         <p class="verb"><span class="marker">届ける</span></p>
-        <p class="gloss">見つけてもらい、反応を次に活かす。</p>
-        <img class="mascot group-mascot" src="assets/asset-029.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
+        <p class="consult-line-text">公開前の見せ方から、反応を次に活かすところまで届けます。</p>
+      </li>
+    </ul>
+    <div class="birdman-about reveal">
+      <div class="birdman-about-copy">
+        <h3>Birdmanについて</h3>
+        <p class="birdman-role">プロジェクトマネージャー／ゲームデザイナー（ディレクター、プロデューサー）</p>
+        <p>ゲーム開発で企画・制作進行・マーケティングを担当し、現在はAI業務改善や新サービスの立ち上げ支援にも関わっています。</p>
+        <p>個人ではBirdman Studioとして、60秒ミニゲームやツールを公開・運用しています。</p>
       </div>
-      <div class="consult-cards">
-        <article class="consult-card reveal" id="consult-card-promotion" tabindex="-1" style="--d:0.00s">
-          <h3>プロモーション</h3>
-          <p class="promise">作ったものを、見つけてもらえる形にします。</p>
-          <div class="voice"><ul><li>公開前の見せ方を整えたい</li><li>サムネイルや紹介文の見せ方を相談したい</li></ul></div>
-          <p class="proof">実践：制作の記録を<a href="#list/system/all">記事やガイド</a>にして公開しています</p>
-          <a class="consult-link" href="#contact/promotion" data-domain="プロモーション">この内容で相談する</a>
-        </article>
-        <article class="consult-card reveal" id="consult-card-marketing" tabindex="-1" style="--d:0.08s">
-          <h3>マーケティング</h3>
-          <p class="promise">誰に何が響いたかを数字で確かめ、次に活かします。</p>
-          <div class="voice"><ul><li>反応の読み解き方を知りたい</li><li>発信を一度きりで終わらせず、続けられる形にしたい</li></ul></div>
-          <p class="proof">実践：公開後の反応を見て直す前提で、<a href="#list/all/ready">公開と発信</a>を設計しています</p>
-          <a class="consult-link" href="#contact/marketing" data-domain="マーケティング">この内容で相談する</a>
-        </article>
-      </div>
+      <img class="mascot birdman-about-mascot" src="assets/asset-002.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
     </div>
     <div class="consult-closing reveal">
       <img class="mascot closing-mascot" src="assets/asset-029.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
-      <p><b>まずは「いま何に困っているか」だけでも大丈夫です。</b></p>
+      <p><b>どこで止まっているかだけでも相談できます。</b></p>
       <a href="#contact">問い合わせへ</a>
     </div>
   </section>
@@ -1540,12 +1523,12 @@ h2[tabindex="-1"]:focus{outline:none}
   var baseTitle=document.title;
   var domainSel=document.getElementById("f-domain");
   var domains={
-    game:{label:"ゲーム企画・開発",card:"consult-card-game"},
-    ai:{label:"AI推進・コンサルティング",card:"consult-card-ai"},
-    pm:{label:"プロジェクトマネジメント",card:"consult-card-pm"},
-    solution:{label:"ソリューション・デリバリー",card:"consult-card-solution"},
-    promotion:{label:"プロモーション",card:"consult-card-promotion"},
-    marketing:{label:"マーケティング",card:"consult-card-marketing"}
+    game:{label:"ゲーム企画・開発",card:"consult-make"},
+    ai:{label:"AI推進・コンサルティング",card:"consult-make"},
+    pm:{label:"プロジェクトマネジメント",card:"consult-move"},
+    solution:{label:"ソリューション・デリバリー",card:"consult-move"},
+    promotion:{label:"プロモーション",card:"consult-deliver"},
+    marketing:{label:"マーケティング",card:"consult-deliver"}
   };
   var catLabels={all:"すべて",game:"ゲーム",tool:"ツール・アプリ",system:"公開記事・ガイド"};
   var statusLabels={all:"すべて",public:"公開中",ready:"公開準備中",operating:"運用中"};
@@ -1747,7 +1730,7 @@ h2[tabindex="-1"]:focus{outline:none}
         }else if(target&&(target.classList.contains("game-card")||target.classList.contains("tool-feature")||target.classList.contains("tool-row"))){
           block="center";doFlash=true;
           setActiveNav(target.id.indexOf("card-game")===0?"games":"tools");
-        }else if(target&&target.classList.contains("consult-card")){
+        }else if(target&&target.classList.contains("consult-line")){
           block="center";doFlash=true;setActiveNav("consult");
         }else if(target){
           var sec=target.closest("section");
