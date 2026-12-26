@@ -1011,10 +1011,11 @@ h2[tabindex="-1"]:focus{outline:none}
 .skill-group:nth-child(3){border-top-color:var(--stage)}
 .skill-group h4{margin:0 0 10px;font-size:22px;line-height:1.3}
 .skill-group ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.skill-group a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;
-  padding:8px 14px;border:2px solid var(--line);border-radius:12px;font-weight:800;line-height:1.5;
+.skill-group a{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;
+  padding:10px 36px 10px 14px;border:2px solid var(--line);border-radius:12px;font-weight:800;line-height:1.5;
   text-decoration:none;transition:border-color .15s ease,background .15s ease}
-.skill-group a::after{content:"›";font-size:20px;line-height:1;color:var(--accent-ink)}
+.skill-group a::after{content:"›";position:absolute;right:14px;top:50%;translate:0 -50%;font-size:20px;line-height:1;color:var(--accent-ink)}
+.skill-ex{font-size:14px;font-weight:700;color:var(--muted);line-height:1.55}
 .skill-group a:hover{border-color:var(--accent-ink);background:var(--accent-soft)}
 .career-edu{background:var(--panel);border-radius:12px;box-shadow:var(--shadow);padding:20px 24px}
 .career-edu .tl-company{font-size:20px}
@@ -1039,6 +1040,42 @@ h2[tabindex="-1"]:focus{outline:none}
 }
 @media print{.tl-card,.skill-group,.career-edu{box-shadow:none;border:1px solid #bccdc6}
   .career-personal{background:#fff;border:1px solid #bccdc6}}
+.award-list{margin-top:0}
+.award-list b{font-weight:800}
+
+/* ===== スマホ最適化（経歴ページ追加後の点検 390px / 360px） =====
+   実測で問題なし: 横はみ出しゼロ、タップ領域44px以上、文字12px以上、
+   ナビ6項目は各58〜63px幅で窮屈でない、現在地見出しは初見範囲内、
+   年表の期間・会社名は1行、役職の折り返しも自然。
+   直したのは、狭い幅で本文の行が短く縦に伸びていた箇所:
+   - 相談ライン: 左の動詞列104px→88pxに詰め、右の文を広げる
+   - Birdmanについて: あおまる60px→48pxで本文幅を確保
+   - 経歴・紹介の本文: 文節折り返し(auto-phrase)を切り、行を埋める
+     （360pxで経歴リード202px→173px、年表の説明も短縮）
+   - ツール行: 説明文を題名の下・全幅に回し、行を埋める
+   - 連絡先/問い合わせ: 画像を小さくし「Birdman Studio」を1行に
+   - 短いゲームのサムネイル: 上端(タイトル部)でなく画面中央を見せる */
+.short-game img{object-position:center}
+@media(max-width:640px){
+  .consult-line{grid-template-columns:88px minmax(0,1fr);gap:10px}
+  .consult-line .verb{font-size:28px}
+  .birdman-about{gap:10px}
+  .birdman-about-mascot{width:48px}
+  .birdman-about p,.career-role,.career-lead,.tl-title,.tl-desc,
+  .career-personal p,.award-list li{word-break:normal}
+  .tool-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:start;column-gap:10px;row-gap:2px}
+  .tool-row-main{display:contents}
+  .tool-row-title{grid-column:1;grid-row:1}
+  .tool-row .status{grid-column:2;grid-row:1;margin-top:3px}
+  .tool-row::after{grid-column:3;grid-row:1;margin-top:2px}
+  .tool-row-desc{grid-column:1/-1;grid-row:2}
+  .closing-id{gap:10px}
+  .closing-id>img:first-child{width:64px}
+  .closing-id img.foot-mascot{width:44px}
+  .about-name{font-size:18px;white-space:nowrap}
+  .about-name .sub{font-size:13px;white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -1219,7 +1256,7 @@ h2[tabindex="-1"]:focus{outline:none}
       <div class="career-head">
         <p class="career-role">Birdman Studio｜プロジェクトマネージャー／ゲームデザイナー（ディレクター・プロデューサー）</p>
         <h2 tabindex="-1">経歴</h2>
-        <p class="career-lead">2013年からゲーム開発で企画・制作進行・マーケティングを担当してきました。現在はプロジェクトマネージャーとして、AI業務改善や新サービスの立ち上げ支援に関わっています。個人ではBirdman Studioとして、ゲームやツールを公開・運用しています。</p>
+        <p class="career-lead">2013年からゲーム開発に携わり、企画・制作進行・マーケティングを担当してきました。職務経歴と、相談できる領域をまとめています。</p>
       </div>
 
       <div class="career-sec">
@@ -1229,7 +1266,7 @@ h2[tabindex="-1"]:focus{outline:none}
             <div class="tl-card">
               <p class="tl-period">2026年4月〜現在</p>
               <p class="tl-company">プロジェクトマネージャー</p>
-              <p class="tl-desc">AI業務改善・新サービス立ち上げ支援。企画から現場で使える状態まで、止まっているところを進める役割を担っています。</p>
+              <p class="tl-desc">プロジェクトマネージャーとして、AI業務改善と新サービスの立ち上げ支援を担当。企画から現場で使える状態まで、止まっているところを進める役割です。</p>
             </div>
           </li>
           <li>
@@ -1237,7 +1274,7 @@ h2[tabindex="-1"]:focus{outline:none}
               <p class="tl-period">2017年9月〜2026年3月 <span class="dur">（8年7ヶ月）</span></p>
               <p class="tl-company">株式会社でらゲー</p>
               <p class="tl-title">ディレクター／ゲームデザイナー／マーケティングプロデューサー</p>
-              <p class="tl-desc">ゲームの企画・制作進行から、公開後のプロモーションまでを一貫して担当しました。</p>
+              <p class="tl-desc">ディレクター／ゲームデザイナーとして企画と制作進行を、マーケティングプロデューサーとして公開・プロモーションを担当。作るところから届けるところまで一貫して関わりました。</p>
             </div>
           </li>
           <li>
@@ -1245,7 +1282,7 @@ h2[tabindex="-1"]:focus{outline:none}
               <p class="tl-period">2016年1月〜2017年9月 <span class="dur">（1年9ヶ月）</span></p>
               <p class="tl-company">株式会社ドリームゲート</p>
               <p class="tl-title">ゲームデザイナー</p>
-              <p class="tl-desc">ゲームデザインを担当しました。</p>
+              <p class="tl-desc">ゲームデザイナーとして、ゲームの企画・設計を担当しました。</p>
             </div>
           </li>
           <li>
@@ -1253,7 +1290,7 @@ h2[tabindex="-1"]:focus{outline:none}
               <p class="tl-period">2014年3月〜2015年6月 <span class="dur">（1年4ヶ月）</span></p>
               <p class="tl-company">WHRP.inc</p>
               <p class="tl-title">ディレクター／ゲームプランナー</p>
-              <p class="tl-desc">ディレクションとゲームプランニングを担当しました。</p>
+              <p class="tl-desc">ディレクター／ゲームプランナーとして、企画・仕様づくりと制作進行を担当しました。</p>
             </div>
           </li>
           <li>
@@ -1261,7 +1298,7 @@ h2[tabindex="-1"]:focus{outline:none}
               <p class="tl-period">2013年1月〜2014年3月 <span class="dur">（1年3ヶ月）</span></p>
               <p class="tl-company">KLab Inc.</p>
               <p class="tl-title">ゲームプランナー</p>
-              <p class="tl-desc">ゲームプランナーとして、ゲーム開発のキャリアをスタートしました。</p>
+              <p class="tl-desc">ゲームプランナーとして、企画・仕様づくりを担当。ゲーム開発のキャリアをここからスタートしました。</p>
             </div>
           </li>
         </ol>
@@ -1274,36 +1311,33 @@ h2[tabindex="-1"]:focus{outline:none}
           <div class="skill-group">
             <h4>作る</h4>
             <ul>
-              <li><a href="#contact/game">ゲーム企画・開発</a></li>
-              <li><a href="#contact/ai">AI推進・コンサルティング</a></li>
+              <li><a href="#contact/game"><span class="skill-name">ゲーム企画・開発</span><span class="skill-ex">「企画はあるが、触れる形になっていない」</span></a></li>
+              <li><a href="#contact/ai"><span class="skill-name">AI推進・コンサルティング</span><span class="skill-ex">「AIを入れたいが、現場で止まっている」</span></a></li>
             </ul>
           </div>
           <div class="skill-group">
             <h4>進める</h4>
             <ul>
-              <li><a href="#contact/pm">プロジェクトマネジメント</a></li>
-              <li><a href="#contact/solution">ソリューション・デリバリー</a></li>
+              <li><a href="#contact/pm"><span class="skill-name">プロジェクトマネジメント</span><span class="skill-ex">「止まった案件を立て直したい」</span></a></li>
+              <li><a href="#contact/solution"><span class="skill-name">ソリューション・デリバリー</span><span class="skill-ex">「作った仕組みが、現場で使われていない」</span></a></li>
             </ul>
           </div>
           <div class="skill-group">
             <h4>届ける</h4>
             <ul>
-              <li><a href="#contact/promotion">プロモーション</a></li>
-              <li><a href="#contact/marketing">マーケティング</a></li>
+              <li><a href="#contact/promotion"><span class="skill-name">プロモーション</span><span class="skill-ex">「公開したのに、反応が薄い」</span></a></li>
+              <li><a href="#contact/marketing"><span class="skill-name">マーケティング</span><span class="skill-ex">「誰にどう届けるか、決まっていない」</span></a></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="career-sec">
-        <h3>学歴・受賞</h3>
+        <h3>受賞</h3>
         <div class="career-edu">
-          <p class="tl-period">2008年〜2012年</p>
-          <p class="tl-company">Tokyo University of Technology（東京工科大学）</p>
-          <p class="tl-title">学士・メディア学</p>
           <ul class="award-list">
-            <li>重複障害児童向けeラーニングコンテンツの開発と実地検証で、第74回情報処理学会全国大会 学生奨励賞 <span class="when">（2012年2月）</span></li>
-            <li>成績優秀者表彰 <span class="when">（2011年3月）</span></li>
+            <li><b>情報処理学会 学生奨励賞</b> <span class="when">（2012年）</span><br />重複障害児童向けeラーニングコンテンツの開発と実地検証で受賞しました。</li>
+            <li><b>成績優秀者表彰</b> <span class="when">（2011年）</span></li>
           </ul>
         </div>
       </div>
@@ -1311,7 +1345,7 @@ h2[tabindex="-1"]:focus{outline:none}
       <div class="career-sec">
         <h3>個人活動</h3>
         <div class="career-personal">
-          <p>Birdman Studioとして、散歩ゲームや仕事・暮らしのツール、記事・ガイドを公開・運用しています。短いゲームの試作も続けています。</p>
+          <p>個人ではBirdman Studioとして、ゲーム・ツール・記事を公開・運用しています。</p>
           <div class="career-links">
             <a href="#games">ゲームを見る</a>
             <a href="#tools">ツールを見る</a>
@@ -1321,10 +1355,9 @@ h2[tabindex="-1"]:focus{outline:none}
       </div>
 
       <div class="consult-closing career-closing">
-        <p><b>作って、進めて、届けるまで。</b>どこで止まっているかだけでも相談できます。</p>
+        <p><b>気になる領域があれば、相談してください。</b></p>
         <a href="#contact">問い合わせへ</a>
       </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#consult">相談メニューを見る</a><a href="#games">ゲームを見る</a><a href="#tools">ツールを見る</a></nav>
     </article>
   </div>
 </div>
@@ -1421,14 +1454,14 @@ h2[tabindex="-1"]:focus{outline:none}
         <p class="verb"><span class="marker">作る</span></p>
         <div>
           <p class="consult-line-text">ゲームやツールの企画から、実際に触れる形まで作ります。</p>
-          <p class="consult-voice">「企画はあるけど、形になっていない」</p>
+          <p class="consult-voice">「試作までは作ったが、公開できる形にしたい」</p>
         </div>
       </li>
       <li class="consult-line reveal" id="consult-move" tabindex="-1">
         <p class="verb"><span class="marker">進める</span></p>
         <div>
           <p class="consult-line-text">止まった案件の立て直しから、現場で使える状態まで進めます。</p>
-          <p class="consult-voice">「AIを入れたいけど、現場で止まっている」</p>
+          <p class="consult-voice">「案件が止まって、誰が進めるか決まっていない」</p>
         </div>
       </li>
       <li class="consult-line reveal" id="consult-deliver" tabindex="-1">
