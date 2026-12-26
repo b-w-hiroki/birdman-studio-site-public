@@ -1276,6 +1276,31 @@ h2[tabindex="-1"]:focus{outline:none}
   .consult-line{padding:14px 2px}
   .consult-line .verb{padding-top:0}
 }
+
+/* ===== 相談メニューの改良 =====
+   作る/進める/届けるの各行に、経歴ページの相談例6件とは別の
+   困りごとの言葉を1つだけ添える。流れの3番目は、見積もりを
+   見てから決められることを明記して、送る前の身構えを減らす。 */
+.consult-line{align-items:start}
+@media(max-width:640px){.consult-line .verb{padding-top:2px}}
+
+/* ===== 全体見直しの小さな改善 =====
+   - ヒーロー（PC）: ゲームを見る主ボタンの隣に相談への副ボタンを置く
+   - 現在地: 下線は記事名だけにし、ラベルとの二重下線をやめる
+   - 記事・ガイド行: 見出しが「公開記事」なので状態ピルは重複として外す
+   - ゲーム詳細: 相談リンクを説明欄へ移して副ボタンにし、画面画像の追従を外して
+     前後リンクとの重なりも解消（説明が短く、追従の意味がない） */
+.moves a.moves-link{text-decoration:none}
+.moves-t{text-decoration:underline;text-underline-offset:3px}
+.related-nav a{min-height:48px;padding:6px 20px;border:2px solid var(--accent-ink);
+  border-radius:999px;text-decoration:none;
+  transition:background .15s ease,color .15s ease,transform .15s ease}
+.related-nav a:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.related-nav a:active{transform:scale(.97)}
+@media(hover:none){.related-nav a:hover{background:transparent;color:var(--accent-ink)}}
+@media(max-width:899px){#game-detail .related-nav{order:8}}
+@media(min-width:900px){.detail-media{position:relative;top:auto}}
+@media print{.consult-voice{background:#fff;border:1px solid #bccdc6}.related-nav a{border-color:#16283d;color:#16283d}}
 </style>
 </head>
 <body>
@@ -1294,7 +1319,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <div class="hero-copy">
       <h1><span class="nb">作って、進めて、</span><br /><span class="nb"><span class="marker">届ける</span>まで。</span></h1>
       <p class="role-title"><span class="seg">プロジェクトマネージャー／</span><span class="seg">ゲームデザイナー（ディレクター・プロデューサー）</span></p>
-      <ul class="role-map" aria-label="作る・進める・届ける と肩書きの対応">
+      <ul class="role-map" aria-label="相談メニューへの入口">
         <li><a href="#consult-make" aria-label="相談メニューの「作る」へ"><b>作る</b></a></li>
         <li><a href="#consult-move" aria-label="相談メニューの「進める」へ"><b>進める</b></a></li>
         <li><a href="#consult-deliver" aria-label="相談メニューの「届ける」へ"><b><span class="marker">届ける</span></b></a></li>
@@ -1302,6 +1327,7 @@ h2[tabindex="-1"]:focus{outline:none}
       <p class="lead">ゲームや、仕事・暮らしの「うっかり」を減らすツールを作る<b class="seg">一人スタジオ</b>です。</p>
       <div class="hero-cta">
         <a class="cta primary" href="#games">ゲームを見る</a>
+        <a class="cta ghost" href="#consult">相談メニュー</a>
       </div>
     </div>
     <div class="hero-cast" aria-label="作る人Birdmanと相棒あおまる">
@@ -1328,9 +1354,9 @@ h2[tabindex="-1"]:focus{outline:none}
           <h2 tabindex="-1">色当てイルミネーション</h2>
           <p class="detail-hook">光った順番を覚えて、同じ順にタップする。</p>
           <p class="release-note">まだ公開していません。公開したら、ここにリンクを置きます。</p>
+          <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
         </div>
       </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
       <nav class="detail-nav" aria-label="ほかのゲーム">
         <a href="#game/tsumiage"><span class="dn-k">← 前のゲーム</span><span class="dn-t">つみあげタワー</span></a>
         <a class="dn-next" href="#game/colormatch"><span class="dn-k">次のゲーム →</span><span class="dn-t">Color Match</span></a>
@@ -1345,9 +1371,9 @@ h2[tabindex="-1"]:focus{outline:none}
           <h2 tabindex="-1">つみあげタワー</h2>
           <p class="detail-hook">崩れそうな荷物を、60秒積み続ける。</p>
           <p class="release-note">まだ公開していません。公開したら、ここにリンクを置きます。</p>
+          <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
         </div>
       </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
       <nav class="detail-nav" aria-label="ほかのゲーム">
         <a href="#game/judge"><span class="dn-k">← 前のゲーム</span><span class="dn-t">ルールが変わる3秒ジャッジ</span></a>
         <a class="dn-next" href="#game/iroate"><span class="dn-k">次のゲーム →</span><span class="dn-t">色当てイルミネーション</span></a>
@@ -1362,9 +1388,9 @@ h2[tabindex="-1"]:focus{outline:none}
           <h2 tabindex="-1">Color Match</h2>
           <p class="detail-hook">「だいだい」と書いてあるのに、色は青。</p>
           <p class="release-note">まだ公開していません。公開したら、ここにリンクを置きます。</p>
+          <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
         </div>
       </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
       <nav class="detail-nav" aria-label="ほかのゲーム">
         <a href="#game/iroate"><span class="dn-k">← 前のゲーム</span><span class="dn-t">色当てイルミネーション</span></a>
         <a class="dn-next" href="#game/judge"><span class="dn-k">次のゲーム →</span><span class="dn-t">ルールが変わる3秒ジャッジ</span></a>
@@ -1379,9 +1405,9 @@ h2[tabindex="-1"]:focus{outline:none}
           <h2 tabindex="-1"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></h2>
           <p class="detail-hook">文字の意味か、文字の色か。ルールは毎回変わる。</p>
           <p class="release-note">まだ公開していません。公開したら、ここにリンクを置きます。</p>
+          <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
         </div>
       </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
       <nav class="detail-nav" aria-label="ほかのゲーム">
         <a href="#game/colormatch"><span class="dn-k">← 前のゲーム</span><span class="dn-t">Color Match</span></a>
         <a class="dn-next" href="#game/tsumiage"><span class="dn-k">次のゲーム →</span><span class="dn-t">つみあげタワー</span></a>
@@ -1637,8 +1663,8 @@ h2[tabindex="-1"]:focus{outline:none}
         <p>タップで公開先が開きます。</p>
       </div>
       <ul class="tool-rows tool-open-grid">
-        <li><a class="tool-row" id="item-article-qiita-41" href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">AIに<span class="nb">60秒</span>ゲームを<span class="nb">41作</span>つくらせたら、点検した<span class="nb">38作</span>全部に操作の穴があった ↗</span><span class="tool-row-desc">Qiita｜2026.12.25公開</span></span><span class="status ready">公開中</span></a></li>
-        <li><a class="tool-row" id="item-system-7" href="https://b-w-hiroki.github.io/scrum-guide/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">スクラム開発 完全ガイド ↗</span><span class="tool-row-desc">スクラムの用語・役割・進め方のガイド</span></span><span class="status ready">公開中</span></a></li>
+        <li><a class="tool-row" id="item-article-qiita-41" href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">AIに<span class="nb">60秒</span>ゲームを<span class="nb">41作</span>つくらせたら、点検した<span class="nb">38作</span>全部に操作の穴があった ↗</span><span class="tool-row-desc">Qiita｜2026.12.25公開</span></span></a></li>
+        <li><a class="tool-row" id="item-system-7" href="https://b-w-hiroki.github.io/scrum-guide/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">スクラム開発 完全ガイド ↗</span><span class="tool-row-desc">スクラムの用語・役割・進め方のガイド</span></span></a></li>
       </ul>
     </div>
   </section>
@@ -1654,18 +1680,21 @@ h2[tabindex="-1"]:focus{outline:none}
         <p class="verb"><span class="marker">作る</span></p>
         <div>
           <p class="consult-line-text">ゲームやツールの企画から、実際に触れる形まで作ります。</p>
+          <p class="consult-voice">「作りたいのに、仕様が決まらない」</p>
         </div>
       </li>
       <li class="consult-line reveal" id="consult-move" tabindex="-1">
         <p class="verb"><span class="marker">進める</span></p>
         <div>
           <p class="consult-line-text">止まった案件の立て直しから、現場で使える状態まで進めます。</p>
+          <p class="consult-voice">「予定がずれて、手の付け方が分からない」</p>
         </div>
       </li>
       <li class="consult-line reveal" id="consult-deliver" tabindex="-1">
         <p class="verb"><span class="marker">届ける</span></p>
         <div>
           <p class="consult-line-text">公開前の見せ方から、反応を次に活かすところまで届けます。</p>
+          <p class="consult-voice">「公開前の見せ方に迷っている」</p>
         </div>
       </li>
     </ul>
@@ -1683,7 +1712,7 @@ h2[tabindex="-1"]:focus{outline:none}
       <ol class="consult-steps">
         <li class="consult-step"><span class="no" aria-hidden="true">1</span><b>相談を送る</b><span>フォームかメールで送ってください。</span></li>
         <li class="consult-step"><span class="no" aria-hidden="true">2</span><b>内容を確認して返信する</b><span>分からない点があれば、こちらから聞きます。</span></li>
-        <li class="consult-step"><span class="no" aria-hidden="true">3</span><b>進め方と見積もりを出す</b><span>料金は内容に応じて見積もりします。</span></li>
+        <li class="consult-step"><span class="no" aria-hidden="true">3</span><b>進め方と見積もりを出す</b><span>料金は内容に応じて見積もりします。決めるのは、その後で大丈夫です。</span></li>
       </ol>
     </div>
     <div class="consult-closing reveal">
