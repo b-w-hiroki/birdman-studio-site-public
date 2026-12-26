@@ -1218,6 +1218,64 @@ h2[tabindex="-1"]:focus{outline:none}
   .copy-btn{border-color:#16283d;color:#16283d}
   .status.prep{background:#fff;color:#0b5c9e}
 }
+
+/* ===== 密度を下げる対策3点 =====
+   1. 現在地: 件数の内訳セルをやめ、「公開中6件・公開準備中5件」の1行と
+      最近の動き2件だけの細い帯にする。ヒーローの次に代表作がすぐ来る
+   2. ゲーム: 代表作2作はそのまま、短い4作はサムネイルなしの1行リストに
+      （題名・一言・ジャンルと時間は残し、紹介ページへのリンクも維持。
+      「公開準備中」は見出しにあるので行ごとのピルは付けない）
+   3. 相談: 悩みの声と作る/進める/届けるの3行だけにし、相談例は
+      経歴ページの「できること」だけに置く（経歴への導線は維持） */
+#main>#now{padding-top:28px;padding-bottom:36px}
+.now-band{padding:16px 20px 8px;box-shadow:6px 6px 0 var(--accent-soft)}
+.now-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;
+  margin:4px 0 8px;font-size:17px;font-weight:700;line-height:1.6}
+.now-line b{color:var(--accent-ink)}
+.now-line .nb{font-size:26px;font-weight:800;line-height:1.3}
+.now-line .now-sep{color:var(--muted)}
+.moves{border-top:1px solid var(--line)}
+.moves li{min-height:48px;padding-top:8px;padding-bottom:8px}
+/* 文中リンク用の負マージンがブロックリンクに残ると360pxで1pxはみ出す */
+.moves a.moves-link{margin:0;padding:2px 0}
+@media(max-width:640px){
+  #main>#now{padding-top:20px;padding-bottom:28px}
+  .now-band{padding:14px 16px 6px}
+  .now-line{font-size:16px;margin-bottom:6px}
+  .now-line .nb{font-size:23px}
+}
+
+.short-games-block{margin-top:28px}
+#games .sub-head{margin-bottom:8px}
+.short-games{display:block;border-top:1px solid var(--card-dark-line)}
+.short-game{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) auto 20px;
+  align-items:center;gap:4px 16px;min-height:56px;padding:10px 8px;
+  background:transparent;border:0;border-bottom:1px solid var(--card-dark-line);
+  border-radius:0;box-shadow:none;transition:background .15s ease}
+.short-game:hover{transform:none;background:rgba(255,255,255,.06);border-bottom-color:var(--card-dark-line)}
+.short-game:active{transform:none}
+.short-game-title{font-size:17px}
+.short-game-desc{font-size:14px}
+.short-game-spec{font-size:13px}
+@media(max-width:640px){
+  .short-games-block{margin-top:24px}
+  .short-game{grid-template-columns:minmax(0,1fr) auto 16px;gap:2px 10px;
+    min-height:54px;padding:10px 4px}
+  .short-game-title{grid-column:1;grid-row:1;font-size:16px}
+  .short-game-spec{grid-column:2;grid-row:1;font-size:12px}
+  .short-game::after{grid-column:3;grid-row:1}
+  .short-game-desc{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:380px){.short-game-title{font-size:15px}}
+@media print{.short-game{border-bottom:1px solid #bccdc6}}
+
+.consult-lines{margin-bottom:28px}
+.consult-line{align-items:center;padding:18px 4px}
+@media(max-width:640px){
+  .consult-lines{margin-bottom:22px}
+  .consult-line{padding:14px 2px}
+  .consult-line .verb{padding-top:0}
+}
 </style>
 </head>
 <body>
@@ -1515,14 +1573,10 @@ h2[tabindex="-1"]:focus{outline:none}
         <h2>現在地</h2>
         <span class="now-date">2026年12月時点</span>
       </div>
-      <ul class="now-summary">
-        <li><div class="now-cell"><span class="k">制作物ぜんぶ</span><span class="v"><span class="nb">12件</span></span></div></li>
-        <li><div class="now-cell"><span class="k">公開中</span><span class="v"><span class="nb">6件</span></span></div></li>
-        <li><div class="now-cell"><span class="k">公開準備中</span><span class="v"><span class="nb">5件</span></span></div></li>
-        <li><div class="now-cell"><span class="k">運用中</span><span class="v"><span class="nb">1件</span></span></div></li>
-      </ul>
+      <p class="now-line"><span><b>公開中</b> <span class="nb">6件</span></span><span class="now-sep" aria-hidden="true">・</span><span><b>公開準備中</b> <span class="nb">5件</span></span></p>
       <ul class="moves" aria-label="最近の動き">
         <li><a class="moves-link" href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener"><span class="moves-k">Qiita記事を公開 ↗</span><span class="moves-t">「AIに60秒ゲームを41作つくらせたら、点検した38作全部に操作の穴があった」</span></a></li>
+        <li><a class="moves-link" href="#career"><span class="moves-k">経歴ページを追加</span><span class="moves-t">職務経歴と相談できる領域をまとめました</span></a></li>
       </ul>
     </div>
   </section>
@@ -1557,10 +1611,10 @@ h2[tabindex="-1"]:focus{outline:none}
         <p>タップで紹介ページが開きます。</p>
       </div>
       <div class="short-games">
-        <a class="short-game" id="item-game-judge" href="#game/judge"><img src="assets/asset-013.png" width="800" height="450" loading="lazy" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></span><span class="short-game-desc">文字の色か意味かを、タップで答える</span><span class="short-game-meta"><span class="status prep">公開準備中</span><span class="short-game-spec">判断｜1問3秒</span></span></span></a>
-        <a class="short-game" id="item-game-tsumiage" href="#game/tsumiage"><img src="assets/asset-009.png" width="780" height="1688" loading="lazy" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">つみあげタワー</span><span class="short-game-desc">揺れる荷物を落として積む</span><span class="short-game-meta"><span class="status prep">公開準備中</span><span class="short-game-spec">積み上げ｜60秒</span></span></span></a>
-        <a class="short-game" id="item-game-iroate" href="#game/iroate"><img src="assets/asset-007.png" width="800" height="1067" loading="lazy" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">色当てイルミネーション</span><span class="short-game-desc">光った順番を覚えて、同じ順にタップする</span><span class="short-game-meta"><span class="status prep">公開準備中</span><span class="short-game-spec">記憶｜60秒</span></span></span></a>
-        <a class="short-game" id="item-game-colormatch" href="#game/colormatch"><img src="assets/asset-011.png" width="800" height="1067" loading="lazy" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">Color Match</span><span class="short-game-desc">文字の意味と色の食い違いに答える</span><span class="short-game-meta"><span class="status prep">公開準備中</span><span class="short-game-spec">判断｜60秒</span></span></span></a>
+        <a class="short-game" id="item-game-judge" href="#game/judge"><span class="short-game-title"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></span><span class="short-game-desc">文字の色か意味かを、タップで答える</span><span class="short-game-spec">判断｜1問3秒</span></a>
+        <a class="short-game" id="item-game-tsumiage" href="#game/tsumiage"><span class="short-game-title">つみあげタワー</span><span class="short-game-desc">揺れる荷物を落として積む</span><span class="short-game-spec">積み上げ｜60秒</span></a>
+        <a class="short-game" id="item-game-iroate" href="#game/iroate"><span class="short-game-title">色当てイルミネーション</span><span class="short-game-desc">光った順番を覚えて、同じ順にタップする</span><span class="short-game-spec">記憶｜60秒</span></a>
+        <a class="short-game" id="item-game-colormatch" href="#game/colormatch"><span class="short-game-title">Color Match</span><span class="short-game-desc">文字の意味と色の食い違いに答える</span><span class="short-game-spec">判断｜60秒</span></a>
       </div>
     </div>
   </section>
@@ -1600,21 +1654,18 @@ h2[tabindex="-1"]:focus{outline:none}
         <p class="verb"><span class="marker">作る</span></p>
         <div>
           <p class="consult-line-text">ゲームやツールの企画から、実際に触れる形まで作ります。</p>
-          <p class="consult-voice">「試作までは作ったが、公開できる形にしたい」</p>
         </div>
       </li>
       <li class="consult-line reveal" id="consult-move" tabindex="-1">
         <p class="verb"><span class="marker">進める</span></p>
         <div>
           <p class="consult-line-text">止まった案件の立て直しから、現場で使える状態まで進めます。</p>
-          <p class="consult-voice">「案件が止まって、誰が進めるか決まっていない」</p>
         </div>
       </li>
       <li class="consult-line reveal" id="consult-deliver" tabindex="-1">
         <p class="verb"><span class="marker">届ける</span></p>
         <div>
           <p class="consult-line-text">公開前の見せ方から、反応を次に活かすところまで届けます。</p>
-          <p class="consult-voice">「作ったけど、見せ方が分からない」</p>
         </div>
       </li>
     </ul>
@@ -2032,7 +2083,7 @@ h2[tabindex="-1"]:focus{outline:none}
     m.addEventListener("animationend",function(){m.classList.remove("hop-once");});
   });
   /* 現在地の数字: 見えたときに数え上げる */
-  var nums=document.querySelectorAll(".now-summary .v .nb");
+  var nums=document.querySelectorAll(".now-line .nb");
   if(reduced||!("IntersectionObserver" in window)||!nums.length)return;
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
