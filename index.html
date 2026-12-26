@@ -30,7 +30,7 @@
    暗地の青文字は明青。あおまる/Birdmanは焼き込み二重縁で地から分離。
    構成: トップは俯瞰、詳細は大きく。ヒーロー(肩書き+作る/進める/届ける対応)
    →現在地(細い帯)→ゲーム代表作2作→ツール(実画面1件中サイズ+行リスト)
-   →相談(作る/進める/届けるの3行+Birdmanについて)→制作物一覧→連絡先。詳細は #game/<id> 等の専用ページ。
+   →相談(作る/進める/届けるの3行+Birdmanについて)→連絡先。短いゲームはゲーム欄、記事・ガイドはツール欄に統合。詳細は #game/<id> 等の専用ページ。
    ページ内試遊は置かない。 */
 :root{
   --paper:#f4f6f5; --panel:#ffffff; --ink:#16283d; --muted:#3d545f;
@@ -163,8 +163,7 @@ h2{font-size:28px;line-height:1.35;margin:2px 0 4px;font-weight:800}
 .now-summary li{border-bottom:1px solid var(--line)}
 .now-summary li:nth-child(odd){border-right:1px solid var(--line)}
 @media(min-width:900px){.now-summary li{border-right:1px solid var(--line)}.now-summary li:last-child{border-right:0}}
-.now-summary a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:6px 10px;text-decoration:none}
-.now-summary a:hover{background:var(--accent-soft)}
+.now-summary .now-cell{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:6px 10px;text-decoration:none}
 .now-summary .k{font-size:13px;font-weight:800;color:var(--accent-ink);line-height:1.5}
 .now-summary .v{font-size:16px;letter-spacing:-.02em;font-weight:800;line-height:1.45}
 .moves{margin:0;padding:4px 0 0;list-style:none}
@@ -172,12 +171,10 @@ h2{font-size:28px;line-height:1.35;margin:2px 0 4px;font-weight:800}
 .moves li+li{border-top:1px solid var(--line)}
 .moves .when{margin-left:auto;flex:none;font-size:13px;color:var(--muted);white-space:nowrap}
 
-/* games: トップは代表作2作。公開準備中の短いゲームは専用ページを一覧から開く */
+/* games: トップは代表作2作、その下に公開準備中の短いゲーム4作を小さく置く */
 [hidden]{display:none!important}
 .genre{font-size:13px;font-weight:800;color:var(--accent-ink)}
 .hook{font-weight:700;margin:0}
-.games-note{margin:16px 0 0;font-size:15px;color:var(--muted)}
-.games-note a{color:var(--accent-ink);font-weight:800;text-underline-offset:3px;display:inline-block;padding:12px 2px;margin:-12px -2px}
 @media(min-width:1024px){.game-body h3{font-size:16px}}
 .game-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);
   border-radius:12px;overflow:hidden;text-decoration:none;scroll-margin-top:64px;
@@ -269,8 +266,6 @@ h2{font-size:28px;line-height:1.35;margin:2px 0 4px;font-weight:800}
 .detail-nav .dn-next{text-align:right;align-items:flex-end}
 .dn-k{font-size:13px;font-weight:800;color:var(--accent-ink)}
 .dn-t{font-weight:800;line-height:1.5}
-.cat-item .t a{color:var(--accent-ink);text-decoration:none;display:inline-block;padding:13px 4px;margin:-13px -4px}
-.cat-item .t a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* tools detail: 実画面が主役、無いものは図解と明記 */
 .tool-visual{margin:0;position:relative}
@@ -354,27 +349,6 @@ h2{font-size:28px;line-height:1.35;margin:2px 0 4px;font-weight:800}
 .sec-head p b{color:var(--ink)}
 
 /* catalog */
-.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.filter-btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:700;white-space:nowrap;transition:background .15s ease,color .15s ease}
-.filter-btn[aria-pressed="true"]{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
-.filter-status{font-size:14px;color:var(--muted);margin:0 0 8px}
-.filter-status:empty{display:none}
-details.cat{border-top:1.5px solid var(--ink)}
-details.cat:last-of-type{border-bottom:1.5px solid var(--ink)}
-details.cat summary{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;cursor:pointer;padding:16px 36px 16px 4px;font-size:20px;font-weight:800;list-style:none;min-height:44px}
-details.cat summary::-webkit-details-marker{display:none}
-details.cat summary .cnt{font-size:14px;color:var(--accent-ink);white-space:nowrap}
-details.cat summary .chev{position:absolute;right:8px;top:50%;translate:0 -50%;color:var(--muted);transition:transform .2s ease}
-details.cat[open] summary .chev{transform:rotate(180deg)}
-.cat-note{font-size:14px;color:var(--muted);margin:0 0 8px}
-.catalog{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px;padding-bottom:20px}
-@media(min-width:720px){.catalog{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cat-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:8px 4px;border-bottom:1px solid var(--line)}
-.cat-item .t{grid-column:1;font-weight:800;line-height:1.5}
-.cat-item .op{grid-column:1;font-size:14px;color:var(--muted);line-height:1.6}
-.cat-item .st{grid-column:2;grid-row:1/span 2;align-self:center;justify-self:end;font-size:13px;font-weight:800;line-height:1.5;color:var(--muted);white-space:nowrap}
-.cat-item .st.ready{color:var(--accent-ink)}
 .cat[hidden]{display:none}
 
 /* closing / contact */
@@ -427,7 +401,7 @@ details.cat[open] summary .chev{transform:rotate(180deg)}
 .contact-card{align-items:start;margin-top:8px}
 .contact-card :focus-visible{outline-color:var(--accent-on-dark)}
 
-@media print{header nav,.hero-cta,.filter-bar,.aomaru-badge .bubble,.skip-link{display:none}
+@media print{header nav,.hero-cta,.aomaru-badge .bubble,.skip-link{display:none}
   header,.hero,.closing-card,.consult-closing,footer{background:#fff!important;color:#16283d!important}
   .hero .role-title,.closing-copy p,.consult-closing p,.consult-closing p b,footer p,.support-box .note{color:#16283d!important}
   .role-map li{background:#fff;border:1px solid #bccdc6}.role-map li>span{color:#3d545f}
@@ -455,41 +429,34 @@ header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--st
 @media(min-width:641px){.role-map a>span{font-size:13px}}
 .role-map li{padding:0}.role-map a{padding:7px 8px 8px;border-radius:0 0 12px 12px}
 .role-map a:hover{background:rgba(255,255,255,.14)}
-.now-summary a{position:relative}
+.now-summary .now-cell{position:relative}
 .now-summary li.now-split{display:grid;grid-template-columns:1fr 1fr;padding:0}
 .now-summary li.now-split a+a{border-left:1px solid var(--line)}
 .moves a{color:var(--accent-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding:0 2px;margin:-8px -2px}
 .moves .when a{color:var(--muted)}
-.games-note a{text-decoration:underline}
-.cat-item .t a{text-decoration:underline;text-underline-offset:3px}
-.cat-item{scroll-margin-top:120px;border-radius:12px}
 .game-card,.tool-feature,.tool-row,.consult-card{scroll-margin-top:64px}
-@media(min-width:900px){.game-card,.tool-feature,.tool-row,.consult-card{scroll-margin-top:88px}.cat-item{scroll-margin-top:140px}}
+@media(min-width:900px){.game-card,.tool-feature,.tool-row,.consult-card{scroll-margin-top:88px}}
 .flash{outline:3px solid var(--pop);outline-offset:2px}
-.cat-item.flash{background:var(--accent-soft)}
 .detail-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-bottom:8px}
 .related-nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:24px}
 .related-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--accent-ink);
   text-decoration:underline;text-underline-offset:3px}
 .consult-card .proof a{color:var(--accent-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:11px 2px;margin:-11px -2px}
-.filter-groups{display:grid;gap:8px;margin-bottom:12px}
-.filter-groups .filter-bar{margin-bottom:0;align-items:center}
-.filter-label{font-size:14px;font-weight:800;color:var(--muted);min-width:76px}
 @media(hover:none){.role-map a:hover{background:transparent}}
 @media print{.related-nav{display:none}}
 
 /* ===== 豊かさの回復（整理後の見せ直し） =====
    平板だった原因への手当て:
    - 全セクションが同じ紙色・同じ見出し型で、塊の境界が罫だけだった
-     → 濃紺(ゲーム)/薄青(ツール)/白(相談)/灰緑(一覧)の色面で節を分ける
+     → 濃紺(ゲーム)/薄青(ツール)/白(相談)の色面で節を分ける
    - 現在地の数字がラベルと同じ大きさで、最初に目が行く場所がなかった
      → 制作物ぜんぶを濃紺セル＋大きな数字にし、他は一段落とす
    - 状態が小さな文字だけで手がかりが弱かった → 小さなピルに戻す
    - 相談の左列(動詞)の下が大きく空いていた → あおまるを置き、群ごとに色を変える
    - カードが薄い罫だけで並んでいた → 面の色・影・画像の大きさで強弱を付ける
    テキストとリンクは増やしていない。 */
-:root{--band-tools:#d9ecfa;--band-list:#e7efeb;--card-dark:#1a2f47;--card-dark-line:#2e4d6e;--shadow:0 10px 26px rgba(16,32,47,.16)}
-@media (prefers-color-scheme:dark){:root{--band-tools:#122630;--band-list:#151f25;--card-dark:#1c3049;--card-dark-line:#33526f;--shadow:0 10px 26px rgba(0,0,0,.45)}}
+:root{--band-tools:#d9ecfa;--card-dark:#1a2f47;--card-dark-line:#2e4d6e;--shadow:0 10px 26px rgba(16,32,47,.16)}
+@media (prefers-color-scheme:dark){:root{--band-tools:#122630;--card-dark:#1c3049;--card-dark-line:#33526f;--shadow:0 10px 26px rgba(0,0,0,.45)}}
 
 /* セクションを画面幅いっぱいの色面にする（本文幅は今まで通り） */
 #main{max-width:none;padding:0}
@@ -499,7 +466,6 @@ header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--st
   background-image:radial-gradient(circle,rgba(255,255,255,.06) 1.5px,transparent 1.6px);background-size:26px 26px}
 #tools{background:var(--band-tools);padding-top:52px}
 #consult{padding-top:56px}
-#list{background:var(--band-list);padding-top:52px}
 #about{padding-top:56px;padding-bottom:64px}
 #games :focus-visible{outline-color:var(--accent-on-dark)}
 
@@ -525,17 +491,15 @@ header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--st
 .sec-head p{font-size:16px}
 .sec-mascot{position:absolute;right:0;bottom:-4px;width:78px;height:auto}
 #games .sec-head p{color:var(--stage-muted)}
-#list .sec-head h2{font-size:28px}
-#list .sec-head h2::after{background:var(--accent)}
 @media(max-width:640px){.sec-head{padding-right:72px}.sec-head h2{font-size:30px}.sec-mascot{width:62px}}
 
 /* 状態ピル: 主張しすぎない小さな面で、手がかりを戻す */
-.status,.cat-item .st{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;
+.status{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;
   background:#dce9f2;color:#24455c;font-size:12px;font-weight:800;line-height:1.6;text-decoration:none}
-.status.ready,.cat-item .st.ready{background:var(--accent-deep);color:#fff}
-.status.coming,.cat-item .st.coming{background:var(--pop-soft);color:#8a3d05;box-shadow:inset 0 0 0 1.5px var(--pop);
+.status.ready{background:var(--accent-deep);color:#fff}
+.status.coming{background:var(--pop-soft);color:#8a3d05;box-shadow:inset 0 0 0 1.5px var(--pop);
   font-size:11px;letter-spacing:.08em;white-space:nowrap}
-@media (prefers-color-scheme:dark){.status,.cat-item .st{background:#24455c;color:#cfe6f7}.status.ready,.cat-item .st.ready{background:var(--accent-deep);color:#fff}}
+@media (prefers-color-scheme:dark){.status{background:#24455c;color:#cfe6f7}.status.ready{background:var(--accent-deep);color:#fff}}
 
 /* 現在地: 制作物ぜんぶを主役に、数字の大小で視線の入口を作る */
 .now-band{position:relative;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--accent-soft);padding:20px 20px 12px}
@@ -543,16 +507,15 @@ header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--st
 .now-head{border-bottom:0;padding-bottom:4px;padding-right:72px}
 .now-head h2{font-size:24px}
 .now-head h2::after{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--pop);margin-top:8px}
-.now-summary a{min-height:84px;padding:10px 14px;gap:2px}
+.now-summary .now-cell{min-height:84px;padding:10px 14px;gap:2px}
 .now-summary .k{font-size:13px}
 .now-summary .v{font-size:30px;line-height:1.25}
-.now-summary li:first-child a{background:var(--stage);color:var(--stage-ink);border-radius:12px;margin:6px 6px 6px 0}
+.now-summary li:first-child .now-cell{background:var(--stage);color:var(--stage-ink);border-radius:12px;margin:6px 6px 6px 0}
 .now-summary li:first-child .k{color:var(--accent-on-dark)}
 .now-summary li:first-child .v{font-size:40px;color:var(--pop-soft)}
-.now-summary li:first-child a:hover{background:var(--accent-deep)}
 .moves li{font-size:16px;padding-left:26px;position:relative}
 .moves li::before{content:"";position:absolute;left:10px;top:50%;translate:0 -50%;width:9px;height:9px;border-radius:50%;background:var(--pop)}
-@media(max-width:640px){.now-summary .v{font-size:24px}.now-summary li:first-child .v{font-size:32px}.now-summary a{min-height:76px;padding:8px 10px}.mascot-now{width:52px;top:-24px}}
+@media(max-width:640px){.now-summary .v{font-size:24px}.now-summary li:first-child .v{font-size:32px}.now-summary .now-cell{min-height:76px;padding:8px 10px}.mascot-now{width:52px;top:-24px}}
 
 /* ゲーム: 濃紺の面に実画面を大きく。公開準備中は橙の縁で分かる */
 .game-card{background:var(--card-dark);border:1px solid var(--card-dark-line);color:var(--stage-ink);
@@ -567,10 +530,6 @@ header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--st
 .game-body{gap:8px;padding:14px 14px 16px}
 .game-body h3{font-size:17px}
 .game-meta .genre{color:var(--stage-muted);font-size:13px}
-.games-note{color:var(--stage-muted);font-size:16px}
-.games-note a{color:var(--accent-on-dark)}
-#tools .games-note{color:var(--muted)}
-#tools .games-note a{color:var(--accent-ink)}
 
 /* ツール: 実画面を大きく、行リストは独立したカードに分けて塊を見せる */
 .tool-feature{border:0;box-shadow:var(--shadow)}
@@ -621,22 +580,6 @@ header nav a[aria-current="location"]{background:var(--stage-ink);color:var(--st
   .closing-mascot{width:60px}
 }
 
-/* 一覧: 絞り込みとカテゴリを面で分け、件数を橙のピルで拾えるように */
-.filter-groups{background:var(--panel);border-radius:12px;padding:16px;box-shadow:0 4px 14px rgba(16,32,47,.10);margin-bottom:16px}
-.filter-btn{border-width:1.5px;transition:background .15s ease,color .15s ease,transform .1s ease}
-.filter-btn:active{transform:scale(.96)}
-.filter-btn[aria-pressed="true"]{box-shadow:3px 3px 0 var(--pop)}
-details.cat{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
-details.cat:last-of-type{border-bottom:1px solid var(--line)}
-details.cat summary{padding:18px 60px 18px 20px}
-details.cat summary .cnt{background:var(--pop-soft);color:#8a3d05;border-radius:999px;padding:2px 12px;font-size:13px}
-details.cat summary .chev{right:14px;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);
-  display:grid;place-items:center;font-size:15px}
-.cat-note{padding:0 20px}
-.catalog{padding:0 20px 16px}
-.cat-item{padding:11px 6px;border-radius:12px}
-.cat-item:hover{background:var(--accent-soft)}
-@media(max-width:640px){.catalog{padding:0 14px 14px}details.cat summary{padding-left:16px}}
 
 /* 連絡先・詳細ページ・フッターの節目にもキャラクターを */
 .closing-card{background-image:radial-gradient(circle,rgba(255,255,255,.06) 1.5px,transparent 1.6px);background-size:26px 26px}
@@ -663,8 +606,7 @@ details.cat summary .chev{right:14px;width:34px;height:34px;border-radius:50%;ba
 /* ===== 整理と見せ方の磨き込み（新しい順・集約） =====
    - 肩書きはヒーローの1行に集約し、対応表は動詞リンクだけにした
    - バナーは景色側を見せ、Birdmanの二重登場を避ける
-   - あおまるは節目だけに絞り、見出し右は一覧への導線に使う
-   - 一覧は新しい順。日付は状態ピルの下に小さく添える */
+   - あおまるは節目だけに絞る */
 .hero-banner img{width:175%;max-width:none;object-position:0 30%}
 @media(min-width:900px){.hero-grid{padding-top:44px;padding-bottom:40px}.birdman-hero{width:330px}}
 @media(max-width:640px){.hero-banner{height:52px}}
@@ -676,16 +618,6 @@ details.cat summary .chev{right:14px;width:34px;height:34px;border-radius:50%;ba
 #consult,#about{padding-top:48px}
 #about{padding-bottom:56px}
 .sec-head{padding-right:0}
-#list .sec-head{padding-right:92px}
-@media(max-width:640px){#list .sec-head{padding-right:72px}}
-.sec-more{position:absolute;right:0;bottom:2px;display:inline-flex;align-items:center;min-height:44px;
-  font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.sec-more::after{content:"›";margin-left:4px;font-size:20px;line-height:1}
-#games .sec-more{color:var(--accent-on-dark)}
-#tools .sec-more{color:var(--accent-ink)}
-@media(max-width:640px){.sec-more{position:static;margin-top:2px}}
-.now-summary a::after{content:"›";position:absolute;right:10px;top:8px;font-size:18px;font-weight:800;line-height:1;color:var(--muted)}
-.now-summary li:first-child a::after{color:var(--accent-on-dark)}
 .game-img{height:232px}
 @media(min-width:720px){.game-img{height:300px}}
 @media(min-width:1024px){.game-img{height:272px}}
@@ -699,10 +631,6 @@ details.cat summary .chev{right:14px;width:34px;height:34px;border-radius:50%;ba
 .consult-card{padding:20px}
 #consult-deliver .voice{background:#e9eef3}
 @media (prefers-color-scheme:dark){#consult-deliver .voice{background:#22303c}}
-.cat-item .st-wrap{grid-column:2;grid-row:1/span 2;align-self:center;justify-self:end;
-  display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-.cat-date{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1.4}
-details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
 .footer-in::after{display:none!important}
 @media(min-width:900px){.closing-card{padding:36px}.closing-id img{width:164px}}
 
@@ -783,7 +711,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
 }
 @media(hover:none){.rep-lead:hover .rep-lead-img img,.rep-play:hover{transform:none}}
 .rep-second{animation-delay:.08s}
-#games .games-note{margin-top:20px}
 @media print{
   .rep-lead-img{background:#fff;border-color:#16283d}
   .rep-desc{color:#3d545f}
@@ -793,42 +720,16 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
 
 @media print{
   .hero-banner,.mascot,.detail-top::after,.footer-in::after{display:none!important}
-  #games,#tools,#list{background:#fff!important;color:#16283d}
-  #games .sec-head p,.games-note{color:#3d545f}
+  #games,#tools{background:#fff!important;color:#16283d}
   .game-card{background:#fff;color:#16283d;box-shadow:none}
   .game-meta .genre{color:#3d545f}
-  .now-summary li:first-child a{background:#fff;color:#16283d}
+  .now-summary li:first-child .now-cell{background:#fff;color:#16283d}
   .now-summary li:first-child .k{color:#0b5c9e}.now-summary li:first-child .v{color:#16283d}
   .sec-head{padding-right:0}
 }
 
-/* ===== 一覧は公開中・公開準備中・運用中のみ =====
-   各カテゴリ内で公開中・公開準備中・運用中だけを置く */
-.cat-group{padding:2px 20px 10px}
-.cat-group .catalog{padding:0 0 10px}
-.cat-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:16px 0 2px}
-.cat-group-head h3{font-size:19px;line-height:1.4;margin:0}
-.open-group .cat-group-head h3{box-shadow:inset 0 -.32em 0 var(--pop-soft)}
-.cat-group-cnt{background:var(--accent-deep);color:#fff;border-radius:999px;
-  padding:1px 12px;font-size:13px;font-weight:800;line-height:1.6;white-space:nowrap}
-.cat-group-head p{flex:1 1 100%;margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.65}
-/* 一覧でもアイコンごとCOMING SOON: 小さな魚アイコンを落としてスタンプを重ねる */
-.cat-coming-icon{position:relative;display:inline-flex;vertical-align:middle;
-  width:46px;height:46px;margin-right:10px}
-.cat-coming-icon img{width:46px;height:46px;border-radius:10px;
-  filter:saturate(.38) brightness(.94)}
-.cat-coming-stamp{position:absolute;left:50%;top:56%;z-index:1;
-  transform:translate(-50%,-50%) rotate(-8deg);
-  background:var(--pop);color:#fff;text-align:center;white-space:nowrap;
-  font-size:7.5px;font-weight:900;letter-spacing:.1em;text-indent:.1em;line-height:1.35;
-  padding:2px 4px;border-radius:2px;box-shadow:0 2px 6px rgba(138,61,5,.35)}
-@media(max-width:640px){.cat-group{padding:2px 14px 8px}}
-@media print{.open-group .cat-group-head h3{box-shadow:none}}
 
 /* ツール節: 公開中・運用中の行カード */
-.tool-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 12px}
-.tool-group-head h3{font-size:22px;line-height:1.4;margin:0;box-shadow:inset 0 -.32em 0 var(--pop-soft)}
-.tool-group-head .cat-group-cnt{font-size:14px}
 .tool-open-grid{grid-template-columns:minmax(0,1fr)}
 @media(min-width:720px){.tool-open-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.tool-open-grid{grid-template-rows:none}}
@@ -846,8 +747,6 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
    - 釣りゲーム代表カード: 横並びだと左のロゴ面が約150pxしかなく、
      COMING SOON帯の両端が切れ、右の文も細く折れていた
      → スマホでは縦積みにし、帯を全幅で読める大きさにする
-   - 一覧の釣りゲーム等: 状態ピルに幅を取られ説明文が4行の細い列に
-     → 説明文は全幅の行に落とし、ピルは題名の行に置く
    - 連絡先/問い合わせ: あおまるが「Birdman Studio」の文字に重なる
      → 絶対配置をやめ、名前の横に並べる
    - 実画面チップがスクリーンショットの上部UIを覆う
@@ -862,15 +761,10 @@ details.cat summary .cnt{border-radius:12px;line-height:1.55;padding:3px 12px}
 html{-webkit-text-size-adjust:100%}
 h2[tabindex="-1"]:focus{outline:none}
 .footer-links a{min-width:44px;justify-content:center}
-.moves a,.consult-card .proof a,.games-note a,.cat-item .t a{
+.moves a,.consult-card .proof a{
   display:inline;padding:14px 2px;margin:-14px -2px;min-height:0}
-.sec-more{text-decoration:none}
-.sec-more span{text-decoration:underline;text-underline-offset:3px}
 .moves li:nth-child(2) a{white-space:nowrap}
-.status.coming,.cat-item .st.coming{font-size:12px;letter-spacing:.06em}
-.cat-coming-icon{width:54px;height:54px}
-.cat-coming-icon img{width:54px;height:54px}
-.cat-coming-stamp{font-size:8.5px;letter-spacing:.06em;text-indent:.06em;padding:2px 5px}
+.status.coming{font-size:12px;letter-spacing:.06em}
 
 @media(max-width:640px){
   /* 骨格: 節の上下余白を詰め、見出しを一段落とす */
@@ -878,10 +772,8 @@ h2[tabindex="-1"]:focus{outline:none}
   #now{padding-top:24px}
   #about{padding-bottom:40px}
   section,.consult-group,.game-card,.tool-feature,.tool-row,.consult-card{scroll-margin-top:56px}
-  .cat-item{scroll-margin-top:60px}
   .sec-head{margin-bottom:18px}
   .sec-head h2{font-size:28px}
-  #list .sec-head h2{font-size:26px}
   .sec-head p{font-size:15px;line-height:1.7}
 
   /* ヘッダー/ヒーロー: ブランド行を薄く、キャストの左の空きを埋める */
@@ -898,7 +790,7 @@ h2[tabindex="-1"]:focus{outline:none}
 
   /* 現在地: セルの余白と、複数行リンクの点の位置 */
   .now-band{padding:16px 16px 8px}
-  .now-summary a{min-height:72px}
+  .now-summary .now-cell{min-height:72px}
   .now-summary .k{display:block;padding-right:16px}
   .now-summary .v{font-size:23px}
   .now-summary li:first-child .v{font-size:30px}
@@ -923,10 +815,8 @@ h2[tabindex="-1"]:focus{outline:none}
   .rep-second h3{font-size:20px}
   .rep-second .hook{font-size:16px}
   .game-meta{gap:6px 10px;flex-wrap:wrap}
-  .games-note{font-size:15px;line-height:1.7}
 
   /* ツール: ピルと矢印を題名の行に揃え、チップは画像の上へ逃がす */
-  .tool-group-head h3{font-size:20px}
   .tool-row{align-items:flex-start;gap:10px;padding:14px}
   .tool-row .status{margin-top:2px}
   .tool-row::after{margin-top:1px}
@@ -950,20 +840,6 @@ h2[tabindex="-1"]:focus{outline:none}
   .consult-closing{padding:22px 20px;gap:14px}
   .closing-mascot{width:52px}
   .consult-closing p b{font-size:20px}
-
-  /* 一覧: 絞り込みは2列、説明文は全幅、件数ピルと丸ボタンの重なり回避 */
-  .filter-groups{padding:14px;gap:14px}
-  .filter-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .filter-label{grid-column:1/-1;min-width:0;font-size:13px}
-  .filter-btn{min-height:48px;padding:8px 4px;font-size:15px}
-  details.cat summary{padding:16px 52px 16px 16px;font-size:19px;gap:6px 10px}
-  details.cat summary .cnt{font-size:12px;padding:3px 10px;line-height:1.5;max-width:100%;min-width:0}
-  details.cat[data-cat="game"] summary .cnt{flex:1 1 100%;white-space:normal}
-  .cat-note{padding:0 16px}
-  .cat-group-head h3{font-size:18px}
-  .cat-item{padding:12px 2px;row-gap:4px;border-radius:0}
-  .cat-item .op{grid-column:1/-1;line-height:1.6}
-  .cat-item .st,.cat-item .st-wrap{grid-row:1;align-self:start;margin-top:2px}
 
   /* 連絡先/問い合わせ: あおまるを名前の横に並べ、文字に重ねない */
   .closing-card{padding:22px 20px;gap:20px}
@@ -999,7 +875,6 @@ h2[tabindex="-1"]:focus{outline:none}
   /* 360px級: ナビと肩書き、絞り込みの文字をさらに詰める */
   header nav a{font-size:14px}
   .role-title{font-size:13px}
-  .filter-btn{font-size:14px}
   .now-summary .k{font-size:12px}
   .consult-card .promise{font-size:20px}
 }
@@ -1054,6 +929,53 @@ h2[tabindex="-1"]:focus{outline:none}
   .consult-steps{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px}
   .consult-step:not(:last-child)::after{content:"⌄";right:auto;left:8px;top:auto;bottom:-20px;font-size:18px}
 }
+
+/* ===== 統合後の小ブロック: 短いゲーム（ゲーム欄）／記事・ガイド（ツール欄） ===== */
+#short-games,#articles{scroll-margin-top:64px}
+@media(min-width:900px){#short-games,#articles{scroll-margin-top:88px}}
+.short-games-block{margin-top:36px}
+.articles-block{margin-top:36px}
+.sub-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:16px}
+.sub-head h3{font-size:22px;line-height:1.4;margin:0}
+.sub-head p{flex:1 1 100%;margin:2px 0 0;font-size:14px;line-height:1.65}
+.sub-cnt{border-radius:999px;padding:1px 12px;font-size:13px;font-weight:800;line-height:1.6;white-space:nowrap}
+#games .sub-head h3{color:var(--stage-ink)}
+#games .sub-head p{color:var(--stage-muted)}
+#games .sub-cnt{background:var(--pop-soft);color:#8a3d05}
+.sub-head-light h3{box-shadow:inset 0 -.32em 0 var(--pop-soft)}
+.sub-head-light p{color:var(--muted)}
+.sub-head-light .sub-cnt{background:var(--accent-deep);color:#fff}
+.short-games{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:720px){.short-games{grid-template-columns:1fr 1fr}}
+.short-game{display:flex;align-items:center;gap:14px;min-height:96px;padding:12px;
+  background:var(--card-dark);border:1px solid var(--card-dark-line);border-radius:12px;
+  color:var(--stage-ink);text-decoration:none;scroll-margin-top:64px;
+  box-shadow:0 6px 16px rgba(0,0,0,.3);transition:border-color .15s ease,transform .15s ease}
+@media(min-width:900px){.short-game{scroll-margin-top:88px}}
+.short-game:hover{border-color:var(--accent-on-dark);transform:translateY(-2px)}
+.short-game:active{transform:scale(.99)}
+.short-game img{flex:none;width:72px;height:72px;object-fit:cover;object-position:top;
+  border-radius:8px;border:1px solid rgba(255,255,255,.35);background:#0b1826}
+.short-game-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.short-game-title{font-size:17px;font-weight:800;line-height:1.45}
+.short-game-desc{font-size:14px;color:var(--stage-muted);line-height:1.55}
+.short-game-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px}
+.short-game-spec{font-size:13px;font-weight:700;color:var(--stage-muted);white-space:nowrap}
+.short-game::after{content:"›";flex:none;font-size:26px;font-weight:800;line-height:1;color:var(--accent-on-dark)}
+.tool-row-static{cursor:default}
+.tool-row-static::after{content:none}
+.tool-row-static:hover{background:var(--panel);transform:none;box-shadow:none}
+@media(hover:none){.short-game:hover{transform:none}}
+@media(max-width:640px){
+  .short-games-block,.articles-block{margin-top:28px}
+  .sub-head h3{font-size:20px}
+  .short-game{gap:12px;min-height:88px;padding:10px 12px}
+  .short-game img{width:60px;height:60px}
+  .short-game-title{font-size:16px}
+}
+@media print{.short-game{background:#fff;color:#16283d;box-shadow:none}
+  .short-game-desc,.short-game-spec{color:#3d545f}
+  #games .sub-head h3{color:#16283d}#games .sub-head p{color:#3d545f}}
 </style>
 </head>
 <body>
@@ -1062,7 +984,7 @@ h2[tabindex="-1"]:focus{outline:none}
   <div class="wrap header-in">
     <a class="brand" href="#top"><img src="assets/asset-003.webp" width="400" height="400" alt="" /><span>birdman studio<span class="dot">.</span></span></a>
     <nav aria-label="サイト内">
-      <a href="#now" data-nav="now">現在地</a><a href="#games" data-nav="games">ゲーム</a><a href="#tools" data-nav="tools">ツール</a><a href="#consult" data-nav="consult">相談</a><a href="#list" data-nav="list">一覧</a><a href="#about" data-nav="about">連絡先</a>
+      <a href="#now" data-nav="now">現在地</a><a href="#games" data-nav="games">ゲーム</a><a href="#tools" data-nav="tools">ツール</a><a href="#consult" data-nav="consult">相談</a><a href="#about" data-nav="about">連絡先</a>
     </nav>
   </div>
 </header>
@@ -1108,7 +1030,7 @@ h2[tabindex="-1"]:focus{outline:none}
           <p class="release-note">まだ公開していません。公開したら、ここにリンクを置きます。</p>
         </div>
       </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-iroate">制作物一覧で見る</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
       <nav class="detail-nav" aria-label="ほかのゲーム">
         <a href="#game/tsumiage"><span class="dn-k">← 前のゲーム</span><span class="dn-t">つみあげタワー</span></a>
         <a class="dn-next" href="#game/colormatch"><span class="dn-k">次のゲーム →</span><span class="dn-t">Color Match</span></a>
@@ -1125,7 +1047,7 @@ h2[tabindex="-1"]:focus{outline:none}
           <p class="release-note">まだ公開していません。公開したら、ここにリンクを置きます。</p>
         </div>
       </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-tsumiage">制作物一覧で見る</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
       <nav class="detail-nav" aria-label="ほかのゲーム">
         <a href="#game/judge"><span class="dn-k">← 前のゲーム</span><span class="dn-t">ルールが変わる3秒ジャッジ</span></a>
         <a class="dn-next" href="#game/iroate"><span class="dn-k">次のゲーム →</span><span class="dn-t">色当てイルミネーション</span></a>
@@ -1142,7 +1064,7 @@ h2[tabindex="-1"]:focus{outline:none}
           <p class="release-note">まだ公開していません。公開したら、ここにリンクを置きます。</p>
         </div>
       </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-colormatch">制作物一覧で見る</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
       <nav class="detail-nav" aria-label="ほかのゲーム">
         <a href="#game/iroate"><span class="dn-k">← 前のゲーム</span><span class="dn-t">色当てイルミネーション</span></a>
         <a class="dn-next" href="#game/judge"><span class="dn-k">次のゲーム →</span><span class="dn-t">ルールが変わる3秒ジャッジ</span></a>
@@ -1159,7 +1081,7 @@ h2[tabindex="-1"]:focus{outline:none}
           <p class="release-note">まだ公開していません。公開したら、ここにリンクを置きます。</p>
         </div>
       </div>
-      <nav class="related-nav" aria-label="関連する場所へ"><a href="#item-game-judge">制作物一覧で見る</a><a href="#contact/game">ゲームの相談をする</a></nav>
+      <nav class="related-nav" aria-label="関連する場所へ"><a href="#contact/game">ゲームの相談をする</a></nav>
       <nav class="detail-nav" aria-label="ほかのゲーム">
         <a href="#game/colormatch"><span class="dn-k">← 前のゲーム</span><span class="dn-t">Color Match</span></a>
         <a class="dn-next" href="#game/tsumiage"><span class="dn-k">次のゲーム →</span><span class="dn-t">つみあげタワー</span></a>
@@ -1237,10 +1159,10 @@ h2[tabindex="-1"]:focus{outline:none}
         <span class="now-date">2026年12月時点</span>
       </div>
       <ul class="now-summary">
-        <li><a href="#list/all/all" aria-label="制作物一覧をすべて表示"><span class="k">制作物ぜんぶ</span><span class="v"><span class="nb">12件</span></span></a></li>
-        <li><a href="#list/all/public" aria-label="制作物一覧で公開中の6件を表示"><span class="k">公開中</span><span class="v"><span class="nb">6件</span></span></a></li>
-        <li><a href="#list/all/ready" aria-label="制作物一覧で公開準備中の5件を表示"><span class="k">公開準備中</span><span class="v"><span class="nb">5件</span></span></a></li>
-        <li><a href="#list/all/operating" aria-label="制作物一覧で運用中の1件を表示"><span class="k">運用中</span><span class="v"><span class="nb">1件</span></span></a></li>
+        <li><div class="now-cell"><span class="k">制作物ぜんぶ</span><span class="v"><span class="nb">12件</span></span></div></li>
+        <li><div class="now-cell"><span class="k">公開中</span><span class="v"><span class="nb">6件</span></span></div></li>
+        <li><div class="now-cell"><span class="k">公開準備中</span><span class="v"><span class="nb">5件</span></span></div></li>
+        <li><div class="now-cell"><span class="k">運用中</span><span class="v"><span class="nb">1件</span></span></div></li>
       </ul>
       <ul class="moves" aria-label="最近の動き">
         <li><span><a href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener">Qiita記事「AIに60秒ゲームを41作つくらせたら、点検した38作全部に操作の穴があった」を公開 ↗</a></span></li>
@@ -1251,7 +1173,7 @@ h2[tabindex="-1"]:focus{outline:none}
   <section id="games" tabindex="-1">
     <div class="sec-head reveal">
       <h2>ゲーム</h2>
-      <p>代表作<span class="nb">2作</span>を紹介します。</p>
+      <p>代表作<span class="nb">2作</span>と、公開準備中の短いゲーム<span class="nb">4作</span>です。</p>
     </div>
     <article class="game-card rep-lead reveal" id="card-game-osanpo" tabindex="-1">
       <a class="rep-lead-img" href="https://osanpobingo-battle.com" target="_blank" rel="noopener" aria-label="おさんぽビンゴバトルのサイトを開く"><img src="assets/asset-030.webp" width="841" height="1000" loading="eager" decoding="sync" alt="" /></a>
@@ -1260,7 +1182,7 @@ h2[tabindex="-1"]:focus{outline:none}
         <h3>おさんぽビンゴバトル</h3>
         <p class="hook">いつもの散歩が、宝さがしに変わる。</p>
         <p class="rep-desc">街でお題のものを見つけて写真を撮る散歩ゲーム。合言葉を共有すれば、友達や家族と同じカードで競えます。</p>
-        <p class="rep-links"><a class="rep-play" href="https://osanpobingo-battle.com" target="_blank" rel="noopener">遊んでみる ↗</a><a href="#item-game-osanpo-bingo">一覧で見る</a></p>
+        <p class="rep-links"><a class="rep-play" href="https://osanpobingo-battle.com" target="_blank" rel="noopener">遊んでみる ↗</a></p>
       </div>
     </article>
     <article class="game-card rep-second reveal" id="card-game-fishing" tabindex="-1">
@@ -1270,23 +1192,44 @@ h2[tabindex="-1"]:focus{outline:none}
         <h3>釣りゲーム</h3>
         <p class="hook">魚を釣って町を育て、ボスに挑む。</p>
         <p class="rep-desc">公開に向けて、スマホでの遊び心地を最終確認しています。</p>
-        <p class="rep-links"><a href="#item-game-50">一覧で見る</a></p>
       </div>
     </article>
-    <p class="games-note">公開準備中の短いゲーム<span class="nb">4作</span>の紹介ページは、<a href="#list/game/all">制作物一覧</a>から開けます。</p>
+    <div class="short-games-block reveal" id="short-games">
+      <div class="sub-head">
+        <h3>公開準備中の短いゲーム</h3><span class="sub-cnt"><span class="nb">4作</span></span>
+        <p>タップすると、画面と遊び方の紹介ページが開きます。</p>
+      </div>
+      <div class="short-games">
+        <a class="short-game" id="item-game-judge" href="#game/judge"><img src="assets/asset-013.png" width="800" height="450" loading="eager" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></span><span class="short-game-desc">文字の色か意味かを、タップで答える</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">判断｜1問3秒</span></span></span></a>
+        <a class="short-game" id="item-game-tsumiage" href="#game/tsumiage"><img src="assets/asset-009.png" width="780" height="1688" loading="eager" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">つみあげタワー</span><span class="short-game-desc">揺れる荷物を落として積む</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">積み上げ｜60秒</span></span></span></a>
+        <a class="short-game" id="item-game-iroate" href="#game/iroate"><img src="assets/asset-007.png" width="800" height="1067" loading="eager" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">色当てイルミネーション</span><span class="short-game-desc">光った順番を覚えて、同じ順にタップする</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">記憶｜60秒</span></span></span></a>
+        <a class="short-game" id="item-game-colormatch" href="#game/colormatch"><img src="assets/asset-011.png" width="800" height="1067" loading="eager" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">Color Match</span><span class="short-game-desc">文字の意味と色の食い違いに答える</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">判断｜60秒</span></span></span></a>
+      </div>
+    </div>
   </section>
 
   <section id="tools" tabindex="-1">
     <div class="sec-head reveal">
       <h2>ツール</h2>
-      <p>仕事や暮らしの抜け漏れを減らすツールです。</p>
+      <p>仕事や暮らしの抜け漏れを減らすツールと、公開記事・ガイドです。</p>
     </div>
     <ul class="tool-rows tool-open-grid reveal">
       <li><a class="tool-row" id="card-tool-otsukai" href="https://otsukai.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">おうちのおつかい ↗</span><span class="tool-row-desc">家族で買い物リストを共有するアプリです。実際に家族で使っています。</span></span><span class="status ready">公開中</span></a></li>
       <li><a class="tool-row" id="card-tool-gohan" href="https://gohan-tabeta.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">ごはん食べた ↗</span><span class="tool-row-desc">朝・昼・晩の食事を、写真とカロリーで毎日記録するアプリです。</span></span><span class="status ready">公開中</span></a></li>
       <li><a class="tool-row" id="card-tool-osaifu" href="https://osaifu.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">おさいふ ↗</span><span class="tool-row-desc">毎月の支払い日を、カレンダーと通知で知らせる家計アプリです。</span></span><span class="status ready">公開中</span></a></li>
-      <li><a class="tool-row" id="card-tool-ai-ledger" href="#item-tool-ai-ledger"><span class="tool-row-main"><span class="tool-row-title">AI運用の台帳</span><span class="tool-row-desc">頼みごとや作業の記録をためて、抜け漏れと重複を防ぐ台帳です。</span></span><span class="status">運用中</span></a></li>
+      <li><div class="tool-row tool-row-static" id="card-tool-ai-ledger" tabindex="-1"><span class="tool-row-main"><span class="tool-row-title">AI運用の台帳</span><span class="tool-row-desc">頼みごとや作業の記録をためて、抜け漏れと重複を防ぐ台帳です。</span></span><span class="status">運用中</span></div></li>
     </ul>
+    <p class="tool-note">個人の記録は載せていません。「AI運用の台帳」にはリンクも付けていません。</p>
+    <div class="articles-block reveal" id="articles">
+      <div class="sub-head sub-head-light">
+        <h3>公開記事・ガイド</h3><span class="sub-cnt"><span class="nb">2件</span></span>
+        <p>↗は、公開先のページを開きます。</p>
+      </div>
+      <ul class="tool-rows tool-open-grid">
+        <li><a class="tool-row" id="item-article-qiita-41" href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">AIに<span class="nb">60秒</span>ゲームを<span class="nb">41作</span>つくらせたら、点検した<span class="nb">38作</span>全部に操作の穴があった ↗</span><span class="tool-row-desc">Qiita｜操作の穴の点検記録（2026.12.25）</span></span><span class="status ready">公開中</span></a></li>
+        <li><a class="tool-row" id="item-system-7" href="https://b-w-hiroki.github.io/scrum-guide/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">スクラム開発 完全ガイド ↗</span><span class="tool-row-desc">スクラムの用語・役割・進め方を解説するガイド</span></span><span class="status ready">公開中</span></a></li>
+      </ul>
+    </div>
   </section>
 
   <section id="consult" tabindex="-1">
@@ -1320,7 +1263,7 @@ h2[tabindex="-1"]:focus{outline:none}
       <div class="birdman-about-copy">
         <h3>Birdmanについて</h3>
         <p>ゲーム開発で企画・制作進行・マーケティングを担当し、現在はAI業務改善や新サービスの立ち上げ支援にも関わっています。</p>
-        <p>個人ではBirdman Studioとして、<a href="#tools">ツール</a>や<a href="#list/system/all">記事・ガイド</a>を公開・運用しています。</p>
+        <p>個人ではBirdman Studioとして、<a href="#tools">ツール</a>や<a href="#articles">記事・ガイド</a>を公開・運用しています。</p>
       </div>
       <img class="mascot birdman-about-mascot" src="assets/asset-002.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
     </div>
@@ -1339,64 +1282,6 @@ h2[tabindex="-1"]:focus{outline:none}
     </div>
   </section>
 
-  <section id="list" tabindex="-1">
-    <div class="sec-head reveal">
-      <img class="mascot sec-mascot" src="assets/asset-004.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
-      <h2>制作物一覧</h2>
-      <p>↗は、公開先のページを開きます。</p>
-    </div>
-    <div class="filter-groups">
-    <div class="filter-bar" role="group" aria-label="カテゴリで絞り込む">
-      <span class="filter-label" aria-hidden="true">カテゴリ</span>
-      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">すべて</button>
-      <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">ゲーム</button>
-      <button type="button" class="filter-btn" data-filter="tool" aria-pressed="false">ツール・アプリ</button>
-      <button type="button" class="filter-btn" data-filter="system" aria-pressed="false">公開記事・ガイド</button>
-    </div>
-    <div class="filter-bar" role="group" aria-label="状態で絞り込む">
-      <span class="filter-label" aria-hidden="true">状態</span>
-      <button type="button" class="filter-btn" data-status-filter="all" aria-pressed="true">すべて</button>
-      <button type="button" class="filter-btn" data-status-filter="public" aria-pressed="false">公開中</button>
-      <button type="button" class="filter-btn" data-status-filter="ready" aria-pressed="false">公開準備中</button>
-      <button type="button" class="filter-btn" data-status-filter="operating" aria-pressed="false">運用中</button>
-    </div>
-    </div>
-    <p class="filter-status" id="filter-status" aria-live="polite"></p>
-    <details class="cat" data-cat="game">
-          <summary>ゲーム<span class="cnt"><span class="nb">6件</span></span><span class="chev" aria-hidden="true">▾</span></summary>
-          <div class="cat-group open-group">
-            <div class="catalog">
-              <div class="cat-item" id="item-game-osanpo-bingo" tabindex="-1" data-cat="game" data-status="public"><span class="t"><a href="https://osanpobingo-battle.com" target="_blank" rel="noopener">おさんぽビンゴバトル ↗</a></span><span class="op">お題を探す散歩ビンゴ</span><span class="st ready">公開中</span></div>
-              <div class="cat-item" id="item-game-judge" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/judge"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></a></span><span class="op">文字の色か意味かを、タップで答える</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.17</span></span></div>
-              <div class="cat-item" id="item-game-tsumiage" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/tsumiage">つみあげタワー</a></span><span class="op">揺れる荷物を落として積む</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.16</span></span></div>
-              <div class="cat-item" id="item-game-iroate" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/iroate">色当てイルミネーション</a></span><span class="op">光った順番を覚えて、同じ順にタップする</span><span class="st-wrap"><span class="st ready">公開準備中</span><span class="cat-date">2026.12.16</span></span></div>
-              <div class="cat-item" id="item-game-colormatch" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><a href="#game/colormatch">Color Match</a></span><span class="op">文字の意味と色の食い違いに答える</span><span class="st ready">公開準備中</span></div>
-              <div class="cat-item" id="item-game-50" tabindex="-1" data-cat="game" data-status="ready"><span class="t"><span class="cat-coming-icon" aria-hidden="true"><img src="assets/asset-031.svg" width="512" height="512" loading="lazy" alt="" /><span class="cat-coming-stamp" lang="en">COMING<br />SOON</span></span>釣りゲーム</span><span class="op">魚を釣って町を育て、ボスに挑むゲーム</span><span class="st coming" lang="en">COMING SOON</span></div>
-            </div>
-          </div>
-        </details>
-<details class="cat" data-cat="tool">
-          <summary>ツール・アプリ<span class="cnt"><span class="nb">4件</span></span><span class="chev" aria-hidden="true">▾</span></summary>
-          <p class="cat-note">個人の記録は載せていません。「AI運用の台帳」にはリンクも付けていません。</p>
-          <div class="cat-group open-group">
-            <div class="catalog">
-              <div class="cat-item" id="item-tool-otsukai" tabindex="-1" data-cat="tool" data-status="public"><span class="t"><a href="https://otsukai.birdman-studio.com/" target="_blank" rel="noopener">おうちのおつかい ↗</a></span><span class="op">買い物リストの共有</span><span class="st ready">公開中</span></div>
-              <div class="cat-item" id="item-tool-gohan" tabindex="-1" data-cat="tool" data-status="public"><span class="t"><a href="https://gohan-tabeta.birdman-studio.com/" target="_blank" rel="noopener">ごはん食べた ↗</a></span><span class="op">食事とカロリーの記録</span><span class="st ready">公開中</span></div>
-              <div class="cat-item" id="item-tool-osaifu" tabindex="-1" data-cat="tool" data-status="public"><span class="t"><a href="https://osaifu.birdman-studio.com/" target="_blank" rel="noopener">おさいふ ↗</a></span><span class="op">支払い日の通知</span><span class="st ready">公開中</span></div>
-              <div class="cat-item" id="item-tool-ai-ledger" tabindex="-1" data-cat="tool" data-status="operating"><span class="t">AI運用の台帳</span><span class="op">作業記録の台帳</span><span class="st ">運用中</span></div>
-            </div>
-          </div>
-        </details>
-<details class="cat" data-cat="system">
-          <summary>公開記事・ガイド<span class="cnt"><span class="nb">2件</span></span><span class="chev" aria-hidden="true">▾</span></summary>
-          <div class="cat-group open-group">
-            <div class="catalog">
-              <div class="cat-item" id="item-article-qiita-41" tabindex="-1" data-cat="system" data-status="public"><span class="t"><a href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener">AIに<span class="nb">60秒</span>ゲームを<span class="nb">41作</span>つくらせたら、点検した<span class="nb">38作</span>全部に操作の穴があった ↗</a></span><span class="op">Qiita｜操作の穴の点検記録</span><span class="st-wrap"><span class="st ready">公開中</span><span class="cat-date">2026.12.25</span></span></div>
-              <div class="cat-item" id="item-system-7" tabindex="-1" data-cat="system" data-status="public"><span class="t"><a href="https://b-w-hiroki.github.io/scrum-guide/" target="_blank" rel="noopener">スクラム開発 完全ガイド ↗</a></span><span class="op">スクラムの用語・役割・進め方を解説するガイド</span><span class="st ready">公開中</span></div>
-            </div>
-          </div>
-        </details>
-  </section>
 
   <section id="about" class="closing" tabindex="-1">
     <div class="closing-card reveal">
@@ -1542,9 +1427,10 @@ h2[tabindex="-1"]:focus{outline:none}
 (function(){
   "use strict";
   /* 双方向リンクのルーター。
-     #game/<id> #tool/<id> 専用ページ / #contact[/<領域>] 問い合わせ /
-     #list/<カテゴリ>/<状態> 絞り込み適用済みの一覧 / #item-… #card-… 該当項目 /
-     それ以外はセクション。戻ったときは位置・絞り込み・フォーカスを復元する。 */
+     #game/<id> 専用ページ / #contact[/<領域>] 問い合わせ /
+     #item-… #card-… 該当項目 / それ以外はセクション。
+     旧URL（#list/… と統合前の項目ID）は統合先へ寄せる。
+     戻ったときは位置・フォーカスを復元する。 */
   var detailBoxes={game:document.getElementById("game-detail")};
   var contactBox=document.getElementById("contact-detail");
   var hero=document.querySelector(".hero"),main=document.querySelector("main");
@@ -1558,11 +1444,9 @@ h2[tabindex="-1"]:focus{outline:none}
     promotion:{label:"プロモーション",card:"consult-deliver"},
     marketing:{label:"マーケティング",card:"consult-deliver"}
   };
-  var catLabels={all:"すべて",game:"ゲーム",tool:"ツール・アプリ",system:"公開記事・ガイド"};
-  var statusLabels={all:"すべて",public:"公開中",ready:"公開準備中",operating:"運用中"};
-  var filterState={cat:"all",status:"all"};
-  var cats=document.querySelectorAll("details.cat");
-  var filterStatus=document.getElementById("filter-status");
+  var legacyItems={"item-game-osanpo-bingo":"card-game-osanpo","item-game-50":"card-game-fishing",
+    "item-tool-otsukai":"card-tool-otsukai","item-tool-gohan":"card-tool-gohan",
+    "item-tool-osaifu":"card-tool-osaifu","item-tool-ai-ledger":"card-tool-ai-ledger"};
   var scrollMemory={},focusMemory={},pendingIntent=null;
   var lastHash=window.location.hash||"#top";
   if("scrollRestoration" in history)history.scrollRestoration="manual";
@@ -1572,69 +1456,6 @@ h2[tabindex="-1"]:focus{outline:none}
     if(!a.getAttribute("aria-label")){
       a.setAttribute("aria-label",a.textContent.replace(/\s+/g," ").trim()+"（新しいタブで開く）");
     }
-  });
-
-  function statusMatches(itemStatus,filter){
-    if(filter==="all")return true;
-    return itemStatus===filter;
-  }
-  function applyFilter(cat,status,forceOpen){
-    filterState={cat:cat,status:status};
-    document.querySelectorAll("[data-filter]").forEach(function(b){
-      b.setAttribute("aria-pressed",b.getAttribute("data-filter")===cat?"true":"false");
-    });
-    document.querySelectorAll("[data-status-filter]").forEach(function(b){
-      var v=b.getAttribute("data-status-filter");
-      b.setAttribute("aria-pressed",v===status?"true":"false");
-    });
-    var visible=0;
-    cats.forEach(function(details){
-      var catOk=cat==="all"||details.getAttribute("data-cat")===cat;
-      var shown=0;
-      details.querySelectorAll(".cat-item").forEach(function(item){
-        var show=catOk&&statusMatches(item.getAttribute("data-status"),status);
-        item.hidden=!show;
-        if(show)shown++;
-      });
-      /* 絞り込みで空になった群の見出しは隠す */
-      details.querySelectorAll(".cat-group").forEach(function(group){
-        var any=false;
-        group.querySelectorAll(".cat-item").forEach(function(item){if(!item.hidden)any=true;});
-        group.hidden=!any;
-      });
-      details.hidden=shown===0;
-      if(forceOpen)details.open=shown>0&&(cat!=="all"||status!=="all");
-      visible+=shown;
-    });
-    if(filterStatus){
-      if(cat==="all"&&status==="all"){
-        filterStatus.textContent="";
-      }else{
-        var parts=[];
-        if(cat!=="all")parts.push(catLabels[cat]);
-        if(status!=="all")parts.push(statusLabels[status]);
-        filterStatus.textContent=parts.join("・")+" "+visible+"件を表示中です";
-      }
-    }
-    return visible;
-  }
-  /* 絞り込みボタン: URLにも残すので、専用ページから戻っても状態が保たれる */
-  function onFilterClick(){
-    scrollMemory[lastHash]=window.scrollY;
-    var hash="#list/"+filterState.cat+"/"+filterState.status;
-    if(window.location.hash!==hash)history.pushState(null,"",hash);
-    lastHash=hash;
-    applyFilter(filterState.cat,filterState.status,true);
-  }
-  document.querySelectorAll("[data-filter]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      filterState.cat=btn.getAttribute("data-filter");onFilterClick();
-    });
-  });
-  document.querySelectorAll("[data-status-filter]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      filterState.status=btn.getAttribute("data-status-filter");onFilterClick();
-    });
   });
 
   /* 現在位置の手がかり: ナビの現在地表示 */
@@ -1653,7 +1474,7 @@ h2[tabindex="-1"]:focus{outline:none}
       });
     },{rootMargin:"-30% 0px -60% 0px"});
     if(hero)secObserver.observe(hero);
-    ["now","games","tools","consult","list","about"].forEach(function(id){
+    ["now","games","tools","consult","about"].forEach(function(id){
       var el=document.getElementById(id);if(el)secObserver.observe(el);
     });
   }
@@ -1736,11 +1557,16 @@ h2[tabindex="-1"]:focus{outline:none}
       if(!restoring){var h=page.querySelector("h2");if(h)h.focus({preventScroll:true});}
     }else{
       showMain();
-      var listMatch=hash.match(/^#list\/(all|game|tool|system)\/([a-z]+)$/);
+      var listMatch=hash.match(/^#list(?:\/(all|game|tool|system)\/([a-z]+))?$/);
       var target=null,block="start",doFlash=false;
       if(listMatch){
-        applyFilter(listMatch[1],statusLabels[listMatch[2]]?listMatch[2]:"all",true);
-        target=document.getElementById("list");setActiveNav("list");
+        /* 旧URLは統合先の節へ寄せる */
+        var legacyId=listMatch[1]==="game"?"games":listMatch[1]==="tool"?"tools"
+          :listMatch[1]==="system"?"articles":listMatch[2]==="ready"?"short-games"
+          :listMatch[2]==="operating"?"tools":"now";
+        target=document.getElementById(legacyId);
+        var legacySec=target?target.closest("section"):null;
+        setActiveNav(legacySec?legacySec.id:null);
       }else if(hash==="#top"||hash==="#"){
         window.scrollTo({top:0,behavior:"instant"});
         setActiveNav(null);
@@ -1750,14 +1576,11 @@ h2[tabindex="-1"]:focus{outline:none}
         target=document.getElementById(m[1]==="game"?"games":"tools");
         setActiveNav(m[1]==="game"?"games":"tools");
       }else{
-        target=document.getElementById(hash.slice(1));
-        if(target&&target.classList.contains("cat-item")){
-          /* 一覧の該当項目: カテゴリを開いて見える状態にしてから寄せる */
-          applyFilter(target.getAttribute("data-cat"),statusMatches(target.getAttribute("data-status"),filterState.status)?filterState.status:"all",true);
-          block="center";doFlash=true;setActiveNav("list");
-        }else if(target&&(target.classList.contains("game-card")||target.classList.contains("tool-feature")||target.classList.contains("tool-row"))){
+        target=document.getElementById(legacyItems[hash.slice(1)]||hash.slice(1));
+        if(target&&(target.classList.contains("game-card")||target.classList.contains("short-game")||target.classList.contains("tool-row"))){
           block="center";doFlash=true;
-          setActiveNav(target.id.indexOf("card-game")===0?"games":"tools");
+          var itemSec=target.closest("section");
+          setActiveNav(itemSec?itemSec.id:null);
         }else if(target&&target.classList.contains("consult-line")){
           block="center";doFlash=true;setActiveNav("consult");
         }else if(target){
@@ -1818,7 +1641,6 @@ h2[tabindex="-1"]:focus{outline:none}
       updateContactBack(slug);
     });
   }
-  applyFilter("all","all",false);
   route(null);
 })();
 </script>
@@ -1833,10 +1655,9 @@ h2[tabindex="-1"]:focus{outline:none}
     });
     m.addEventListener("animationend",function(){m.classList.remove("hop-once");});
   });
-  /* 現在地の数字: 見えたときに数え上げる（読み上げはリンクのラベル側） */
+  /* 現在地の数字: 見えたときに数え上げる */
   var nums=document.querySelectorAll(".now-summary .v .nb");
   if(reduced||!("IntersectionObserver" in window)||!nums.length)return;
-  nums.forEach(function(n){n.parentNode.setAttribute("aria-hidden","true");});
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(!e.isIntersecting)return;
