@@ -1301,6 +1301,16 @@ h2[tabindex="-1"]:focus{outline:none}
 @media(max-width:899px){#game-detail .related-nav{order:8}}
 @media(min-width:900px){.detail-media{position:relative;top:auto}}
 @media print{.consult-voice{background:#fff;border:1px solid #bccdc6}.related-nav a{border-color:#16283d;color:#16283d}}
+
+/* ===== スマホ: トップの立ち絵を出さない =====
+   640px以下ではBirdmanとあおまるの立ち絵（.hero-cast）を表示せず、
+   ヒーローを短くして現在地・代表作が早く見える形にする。
+   デスクトップ（641px以上）は今まで通り。景色のバナー帯は残す。 */
+@media(max-width:640px){
+  .hero-cast{display:none}
+  .hero-grid{gap:0;padding-bottom:18px}
+  .lead{margin-bottom:0}
+}
 </style>
 </head>
 <body>
