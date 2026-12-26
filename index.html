@@ -1076,6 +1076,83 @@ h2[tabindex="-1"]:focus{outline:none}
   .about-name{font-size:18px;white-space:nowrap}
   .about-name .sub{font-size:13px;white-space:normal}
 }
+
+/* ===== テキスト量に合わせた見せ方の調整 =====
+   増えた文章を「長い段落」から「目で追える塊」へ:
+   - 相談の導入は、悩みの声（チップ）→結論（太字）→補足の3段に分ける
+   - 相談ラインは本文と相談例の階層をはっきりさせ、動詞ごとに色を変える
+   - 経歴はリードの結論を太くし、年表・受賞・個人活動の塊を揃える
+   - 節の導入文は行長を抑え、行間で読ませる。事実・相談例・補足は削らない */
+.sec-head p{max-width:44em;line-height:1.75}
+.consult-voices{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.consult-voices span{background:var(--accent-soft);border-radius:12px;padding:6px 14px;
+  font-size:15px;font-weight:800;line-height:1.6;color:var(--ink)}
+.consult-intro-lead{margin:0}
+.consult-intro-lead b{display:block;font-size:19px;line-height:1.6;color:var(--ink)}
+.consult-intro-lead span{display:block;margin-top:2px}
+.consult-line{align-items:start;padding:22px 4px}
+.consult-line-text{max-width:36em}
+.consult-voice{display:block;width:fit-content;max-width:100%;margin-top:10px;padding:6px 14px}
+#consult-make .verb{color:var(--accent-ink)}
+#consult-move .verb{color:var(--pop-deep)}
+#consult-deliver .verb{color:var(--ink)}
+.birdman-about p{max-width:40em;line-height:1.8}
+.birdman-career-link{margin-top:14px!important}
+.birdman-career-link a{display:inline-flex;align-items:center;min-height:48px;padding:6px 20px;margin:0;
+  border:2px solid var(--accent-ink);border-radius:999px;text-decoration:none;
+  transition:background .15s ease,color .15s ease,transform .15s ease}
+.birdman-career-link a:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.birdman-career-link a:active{transform:scale(.97)}
+.consult-step b{font-size:18px}
+.consult-step span{line-height:1.7}
+
+/* 現在地の動き: ラベルと記事名を分けて、長い題名でも追えるように */
+.moves-link{display:block;text-decoration:none;padding:2px 0}
+.moves-k{display:block;font-weight:800;color:var(--accent-ink);line-height:1.55}
+.moves-t{display:block;margin-top:1px;line-height:1.65;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:720px){.moves-k{display:inline}.moves-t{display:inline;margin-left:10px}}
+
+/* 経歴: 結論→補足、節の注記、受賞の説明、個人活動リンクの塊 */
+.career-lead b{display:block;font-size:19px;line-height:1.7}
+.career-lead span{display:block;margin-top:6px;font-size:15px;color:var(--muted);line-height:1.75}
+.career-sec>h3{margin-bottom:8px}
+.career-sec-note{margin:0 0 16px;font-size:14px;color:var(--muted);line-height:1.7}
+.tl-desc{max-width:40em}
+.skill-name{font-size:16px}
+.award-desc{display:block;margin-top:2px;font-size:15px;color:var(--muted);line-height:1.7}
+.career-links{gap:10px}
+.career-links a{min-height:48px;padding:6px 18px;border:2px solid var(--accent-ink);border-radius:999px;
+  text-decoration:none;transition:background .15s ease,color .15s ease,transform .15s ease}
+.career-links a:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.career-links a:active{transform:scale(.97)}
+.form-note span{display:block}
+.form-note span+span{margin-top:2px}
+
+@media(min-width:641px){
+  .consult-intro-lead b{display:inline}
+  .consult-intro-lead span{display:inline;margin-left:8px}
+}
+@media(max-width:640px){
+  .consult-voices{gap:6px;margin-bottom:12px}
+  .consult-voices span{font-size:14px;padding:5px 12px}
+  .consult-intro-lead b{font-size:18px}
+  .consult-line{padding:16px 2px;align-items:start}
+  .birdman-about{padding:18px}
+  .consult-steps{gap:14px;padding:18px}
+  .consult-line .verb{padding-top:2px}
+  .consult-voice{margin-top:8px}
+  .birdman-about p{line-height:1.75}
+  .career-lead b{font-size:18px}
+  .career-sec{margin-top:36px}
+  .skill-group{padding:16px}
+  .skill-group h4{font-size:20px;margin-bottom:8px}
+  .skill-group a{padding:10px 32px 10px 12px}
+  .tl-desc{line-height:1.75}
+  .career-links a{padding:6px 16px}
+}
+@media(hover:none){.birdman-career-link a:hover,.career-links a:hover{background:transparent;color:var(--accent-ink)}}
+@media print{.consult-voices span{background:#fff;border:1px solid #bccdc6}
+  .birdman-career-link a,.career-links a{border-color:#16283d;color:#16283d}}
 </style>
 </head>
 <body>
@@ -1122,7 +1199,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <article class="detail-page" id="detail-iroate" data-title="色当てイルミネーション" hidden>
       <div class="detail-top"><a class="back-link" href="#games">← ゲームの紹介へ戻る</a></div>
       <div class="detail-grid">
-        <figure class="detail-media"><img class="detail-img" src="assets/asset-007.png" width="800" height="1067" decoding="async" data-gif="assets/asset-008.gif" alt="色当てイルミネーションの画面。光る飾りの付いたクリスマスツリー" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <figure class="detail-media"><img class="detail-img" loading="lazy" src="assets/asset-007.png" width="800" height="1067" decoding="async" data-gif="assets/asset-008.gif" alt="色当てイルミネーションの画面。光る飾りの付いたクリスマスツリー" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
         <div class="detail-info">
           <div class="car-meta"><span class="genre">記憶</span><span class="status ready">公開準備中</span><span class="meta-spec">60秒</span></div>
           <h2 tabindex="-1">色当てイルミネーション</h2>
@@ -1139,7 +1216,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <article class="detail-page" id="detail-tsumiage" data-title="つみあげタワー" hidden>
       <div class="detail-top"><a class="back-link" href="#games">← ゲームの紹介へ戻る</a></div>
       <div class="detail-grid">
-        <figure class="detail-media"><img class="detail-img" src="assets/asset-009.png" width="780" height="1688" decoding="async" data-gif="assets/asset-010.gif" alt="つみあげタワーの画面。青い鳥のあおまるが荷物の塔の上に乗っている" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <figure class="detail-media"><img class="detail-img" loading="lazy" src="assets/asset-009.png" width="780" height="1688" decoding="async" data-gif="assets/asset-010.gif" alt="つみあげタワーの画面。青い鳥のあおまるが荷物の塔の上に乗っている" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
         <div class="detail-info">
           <div class="car-meta"><span class="genre">積み上げ</span><span class="status ready">公開準備中</span><span class="meta-spec">60秒</span></div>
           <h2 tabindex="-1">つみあげタワー</h2>
@@ -1156,7 +1233,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <article class="detail-page" id="detail-colormatch" data-title="Color Match" hidden>
       <div class="detail-top"><a class="back-link" href="#games">← ゲームの紹介へ戻る</a></div>
       <div class="detail-grid">
-        <figure class="detail-media"><img class="detail-img" src="assets/asset-011.png" width="800" height="1067" decoding="async" data-gif="assets/asset-012.gif" alt="Color Match協力版の画面。「だいだい」と青色で表示された文字と色の選択肢" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <figure class="detail-media"><img class="detail-img" loading="lazy" src="assets/asset-011.png" width="800" height="1067" decoding="async" data-gif="assets/asset-012.gif" alt="Color Match協力版の画面。「だいだい」と青色で表示された文字と色の選択肢" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
         <div class="detail-info">
           <div class="car-meta"><span class="genre">判断</span><span class="status ready">公開準備中</span><span class="meta-spec">60秒</span></div>
           <h2 tabindex="-1">Color Match</h2>
@@ -1173,7 +1250,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <article class="detail-page" id="detail-judge" data-title="ルールが変わる3秒ジャッジ" hidden>
       <div class="detail-top"><a class="back-link" href="#games">← ゲームの紹介へ戻る</a></div>
       <div class="detail-grid">
-        <figure class="detail-media"><img class="detail-img" src="assets/asset-013.png" width="800" height="450" decoding="async" data-gif="assets/asset-014.gif" alt="ルールが変わる3秒ジャッジの画面。色の名前と選択肢が表示されている" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
+        <figure class="detail-media"><img class="detail-img" loading="lazy" src="assets/asset-013.png" width="800" height="450" decoding="async" data-gif="assets/asset-014.gif" alt="ルールが変わる3秒ジャッジの画面。色の名前と選択肢が表示されている" /><figcaption class="play-chip">実プレイGIF</figcaption></figure>
         <div class="detail-info">
           <div class="car-meta"><span class="genre">判断</span><span class="status ready">公開準備中</span><span class="meta-spec">1問3秒</span></div>
           <h2 tabindex="-1"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></h2>
@@ -1241,7 +1318,7 @@ h2[tabindex="-1"]:focus{outline:none}
               <p class="field-error" id="f-message-error" hidden>相談内容を入力してください。一言だけでも大丈夫です。</p>
             </div>
             <button type="submit" class="form-submit">メールアプリで相談を送る</button>
-            <p class="form-note">送信ボタンを押すとメールアプリが開きます。入力内容がこのサイトに保存されることはありません。開かない場合は、上のアドレスへ直接メールしてください。</p>
+            <p class="form-note"><span>送信するとメールアプリが開きます。入力内容はこのサイトに保存されません。</span><span>開かない場合は、上のアドレスへ直接メールしてください。</span></p>
           </form>
         </div>
       </div>
@@ -1254,9 +1331,9 @@ h2[tabindex="-1"]:focus{outline:none}
     <article class="detail-page career-page" id="detail-career" data-title="経歴">
       <div class="detail-top"><a class="back-link" href="#consult">← 相談メニューへ戻る</a></div>
       <div class="career-head">
-        <p class="career-role">Birdman Studio｜プロジェクトマネージャー／ゲームデザイナー（ディレクター・プロデューサー）</p>
+        <p class="career-role"><span class="seg">Birdman Studio｜</span><span class="seg">プロジェクトマネージャー／</span><span class="seg">ゲームデザイナー（ディレクター・プロデューサー）</span></p>
         <h2 tabindex="-1">経歴</h2>
-        <p class="career-lead">2013年からゲーム開発に携わり、企画・制作進行・マーケティングを担当してきました。職務経歴と、相談できる領域をまとめています。</p>
+        <p class="career-lead"><b>2013年からゲーム開発に携わり、企画・制作進行・マーケティングを担当してきました。</b><span>職務経歴と、相談できる領域をまとめています。</span></p>
       </div>
 
       <div class="career-sec">
@@ -1266,7 +1343,7 @@ h2[tabindex="-1"]:focus{outline:none}
             <div class="tl-card">
               <p class="tl-period">2026年4月〜現在</p>
               <p class="tl-company">プロジェクトマネージャー</p>
-              <p class="tl-desc">プロジェクトマネージャーとして、AI業務改善と新サービスの立ち上げ支援を担当。企画から現場で使える状態まで、止まっているところを進める役割です。</p>
+              <p class="tl-desc">AI業務改善と新サービスの立ち上げ支援を担当。企画から現場で使える状態まで、止まっているところを進める役割です。</p>
             </div>
           </li>
           <li>
@@ -1274,7 +1351,7 @@ h2[tabindex="-1"]:focus{outline:none}
               <p class="tl-period">2017年9月〜2026年3月 <span class="dur">（8年7ヶ月）</span></p>
               <p class="tl-company">株式会社でらゲー</p>
               <p class="tl-title">ディレクター／ゲームデザイナー／マーケティングプロデューサー</p>
-              <p class="tl-desc">ディレクター／ゲームデザイナーとして企画と制作進行を、マーケティングプロデューサーとして公開・プロモーションを担当。作るところから届けるところまで一貫して関わりました。</p>
+              <p class="tl-desc">企画と制作進行、公開・プロモーションを担当。作るところから届けるところまで一貫して関わりました。</p>
             </div>
           </li>
           <li>
@@ -1282,7 +1359,7 @@ h2[tabindex="-1"]:focus{outline:none}
               <p class="tl-period">2016年1月〜2017年9月 <span class="dur">（1年9ヶ月）</span></p>
               <p class="tl-company">株式会社ドリームゲート</p>
               <p class="tl-title">ゲームデザイナー</p>
-              <p class="tl-desc">ゲームデザイナーとして、ゲームの企画・設計を担当しました。</p>
+              <p class="tl-desc">ゲームの企画・設計を担当しました。</p>
             </div>
           </li>
           <li>
@@ -1290,7 +1367,7 @@ h2[tabindex="-1"]:focus{outline:none}
               <p class="tl-period">2014年3月〜2015年6月 <span class="dur">（1年4ヶ月）</span></p>
               <p class="tl-company">WHRP.inc</p>
               <p class="tl-title">ディレクター／ゲームプランナー</p>
-              <p class="tl-desc">ディレクター／ゲームプランナーとして、企画・仕様づくりと制作進行を担当しました。</p>
+              <p class="tl-desc">企画・仕様づくりと制作進行を担当しました。</p>
             </div>
           </li>
           <li>
@@ -1298,7 +1375,7 @@ h2[tabindex="-1"]:focus{outline:none}
               <p class="tl-period">2013年1月〜2014年3月 <span class="dur">（1年3ヶ月）</span></p>
               <p class="tl-company">KLab Inc.</p>
               <p class="tl-title">ゲームプランナー</p>
-              <p class="tl-desc">ゲームプランナーとして、企画・仕様づくりを担当。ゲーム開発のキャリアをここからスタートしました。</p>
+              <p class="tl-desc">企画・仕様づくりを担当。ゲーム開発のキャリアをここからスタートしました。</p>
             </div>
           </li>
         </ol>
@@ -1307,6 +1384,7 @@ h2[tabindex="-1"]:focus{outline:none}
 
       <div class="career-sec">
         <h3>できること</h3>
+        <p class="career-sec-note">領域を選ぶと、問い合わせフォームでその領域が選ばれます。相談例も添えています。</p>
         <div class="skill-groups">
           <div class="skill-group">
             <h4>作る</h4>
@@ -1336,7 +1414,7 @@ h2[tabindex="-1"]:focus{outline:none}
         <h3>受賞</h3>
         <div class="career-edu">
           <ul class="award-list">
-            <li><b>情報処理学会 学生奨励賞</b> <span class="when">（2012年）</span><br />重複障害児童向けeラーニングコンテンツの開発と実地検証で受賞しました。</li>
+            <li><b>情報処理学会 学生奨励賞</b> <span class="when">（2012年）</span><span class="award-desc">重複障害児童向けeラーニングコンテンツの開発と実地検証で受賞しました。</span></li>
             <li><b>成績優秀者表彰</b> <span class="when">（2011年）</span></li>
           </ul>
         </div>
@@ -1378,7 +1456,7 @@ h2[tabindex="-1"]:focus{outline:none}
         <li><div class="now-cell"><span class="k">運用中</span><span class="v"><span class="nb">1件</span></span></div></li>
       </ul>
       <ul class="moves" aria-label="最近の動き">
-        <li><span><a href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener">Qiita記事「AIに60秒ゲームを41作つくらせたら、点検した38作全部に操作の穴があった」を公開 ↗</a></span></li>
+        <li><a class="moves-link" href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener"><span class="moves-k">Qiita記事を公開 ↗</span><span class="moves-t">「AIに60秒ゲームを41作つくらせたら、点検した38作全部に操作の穴があった」</span></a></li>
       </ul>
     </div>
   </section>
@@ -1386,7 +1464,7 @@ h2[tabindex="-1"]:focus{outline:none}
   <section id="games" tabindex="-1">
     <div class="sec-head reveal">
       <h2>ゲーム</h2>
-      <p>代表作<span class="nb">2作</span>と、公開準備中の短いゲーム<span class="nb">4作</span>です。</p>
+      <p>代表作<span class="nb">2作</span>と、短いゲーム<span class="nb">4作</span>です。</p>
     </div>
     <article class="game-card rep-lead reveal" id="card-game-osanpo" tabindex="-1">
       <a class="rep-lead-img" href="https://osanpobingo-battle.com" target="_blank" rel="noopener" aria-label="おさんぽビンゴバトルのサイトを開く"><img src="assets/asset-030.webp" width="841" height="1000" loading="eager" decoding="sync" alt="" /></a>
@@ -1394,7 +1472,7 @@ h2[tabindex="-1"]:focus{outline:none}
         <span class="car-meta"><span class="status ready">公開中</span><span class="genre">散歩・ビンゴ</span></span>
         <h3>おさんぽビンゴバトル</h3>
         <p class="hook">いつもの散歩が、宝さがしに変わる。</p>
-        <p class="rep-desc">街でお題のものを見つけて写真を撮る散歩ゲーム。合言葉を共有すれば、友達や家族と同じカードで競えます。</p>
+        <p class="rep-desc">街でお題を見つけて写真を撮る散歩ゲーム。合言葉を共有すれば、友達や家族と同じカードで競えます。</p>
         <p class="rep-links"><a class="rep-play" href="https://osanpobingo-battle.com" target="_blank" rel="noopener">遊んでみる ↗</a></p>
       </div>
     </article>
@@ -1404,19 +1482,19 @@ h2[tabindex="-1"]:focus{outline:none}
         <span class="game-meta"><span class="status coming" lang="en">COMING SOON</span><span class="genre">釣り・町づくり</span></span>
         <h3>釣りゲーム</h3>
         <p class="hook">魚を釣って町を育て、ボスに挑む。</p>
-        <p class="rep-desc">公開に向けて、スマホでの遊び心地を最終確認しています。</p>
+        <p class="rep-desc">公開に向けて、スマホでの遊び心地を最終確認中です。</p>
       </div>
     </article>
     <div class="short-games-block reveal" id="short-games">
       <div class="sub-head">
         <h3>公開準備中の短いゲーム</h3><span class="sub-cnt"><span class="nb">4作</span></span>
-        <p>タップすると、画面と遊び方の紹介ページが開きます。</p>
+        <p>タップで、紹介ページが開きます。</p>
       </div>
       <div class="short-games">
-        <a class="short-game" id="item-game-judge" href="#game/judge"><img src="assets/asset-013.png" width="800" height="450" loading="eager" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></span><span class="short-game-desc">文字の色か意味かを、タップで答える</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">判断｜1問3秒</span></span></span></a>
-        <a class="short-game" id="item-game-tsumiage" href="#game/tsumiage"><img src="assets/asset-009.png" width="780" height="1688" loading="eager" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">つみあげタワー</span><span class="short-game-desc">揺れる荷物を落として積む</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">積み上げ｜60秒</span></span></span></a>
-        <a class="short-game" id="item-game-iroate" href="#game/iroate"><img src="assets/asset-007.png" width="800" height="1067" loading="eager" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">色当てイルミネーション</span><span class="short-game-desc">光った順番を覚えて、同じ順にタップする</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">記憶｜60秒</span></span></span></a>
-        <a class="short-game" id="item-game-colormatch" href="#game/colormatch"><img src="assets/asset-011.png" width="800" height="1067" loading="eager" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">Color Match</span><span class="short-game-desc">文字の意味と色の食い違いに答える</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">判断｜60秒</span></span></span></a>
+        <a class="short-game" id="item-game-judge" href="#game/judge"><img src="assets/asset-013.png" width="800" height="450" loading="lazy" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title"><span class="seg">ルールが変わる</span><span class="seg">3秒ジャッジ</span></span><span class="short-game-desc">文字の色か意味かを、タップで答える</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">判断｜1問3秒</span></span></span></a>
+        <a class="short-game" id="item-game-tsumiage" href="#game/tsumiage"><img src="assets/asset-009.png" width="780" height="1688" loading="lazy" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">つみあげタワー</span><span class="short-game-desc">揺れる荷物を落として積む</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">積み上げ｜60秒</span></span></span></a>
+        <a class="short-game" id="item-game-iroate" href="#game/iroate"><img src="assets/asset-007.png" width="800" height="1067" loading="lazy" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">色当てイルミネーション</span><span class="short-game-desc">光った順番を覚えて、同じ順にタップする</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">記憶｜60秒</span></span></span></a>
+        <a class="short-game" id="item-game-colormatch" href="#game/colormatch"><img src="assets/asset-011.png" width="800" height="1067" loading="lazy" decoding="async" alt="" /><span class="short-game-main"><span class="short-game-title">Color Match</span><span class="short-game-desc">文字の意味と色の食い違いに答える</span><span class="short-game-meta"><span class="status ready">公開準備中</span><span class="short-game-spec">判断｜60秒</span></span></span></a>
       </div>
     </div>
   </section>
@@ -1427,20 +1505,20 @@ h2[tabindex="-1"]:focus{outline:none}
       <p>仕事や暮らしの抜け漏れを減らすツールと、公開記事・ガイドです。</p>
     </div>
     <ul class="tool-rows tool-open-grid reveal">
-      <li><a class="tool-row" id="card-tool-otsukai" href="https://otsukai.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">おうちのおつかい ↗</span><span class="tool-row-desc">家族で買い物リストを共有するアプリです。実際に家族で使っています。</span></span><span class="status ready">公開中</span></a></li>
-      <li><a class="tool-row" id="card-tool-gohan" href="https://gohan-tabeta.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">ごはん食べた ↗</span><span class="tool-row-desc">朝・昼・晩の食事を、写真とカロリーで毎日記録するアプリです。</span></span><span class="status ready">公開中</span></a></li>
-      <li><a class="tool-row" id="card-tool-osaifu" href="https://osaifu.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">おさいふ ↗</span><span class="tool-row-desc">毎月の支払い日を、カレンダーと通知で知らせる家計アプリです。</span></span><span class="status ready">公開中</span></a></li>
-      <li><div class="tool-row tool-row-static" id="card-tool-ai-ledger" tabindex="-1"><span class="tool-row-main"><span class="tool-row-title">AI運用の台帳</span><span class="tool-row-desc">頼みごとや作業の記録をためて、抜け漏れと重複を防ぐ台帳です。</span></span><span class="status">運用中</span></div></li>
+      <li><a class="tool-row" id="card-tool-otsukai" href="https://otsukai.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">おうちのおつかい ↗</span><span class="tool-row-desc">家族で買い物リストを共有。実際に家族で使っています。</span></span><span class="status ready">公開中</span></a></li>
+      <li><a class="tool-row" id="card-tool-gohan" href="https://gohan-tabeta.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">ごはん食べた ↗</span><span class="tool-row-desc">朝・昼・晩の食事を、写真とカロリーで毎日記録。</span></span><span class="status ready">公開中</span></a></li>
+      <li><a class="tool-row" id="card-tool-osaifu" href="https://osaifu.birdman-studio.com/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">おさいふ ↗</span><span class="tool-row-desc">毎月の支払い日を、カレンダーと通知で知らせる家計アプリ。</span></span><span class="status ready">公開中</span></a></li>
+      <li><div class="tool-row tool-row-static" id="card-tool-ai-ledger" tabindex="-1"><span class="tool-row-main"><span class="tool-row-title">AI運用の台帳</span><span class="tool-row-desc">頼みごとや作業の記録をためて、抜け漏れと重複を防ぐ。</span></span><span class="status">運用中</span></div></li>
     </ul>
-    <p class="tool-note">個人の記録は載せていません。「AI運用の台帳」にはリンクも付けていません。</p>
+    <p class="tool-note">個人の記録は載せていません。AI運用の台帳にリンクはありません。</p>
     <div class="articles-block reveal" id="articles">
       <div class="sub-head sub-head-light">
         <h3>公開記事・ガイド</h3><span class="sub-cnt"><span class="nb">2件</span></span>
-        <p>↗は、公開先のページを開きます。</p>
+        <p>↗は公開先を開きます。</p>
       </div>
       <ul class="tool-rows tool-open-grid">
-        <li><a class="tool-row" id="item-article-qiita-41" href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">AIに<span class="nb">60秒</span>ゲームを<span class="nb">41作</span>つくらせたら、点検した<span class="nb">38作</span>全部に操作の穴があった ↗</span><span class="tool-row-desc">Qiita｜操作の穴の点検記録（2026.12.25）</span></span><span class="status ready">公開中</span></a></li>
-        <li><a class="tool-row" id="item-system-7" href="https://b-w-hiroki.github.io/scrum-guide/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">スクラム開発 完全ガイド ↗</span><span class="tool-row-desc">スクラムの用語・役割・進め方を解説するガイド</span></span><span class="status ready">公開中</span></a></li>
+        <li><a class="tool-row" id="item-article-qiita-41" href="https://qiita.com/HirokiTorii/items/44aac52989869b4d9a17" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">AIに<span class="nb">60秒</span>ゲームを<span class="nb">41作</span>つくらせたら、点検した<span class="nb">38作</span>全部に操作の穴があった ↗</span><span class="tool-row-desc">Qiita｜2026.12.25公開</span></span><span class="status ready">公開中</span></a></li>
+        <li><a class="tool-row" id="item-system-7" href="https://b-w-hiroki.github.io/scrum-guide/" target="_blank" rel="noopener"><span class="tool-row-main"><span class="tool-row-title">スクラム開発 完全ガイド ↗</span><span class="tool-row-desc">スクラムの用語・役割・進め方のガイド</span></span><span class="status ready">公開中</span></a></li>
       </ul>
     </div>
   </section>
@@ -1448,7 +1526,8 @@ h2[tabindex="-1"]:focus{outline:none}
   <section id="consult" tabindex="-1">
     <div class="sec-head reveal">
       <h2>相談メニュー</h2>
-      <p>「何かやりたいが、何をすればいいか決まらない」「何からやればいいかわからない」——まだ形になっていない段階も相談の対象です。やることと順番を、一緒に決めるところから始められます。</p>
+      <p class="consult-voices"><span>「何かやりたいが、何をすればいいか決まらない」</span><span>「何からやればいいかわからない」</span></p>
+      <p class="consult-intro-lead"><b>まだ形になっていない段階も、相談の対象です。</b><span>やることと順番を、一緒に決めるところから始められます。</span></p>
     </div>
     <ul class="consult-lines">
       <li class="consult-line reveal" id="consult-make" tabindex="-1">
@@ -1478,7 +1557,7 @@ h2[tabindex="-1"]:focus{outline:none}
         <h3>Birdmanについて</h3>
         <p>ゲーム開発で企画・制作進行・マーケティングを担当し、現在はAI業務改善や新サービスの立ち上げ支援にも関わっています。</p>
         <p>個人ではBirdman Studioとして、<a href="#tools">ツール</a>や<a href="#articles">記事・ガイド</a>を公開・運用しています。</p>
-        <p><a href="#career">経歴を見る →</a></p>
+        <p class="birdman-career-link"><a href="#career">経歴を見る →</a></p>
       </div>
       <img class="mascot birdman-about-mascot" src="assets/asset-002.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
     </div>
@@ -1503,7 +1582,7 @@ h2[tabindex="-1"]:focus{outline:none}
       <div class="closing-id">
         <img src="assets/asset-005.webp" width="960" height="1280" alt="作る人Birdman" />
         <img class="mascot foot-mascot" src="assets/asset-029.webp" width="480" height="520" alt="" aria-hidden="true" loading="lazy" />
-        <p class="about-name">Birdman Studio<span class="sub">作る人 Birdman と、相棒あおまる</span></p>
+        <p class="about-name">Birdman Studio<span class="sub">作る人 Birdman／相棒あおまる</span></p>
       </div>
       <div class="closing-copy">
         <h2>まずは、気軽に一言から。</h2>
